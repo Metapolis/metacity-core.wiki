@@ -1,6 +1,9 @@
-<app-header></app-header>
-<app-animated-background></app-animated-background>
-<div id="content">
-  <router-outlet></router-outlet>
+<div (click)="setShowHeaderAndFooter()">
+  <app-header *ngIf="showHeaderAndFooter"></app-header>
+  <app-animated-background></app-animated-background>
+  <div id="content">
+    {{showHeaderAndFooter}}
+    <router-outlet></router-outlet>
+  </div>
+  <app-footer *ngIf="showHeaderAndFooter"></app-footer>
 </div>
-<app-footer></app-footer>

@@ -24,6 +24,7 @@ import { AnimatedBackgroundComponent } from './animated-background/animated-back
 // Services
 import { MenuService } from './shared/menu.service';
 import { ConnexionService } from './shared/connexion.service';
+import { OverviewDisplayService } from './shared/overview-display.service';
 
 
 @NgModule({
@@ -51,7 +52,8 @@ import { ConnexionService } from './shared/connexion.service';
    ],
   providers: [
     MenuService,
-    ConnexionService
+    ConnexionService,
+    OverviewDisplayService
    ],
   bootstrap:    [ AppComponent ]
 })
