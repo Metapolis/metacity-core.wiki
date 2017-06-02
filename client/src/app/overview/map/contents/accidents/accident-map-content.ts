@@ -4,7 +4,6 @@ import * as fmt from "sprintf-js";
 
 import { HttpRequestService } from "../../../shared/http-request.service";
 import { RequestForm } from "../../../common/request-form";
-import * as mockData from "./mock-accidents-data";
 
 interface InitialBoundsInterface {
   northWest: L.LatLng;
@@ -89,7 +88,6 @@ export class AccidentMapContent implements MapContent {
     // this.httpRequestService.getRequestData(tempRequest)
     //   .then((answer: string) => { this.draw(answer); } )
     //   .catch((err: any) => { alert("Data not available ==> " + err); });
-    this.draw(mockData.MOCKACCIDENTDATA);
   }
 
   public draw(mapContent: string): void {
