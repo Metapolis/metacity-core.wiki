@@ -1,9 +1,9 @@
 import * as d3 from "d3-request";
-import { MapContent } from "./map-specific";
+import { MapContent } from "../map-specific";
 import * as fmt from "sprintf-js";
 
-import { HttpRequestService } from "../../../shared/http-request.service";
-import { RequestForm } from "../../../common/request-form";
+import { HttpRequestService } from "../../../../shared/http-request.service";
+import { RequestForm } from "../../../../common/request-form";
 
 interface InitialBoundsInterface {
   northWest: L.LatLng;
