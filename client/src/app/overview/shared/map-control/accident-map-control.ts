@@ -1,4 +1,4 @@
-import { AccidentMapContent } from "../../map/contents/accident-map-content";
+import { AccidentMapContent } from "../../map/contents/accidents/accident-map-content";
 
 export class AccidentMapControl {
   private accidentMap: AccidentMapContent;
