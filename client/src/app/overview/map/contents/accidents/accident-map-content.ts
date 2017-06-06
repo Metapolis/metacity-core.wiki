@@ -66,6 +66,11 @@ export class AccidentMapContent implements MapContent {
   public onMapReady(map: L.Map) {
     this.map = map;
     this.getMapContentAndDraw();
+    this.map.on("moveend", () => {
+      this.layerGroup.clearLayers();
+      this.layers = [];
+      this.getMapContentAndDraw();
+    });
   }
 
   public refresh(): void {
@@ -93,7 +98,6 @@ export class AccidentMapContent implements MapContent {
       }
     };
     return mapPosition;
-
   }
 
   private getMapContentAndDraw(): void {
@@ -103,8 +107,10 @@ export class AccidentMapContent implements MapContent {
       params: [
         { key: "limit", value: "999" },
         { key: "offset", value: "50" },
-        { key: "areas", value: "[[" + mapPosition.topLeft.latitude + "|" + mapPosition.topLeft.longitude + "]|["
-            + mapPosition.bottomRight.latitude + "|" + mapPosition.bottomRight.longitude + "]]"}
+        {
+          key: "areas", value: "[[" + mapPosition.topLeft.latitude + "|" + mapPosition.topLeft.longitude + "]|["
+          + mapPosition.bottomRight.latitude + "|" + mapPosition.bottomRight.longitude + "]]"
+        }
       ]
     };
     // waiting for a real server communication we will continue to use mock data
@@ -123,37 +129,20 @@ export class AccidentMapContent implements MapContent {
       if (this.weatherFilters.indexOf(AtmosphericCondition[item.climatology.atmosphericCondition]) >= 0) {
         const lat_lon = [item.location.latitude, item.location.longitude] as L.LatLngExpression;
         const layer = L.marker(lat_lon, this.icon);
-        layer.bindPopup(
-          "<h6>" + item.location.address + "</h6>" +
-          "<hr>" +
-          "<b>meteo</b>: " + this.weatherFiltersMap[AtmosphericCondition[item.climatology.atmosphericCondition]] +
-          "<br>" +
-          "<b>type de collision</b>: " + this.collisionMap[CollisionType[item.collisionType]]
-        );
+        layer.bindPopup(this.getPopUpContent(item));
         this.layers.push(layer);
       }
     });
-
     this.layerGroup = L.layerGroup(this.layers);
     this.layerGroup.addTo(this.map);
+  }
 
-    this.map.on("movestart", () => {
-      console.log("Move start event fired");
-      const bounds: L.LatLngBounds = this.map.getBounds();
-      const nw: L.LatLng = bounds.getNorthWest();
-      const se: L.LatLng = bounds.getSouthEast();
+  private getPopUpContent(point: AccidentSummary): string {
+    return "<h6>" + point.location.address + "</h6>" +
+      "<hr>" +
+      "<b>meteo</b>: " + this.weatherFiltersMap[AtmosphericCondition[point.climatology.atmosphericCondition]] +
+      "<br>" +
+      "<b>type de collision</b>: " + this.collisionMap[CollisionType[point.collisionType]];
 
-      const bounds_query = [
-        [nw.lat, nw.lng],
-        [se.lat, se.lng]
-      ];
-      const bounds_query_string: string = fmt.sprintf("[[%f|%f][%f|%f]]", nw.lat, nw.lng, se.lat, se.lng);
-      console.log(bounds_query_string);
-    });
-
-    this.map.on("moveend", () => {
-      console.log("Move end event fired");
-      // Refresh data
-    });
   }
 }
