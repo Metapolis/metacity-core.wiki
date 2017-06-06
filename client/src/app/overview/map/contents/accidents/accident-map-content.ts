@@ -7,6 +7,7 @@ import { RequestForm } from "../../../../common/request-form";
 import { AccidentSummary } from "./data-format/accident-summary";
 import { AtmosphericCondition } from "./data-format/enum/atmospheric-condition";
 import { CollisionType } from "./data-format/enum/collision-type";
+import { MapPosition } from "./data-format/map-position";
 
 interface InitialBoundsInterface {
   northWest: L.LatLng;
@@ -77,13 +78,33 @@ export class AccidentMapContent implements MapContent {
     this.weatherFilters = weatherFilters;
   }
 
+  private getMapPosition(): MapPosition {
+    const bounds: L.LatLngBounds = this.map.getBounds();
+    const NorthWest: L.LatLng = bounds.getNorthWest();
+    const SouthdEast: L.LatLng = bounds.getSouthEast();
+    const mapPosition: MapPosition = {
+      topLeft: {
+        latitude: NorthWest.lat,
+        longitude: NorthWest.lng
+      },
+      bottomRight: {
+        latitude: SouthdEast.lat,
+        longitude: SouthdEast.lng
+      }
+    };
+    return mapPosition;
+
+  }
+
   private getMapContentAndDraw(): void {
+    const mapPosition: MapPosition = this.getMapPosition();
     const tempRequest: RequestForm = {
       path: "traffics/accidents",
       params: [
-        { key: "limit", value: "8999" },
+        { key: "limit", value: "999" },
         { key: "offset", value: "50" },
-        { key: "areas", value: "[[13.0|53.0]|[14.0|52.0]],[[11.0|55.0]|[12.0|54.0]]" }
+        { key: "areas", value: "[[" + mapPosition.topLeft.latitude + "|" + mapPosition.topLeft.longitude + "]|["
+            + mapPosition.bottomRight.latitude + "|" + mapPosition.bottomRight.longitude + "]]"}
       ]
     };
     // waiting for a real server communication we will continue to use mock data
@@ -97,13 +118,6 @@ export class AccidentMapContent implements MapContent {
   }
 
   public draw(mapContent: AccidentSummary[]): void {
-
-    // const pdata = data as Array<{
-    //   id: number,
-    //   location: { address: string, lat_lon: L.LatLngExpression },
-    //   climatology: { atmosphericCondition: number, luminosity: number },
-    //   collisionType: number
-    // }>;
 
     mapContent.forEach((item, index, array) => {
       if (this.weatherFilters.indexOf(AtmosphericCondition[item.climatology.atmosphericCondition]) >= 0) {
