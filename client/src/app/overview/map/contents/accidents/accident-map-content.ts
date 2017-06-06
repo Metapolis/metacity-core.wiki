@@ -5,6 +5,8 @@ import * as fmt from "sprintf-js";
 import { HttpRequestService } from "../../../../shared/http-request.service";
 import { RequestForm } from "../../../../common/request-form";
 import { AccidentSummary } from "./data-format/accident-summary";
+import { AtmosphericCondition } from "./data-format/enum/atmospheric-condition";
+import { CollisionType } from "./data-format/enum/collision-type";
 
 interface InitialBoundsInterface {
   northWest: L.LatLng;
@@ -79,48 +81,44 @@ export class AccidentMapContent implements MapContent {
     const tempRequest: RequestForm = {
       path: "traffics/accidents",
       params: [
-        { key: "limit", value: "25" },
+        { key: "limit", value: "8999" },
         { key: "offset", value: "50" },
         { key: "areas", value: "[[13.0|53.0]|[14.0|52.0]],[[11.0|55.0]|[12.0|54.0]]" }
       ]
     };
     // waiting for a real server communication we will continue to use mock data
-    // TODO: Use data from server again
     this.httpRequestService.getRequestData(tempRequest)
       .then((answer: string) => {
         // TODO: check though a server or method if any error in answer : this.checkAnswer(answer)
-        const data = JSON.parse(answer)["results"] as AccidentSummary;
-        console.log(answer);
-        console.log(data);
-        console.log(data[0]["location"]);
-        // this.draw(data);
+        const data = JSON.parse(answer)["results"] as AccidentSummary[];
+        this.draw(data);
       })
       .catch((err: any) => { alert("Data not available ==> " + err); });
   }
 
-  public draw(mapContent: AccidentSummary): void {
-    // TODO : convert Accident Summary
+  public draw(mapContent: AccidentSummary[]): void {
+
     // const pdata = data as Array<{
     //   id: number,
     //   location: { address: string, lat_lon: L.LatLngExpression },
     //   climatology: { atmosphericCondition: number, luminosity: number },
     //   collisionType: number
     // }>;
-    //
-    // pdata.forEach((item, index, array) => {
-    //   if (this.weatherFilters.indexOf(item.climatology.atmosphericCondition) >= 0) {
-    //     const lat_lon = [item.location.lat_lon[0] / ONE_HUNDRED_THOUSAND, item.location.lat_lon[1] / ONE_HUNDRED_THOUSAND] as L.LatLngExpression;
-    //     const layer = L.marker(lat_lon, this.icon);
-    //     layer.bindPopup(
-    //       "<h6>" + item.location.address + "</h6>" +
-    //       "<hr>" +
-    //       "<b>meteo</b>: " + this.weatherFiltersMap[item.climatology.atmosphericCondition] +
-    //       "<br>" +
-    //       "<b>type de collision</b>: " + this.collisionMap[item.collisionType]
-    //     );
-    //     this.layers.push(layer);
-    //   }
-    // });
+
+    mapContent.forEach((item, index, array) => {
+      if (this.weatherFilters.indexOf(AtmosphericCondition[item.climatology.atmosphericCondition]) >= 0) {
+        const lat_lon = [item.location.latitude, item.location.longitude] as L.LatLngExpression;
+        const layer = L.marker(lat_lon, this.icon);
+        layer.bindPopup(
+          "<h6>" + item.location.address + "</h6>" +
+          "<hr>" +
+          "<b>meteo</b>: " + this.weatherFiltersMap[AtmosphericCondition[item.climatology.atmosphericCondition]] +
+          "<br>" +
+          "<b>type de collision</b>: " + this.collisionMap[CollisionType[item.collisionType]]
+        );
+        this.layers.push(layer);
+      }
+    });
 
     this.layerGroup = L.layerGroup(this.layers);
     this.layerGroup.addTo(this.map);
