@@ -1,0 +1,16 @@
+{
+  "app": {
+    "dbtweet": {
+      "title": "Tweets",
+      "link": {
+        "text": "Display all tweets"
+      }
+    },
+    "used-data": {
+      "title": "Used datasets"
+    },
+    "wordcloud-card-container": {
+      "title": "Keywords"
+    }
+  }
+}
