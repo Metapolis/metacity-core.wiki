@@ -31,5 +31,5 @@ export class GenericNavPanelComponent {
     },
   ];
 
-  constructor(private assets: AssetService, private translate: TranslateService) {}
+  constructor(private assets: AssetService) {}
 }
