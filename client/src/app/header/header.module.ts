@@ -6,6 +6,8 @@ import { CommonModule } from "@angular/common";
 import { AppRoutingModule } from "../app-routing.module";
 import { FormsModule } from "@angular/forms";
 
+import { SharedModule } from "../shared/shared.module";
+
 // Components
 import { VisualisationFormComponent } from "./visualisation-form/visualisation-form.component";
 import { HeaderComponent } from "./header.component";
@@ -19,6 +21,7 @@ import { HeaderComponent } from "./header.component";
     CommonModule,
     AppRoutingModule,
     FormsModule,
+    SharedModule
   ],
   declarations: [
     VisualisationFormComponent,

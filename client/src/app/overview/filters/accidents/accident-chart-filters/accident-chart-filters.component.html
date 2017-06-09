@@ -1,4 +1,4 @@
-<div class="title align-middle">{{ "overview.accident-chart-filters.title" }} {{ locationService.getCurrentLocationName() }}</div>
+<div class="title align-middle">{{ "overview.accident-chart-filters.title" | translate }} {{ locationService.getCurrentLocationName() }}</div>
 <app-accident-view-switcher></app-accident-view-switcher>
 <div class="choice choice-content d-flex flex-column">
   <button *ngFor="let button of buttonList" type="button" class="btn btn-primary btn-xs">
