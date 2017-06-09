@@ -1,16 +1,52 @@
 {
   "app": {
+    "accident-view-switcher": {
+      "analysis": "Analysis",
+      "map": "Map"
+    },
     "dbtweet": {
       "title": "Tweets",
       "link": {
         "text": "Display all tweets"
+      },
+      "mock": {
+        "content-1": "Tweets total",
+        "content-2": "Retweets total",
+        "content-3": "Tweets in the last 24h",
+        "content-4": "Tweets in the last hour"
       }
     },
     "used-data": {
       "title": "Used datasets"
     },
+    "visualisation-form": {
+      "search": {
+        "placeholder": "Search by keywords, tags, description..."
+      },
+      "searchLink": {
+        "text": "Display all"
+        }
+    },
     "wordcloud-card-container": {
       "title": "Keywords"
+    }
+  },
+  "home": {
+    "container-1": {
+      "title": "Platform « Data Smart City »",
+      "heading": "Data visualisation",
+      "text": "",
+      "nota": "[]"
+    },
+    "container-2": "",
+    "container-3": ""
+  },
+  "overview": {
+    "accident-chart-filters": {
+      "title": "Traffic and accidents at "
+    },
+    "accident-map-filters": {
+      "title": "Traffic and accidents at "
     }
   }
 }

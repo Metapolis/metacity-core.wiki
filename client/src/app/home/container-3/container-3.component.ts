@@ -53,7 +53,6 @@ nouveaux services urbains.
         issues des collectivités, des opérateurs et du
         développement de nouvelles pratiques telles
          que le crowdsourcing.
-
 `
     }
   ];

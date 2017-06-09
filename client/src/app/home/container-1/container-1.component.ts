@@ -1,4 +1,6 @@
 import { Component } from "@angular/core";
+import { TranslateService } from "@ngx-translate/core";
+
 import { AssetService } from "../../shared/asset.service";
 
 @Component({
@@ -17,5 +19,5 @@ plateforme MetaCity permet de partager la gouvernance territoriale et
 de faciliter l’implémentation et l’opération des services urbains, tout en
 plaçant le citoyen au coeur de la démarche smart city.
 `;
-  constructor(private assets: AssetService) {}
+  constructor(private assets: AssetService, private translate: TranslateService) {}
 }
