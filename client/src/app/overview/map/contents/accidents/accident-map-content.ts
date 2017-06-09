@@ -41,6 +41,7 @@ export class AccidentMapContent implements MapContent {
     };
 
     this.weatherFiltersMap = new Array<string>(
+      "empty",
       "Normale",
       "Pluie légère",
       "Pluie forte",
@@ -49,17 +50,18 @@ export class AccidentMapContent implements MapContent {
       "Vent fort - tempête",
       "Temps éblouissant",
       "Temps couvert",
-      "Autre",
+      "Autre"
     );
 
     this.collisionMap = new Array<string>(
+      "empty",
       "Deux véhicules - frontale",
       "Deux véhicules - par l’arrière",
       "Deux véhicules - par le coté",
       "Trois véhicules et plus – en chaîne",
       "Trois véhicules et plus  - collisions multiples",
       "Autre collision",
-      "Sans collision",
+      "Sans collision"
     );
   }
 
@@ -118,13 +120,13 @@ export class AccidentMapContent implements MapContent {
       .then((answer: string) => {
         // TODO: check though a server or method if any error in answer : this.checkAnswer(answer)
         const data = JSON.parse(answer)["results"] as AccidentSummary[];
-        this.draw(data);
+        this.drawMarkerCluster(data);
+        // this.draw(data);
       })
       .catch((err: any) => { alert("Data not available ==> " + err); });
   }
 
   public draw(mapContent: AccidentSummary[]): void {
-
     mapContent.forEach((item, index, array) => {
       if (this.weatherFilters.indexOf(AtmosphericCondition[item.climatology.atmosphericCondition]) >= 0) {
         const lat_lon = [item.location.latitude, item.location.longitude] as L.LatLngExpression;
@@ -135,6 +137,15 @@ export class AccidentMapContent implements MapContent {
     });
     this.layerGroup = L.layerGroup(this.layers);
     this.layerGroup.addTo(this.map);
+  }
+
+  public drawMarkerCluster(mapContent: AccidentSummary[]): void {
+    const markers = L.markerClusterGroup();
+    mapContent.forEach((item, index, array) => {
+        const lat_lon = [item.location.latitude, item.location.longitude] as L.LatLngExpression;
+        markers.addLayer(L.marker(lat_lon, this.icon));
+    });
+    this.map.addLayer(markers);
   }
 
   private getPopUpContent(point: AccidentSummary): string {
