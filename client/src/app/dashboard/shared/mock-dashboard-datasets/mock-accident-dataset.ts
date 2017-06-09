@@ -2,27 +2,27 @@ import { Dataset } from "../../../common/dataset";
 
 export const MOCK_ACCIDENT_DATASET: Dataset[] = [
   {
-    title: "AGENDA DES MANIFESTATIONS CULTURELLES",
-    content: "Modifié il y a 2 jours <br>1120 téléchargements <br>Culture"
+    title: "app.dbaccident.mock.title",
+    content: "app.dbaccident.mock.content"
   },
   {
-    title: "AGENDA DES MANIFESTATIONS CULTURELLES",
-    content: "Modifié il y a 2 jours <br>1120 téléchargements <br>Culture"
+    title: "app.dbaccident.mock.title",
+    content: "app.dbaccident.mock.content"
   },
   {
-    title: "AGENDA DES MANIFESTATIONS CULTURELLES",
-    content: "Modifié il y a 2 jours <br>1120 téléchargements <br>Culture"
+    title: "app.dbaccident.mock.title",
+    content: "app.dbaccident.mock.content"
   },
   {
-    title: "AGENDA DES MANIFESTATIONS CULTURELLES",
-    content: "Modifié il y a 2 jours <br>1120 téléchargements <br>Culture"
+    title: "app.dbaccident.mock.title",
+    content: "app.dbaccident.mock.content"
   },
   {
-    title: "AGENDA DES MANIFESTATIONS CULTURELLES",
-    content: "Modifié il y a 2 jours <br>1120 téléchargements <br>Culture"
+    title: "app.dbaccident.mock.title",
+    content: "app.dbaccident.mock.content"
   },
   {
-    title: "AGENDA DES MANIFESTATIONS CULTURELLES",
-    content: "Modifié il y a 2 jours <br>1120 téléchargements <br>Culture"
+    title: "app.dbaccident.mock.title",
+    content: "app.dbaccident.mock.content"
   }
 ];

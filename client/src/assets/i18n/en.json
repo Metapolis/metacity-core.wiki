@@ -1,8 +1,27 @@
 {
+  "foobar": "hello world",
   "app": {
     "accident-view-switcher": {
       "analysis": "Analysis",
       "map": "Map"
+    },
+    "dbaccident": {
+      "map": {
+        "title": "Map",
+        "link": {
+          "text": "Map interraction"
+        }
+      },
+      "graph": {
+        "title": "Analysis",
+        "link": {
+          "text": "Display all analysis"
+        }
+      },
+      "mock": {
+        "title": "CULTURAL EVENTS CALENDAR",
+        "content": "Last updated: 2 days ago <br>1120 downloads <br>Culture"
+      }
     },
     "dbtweet": {
       "title": "Tweets",
@@ -47,6 +66,15 @@
     },
     "accident-map-filters": {
       "title": "Traffic and accidents at "
+    },
+    "generic-nav-panel": {
+      "title": "Data Visualisations",
+      "dashboard": "Dashboard",
+      "integrate": "Integrate",
+      "search": "Search",
+      "map": "Map",
+      "home": "Home",
+      "logout": "Logout"
     }
   }
 }
