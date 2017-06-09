@@ -8,6 +8,7 @@ import { AccidentSummary } from "./data-format/accident-summary";
 import { AtmosphericCondition } from "./data-format/enum/atmospheric-condition";
 import { CollisionType } from "./data-format/enum/collision-type";
 import { MapPosition } from "./data-format/map-position";
+import { Coordinate } from "./data-format/coordinate";
 
 interface InitialBoundsInterface {
   northWest: L.LatLng;
@@ -25,13 +26,14 @@ export class AccidentMapContent implements MapContent {
     icon: L.Icon
   };
   private map: L.Map;
-  private layers: L.Layer[];
-  private layerGroup: L.LayerGroup;
-  private boundaries: L.LatLngBounds;
+  private markers: L.MarkerClusterGroup;
+  private data: AccidentSummary[];
+  private covered: MapPosition;
 
   constructor(private httpRequestService: HttpRequestService) {
+    this.data = [];
     this.weatherFilters = Array.from({ length: 9 }, (v, k) => k + 1);
-    this.layers = new Array<L.Layer>();
+    this.markers = L.markerClusterGroup({ chunkedLoading: true });
     this.icon = {
       icon: L.icon({
         iconSize: [ICON_SIZE, ICON_SIZE],
@@ -67,17 +69,15 @@ export class AccidentMapContent implements MapContent {
 
   public onMapReady(map: L.Map) {
     this.map = map;
+    this.map.addLayer(this.markers);
     this.getMapContentAndDraw();
     this.map.on("moveend", () => {
-      this.layerGroup.clearLayers();
-      this.layers = [];
-      this.getMapContentAndDraw();
+      this.refresh();
     });
   }
 
   public refresh(): void {
-    this.layerGroup.clearLayers();
-    this.layers = [];
+    this.markers.clearLayers();
     this.getMapContentAndDraw();
   }
 
@@ -89,63 +89,79 @@ export class AccidentMapContent implements MapContent {
     const bounds: L.LatLngBounds = this.map.getBounds();
     const NorthWest: L.LatLng = bounds.getNorthWest();
     const SouthdEast: L.LatLng = bounds.getSouthEast();
-    const mapPosition: MapPosition = {
-      topLeft: {
-        latitude: NorthWest.lat,
-        longitude: NorthWest.lng
-      },
-      bottomRight: {
-        latitude: SouthdEast.lat,
-        longitude: SouthdEast.lng
-      }
-    };
+    const mapPosition: MapPosition = new MapPosition(new Coordinate(NorthWest.lat, NorthWest.lng), new Coordinate(SouthdEast.lat, SouthdEast.lng));
     return mapPosition;
   }
 
-  private getMapContentAndDraw(): void {
-    const mapPosition: MapPosition = this.getMapPosition();
-    const tempRequest: RequestForm = {
+  private forgeRequest(limit: number, offset: number, area: MapPosition): RequestForm {
+    const request: RequestForm = {
       path: "traffics/accidents",
       params: [
-        { key: "limit", value: "999" },
-        { key: "offset", value: "50" },
+        { key: "limit", value: limit.toString() },
+        { key: "offset", value: offset.toString() },
         {
-          key: "areas", value: "[[" + mapPosition.topLeft.latitude + "|" + mapPosition.topLeft.longitude + "]|["
-          + mapPosition.bottomRight.latitude + "|" + mapPosition.bottomRight.longitude + "]]"
+          key: "areas", value: "[[" + area.topLeft.latitude + "|" + area.topLeft.longitude + "]|["
+          + area.bottomRight.latitude + "|" + area.bottomRight.longitude + "]]"
         }
       ]
     };
+    return request;
+
+  }
+
+  private getMapContentAndDraw(): void {
     // waiting for a real server communication we will continue to use mock data
-    this.httpRequestService.getRequestData(tempRequest)
+    this.getMapSquareAndDraw(this.getMapPosition());
+  }
+
+  private getMapSquareAndDraw(area: MapPosition, limit: number = 1, offset: number = 0) {
+    this.httpRequestService.getRequestData(this.forgeRequest(limit, offset, area))
       .then((answer: string) => {
-        // TODO: check though a server or method if any error in answer : this.checkAnswer(answer)
-        const data = JSON.parse(answer)["results"] as AccidentSummary[];
-        this.drawMarkerCluster(data);
-        // this.draw(data);
+        console.log(area);
+        const elasticLimit: number = 10000;
+        const subRequestLimit = 1000;
+        const response = JSON.parse(answer);
+        const result = response["results"] as AccidentSummary[];
+        if ((response["total"] < subRequestLimit || offset > 0)) {
+          if (limit > 1) {
+            console.log("print data");
+            this.drawMarkerCluster(result);
+            this.data.concat(result);
+          } else {
+            this.getMapSquareAndDraw(area, subRequestLimit);
+          }
+        } else
+          if (response["total"] < elasticLimit) {
+            console.log("get other tields");
+            while (response["total"] > 0) {
+              offset = offset + limit;
+              this.getMapSquareAndDraw(area, subRequestLimit, offset);
+              response["total"] -= limit;
+            }
+          } else {
+            console.log("miaou");
+            area.splitfour().forEach((item, index, array) => {
+              // this.getMapSquareAndDraw(item);
+              console.log(response["total"]);
+            });
+          }
+
       })
+      // TODO: check though a server or method if any error in answer : this.checkAnswer(answer)
       .catch((err: any) => { alert("Data not available ==> " + err); });
   }
 
-  public draw(mapContent: AccidentSummary[]): void {
+  public drawMarkerCluster(mapContent: AccidentSummary[]): void {
+    const points: L.Marker[] = [];
     mapContent.forEach((item, index, array) => {
-      if (this.weatherFilters.indexOf(AtmosphericCondition[item.climatology.atmosphericCondition]) >= 0) {
+      if (this.filterCompliant(item)) {
         const lat_lon = [item.location.latitude, item.location.longitude] as L.LatLngExpression;
-        const layer = L.marker(lat_lon, this.icon);
-        layer.bindPopup(this.getPopUpContent(item));
-        this.layers.push(layer);
+        const point = L.marker(lat_lon, this.icon);
+        point.bindPopup(this.getPopUpContent(item));
+        points.push(point);
       }
     });
-    this.layerGroup = L.layerGroup(this.layers);
-    this.layerGroup.addTo(this.map);
-  }
-
-  public drawMarkerCluster(mapContent: AccidentSummary[]): void {
-    const markers = L.markerClusterGroup();
-    mapContent.forEach((item, index, array) => {
-        const lat_lon = [item.location.latitude, item.location.longitude] as L.LatLngExpression;
-        markers.addLayer(L.marker(lat_lon, this.icon));
-    });
-    this.map.addLayer(markers);
+    this.markers.addLayers(points);
   }
 
   private getPopUpContent(point: AccidentSummary): string {
@@ -154,6 +170,9 @@ export class AccidentMapContent implements MapContent {
       "<b>meteo</b>: " + this.weatherFiltersMap[AtmosphericCondition[point.climatology.atmosphericCondition]] +
       "<br>" +
       "<b>type de collision</b>: " + this.collisionMap[CollisionType[point.collisionType]];
+  }
 
+  private filterCompliant(item: AccidentSummary): boolean {
+    return this.weatherFilters.indexOf(AtmosphericCondition[item.climatology.atmosphericCondition]) >= 0;
   }
 }

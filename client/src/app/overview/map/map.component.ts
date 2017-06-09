@@ -1,6 +1,6 @@
 import { Component } from "@angular/core";
 
-import * as L from "leaflet";
+import "leaflet.markercluster";
 
 import { MapContentService } from "../shared/map-content.service";
 import { MapContent } from "./contents/map-specific";
