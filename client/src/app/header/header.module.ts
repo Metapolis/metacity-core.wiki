@@ -3,9 +3,10 @@ import { NgModule } from "@angular/core";
 import { BrowserModule } from "@angular/platform-browser";
 import { CollapseModule } from "ngx-bootstrap/collapse";
 import { CommonModule } from "@angular/common";
-import { AppRoutingModule } from "../app-routing.module";
 import { FormsModule } from "@angular/forms";
+import {Ng2BreadcrumbModule} from "ng2-breadcrumb/ng2-breadcrumb";
 
+import { AppRoutingModule } from "../app-routing.module";
 import { SharedModule } from "../shared/shared.module";
 
 // Components
@@ -22,7 +23,8 @@ import { BreadcrumbComponent } from "./breadcrumb/breadcrumb.component";
     CommonModule,
     AppRoutingModule,
     FormsModule,
-    SharedModule
+    SharedModule,
+    Ng2BreadcrumbModule.forRoot()
   ],
   declarations: [
     VisualisationFormComponent,

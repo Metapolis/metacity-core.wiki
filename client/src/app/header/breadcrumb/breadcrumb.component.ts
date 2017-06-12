@@ -1,5 +1,7 @@
 import { Component } from "@angular/core";
 
+import { BreadcrumbService } from "ng2-breadcrumb/ng2-breadcrumb";
+
 import { AssetService } from "../../shared/asset.service";
 
 @Component({
@@ -9,6 +11,6 @@ import { AssetService } from "../../shared/asset.service";
 })
 export class BreadcrumbComponent {
 
-  constructor(private assets: AssetService) { }
+  constructor(private assets: AssetService, private breadcrumbService: BreadcrumbService) { }
 
 }
