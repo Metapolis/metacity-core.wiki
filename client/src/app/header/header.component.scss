@@ -6,6 +6,19 @@
 
 .subnav {
   border-bottom: 1px solid $gray-light;
+
+  &::after {
+    content: "";
+    background-image: url("/assets/img/blueCity.svg");
+    background-size: 250px;
+    width: 250px;
+    height: 250px;
+    display: block;
+    position: absolute;
+    top: 13px;
+    left: 70%;
+    opacity: 0.8;
+  }
 }
 
 .rounded_buttons {
