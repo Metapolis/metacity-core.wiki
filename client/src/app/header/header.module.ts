@@ -11,6 +11,7 @@ import { SharedModule } from "../shared/shared.module";
 // Components
 import { VisualisationFormComponent } from "./visualisation-form/visualisation-form.component";
 import { HeaderComponent } from "./header.component";
+import { BreadcrumbComponent } from "./breadcrumb/breadcrumb.component";
 
 // Services
 
@@ -26,6 +27,7 @@ import { HeaderComponent } from "./header.component";
   declarations: [
     VisualisationFormComponent,
     HeaderComponent,
+    BreadcrumbComponent,
   ],
   exports: [
     HeaderComponent,
