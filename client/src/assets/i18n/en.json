@@ -77,11 +77,11 @@
     "container-3": {
       "open-source": {
         "title": "OPEN SOURCE",
-        "content": "MetaCity is an open-source « smart » data manager for territories. It contributes in the emergence of a user community constituted of cities, their citizen and private companies."
+        "content": "MetaCity is an open-source « smart » data manager for territories. It contributes in the emergence of a user community constituted of cities, their citizen and private companies. MetaCity acts as a trust middleman that improve transparancy between peers."
       },
       "innovative": {
         "title": "INNOVATIVE",
-        "content": ""
+        "content": "The multiple datasets used by MetaCity provide clear informations that enable smart innovation to occurs on a city scale. Work towards open standards and possible reuse of data help create new innovative services for the city."
       },
       "scalable": {
         "title": "SCALABLE",
