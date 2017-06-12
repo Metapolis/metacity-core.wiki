@@ -3,8 +3,10 @@ import { NgModule } from "@angular/core";
 import { BsDropdownModule } from "ngx-bootstrap/dropdown";
 import { BrowserModule } from "@angular/platform-browser";
 import { FormsModule } from "@angular/forms";
+import { HttpModule, Http } from "@angular/http";
+import { TranslateModule, TranslateLoader } from "@ngx-translate/core";
+import { TranslateHttpLoader } from "@ngx-translate/http-loader";
 
-import { SharedModule } from "./shared/shared.module";
 import { HomeModule } from "./home/home.module";
 import { HeaderModule } from "./header/header.module";
 import { CatalogModule } from "./catalog/catalog.module";
@@ -33,6 +35,10 @@ import { ConnexionService } from "./shared/connexion.service";
 import { LocationService } from "./shared/location.service";
 import { AssetService } from "./shared/asset.service";
 import { HttpRequestService } from "./shared/http-request.service";
+// AoT requires an exported function for factories
+export function HttpLoaderFactory(http: Http) {
+    return new TranslateHttpLoader(http);
+}
 
 @NgModule({
   imports: [
@@ -44,7 +50,14 @@ import { HttpRequestService } from "./shared/http-request.service";
     HeaderModule,
     CatalogModule,
     OverviewModule,
-    SharedModule
+    HttpModule,
+    TranslateModule.forRoot({
+      loader: {
+        provide: TranslateLoader,
+        useFactory: HttpLoaderFactory,
+        deps: [ Http ]
+      }
+    })
   ],
   declarations: [
     AppComponent,

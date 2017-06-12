@@ -44,7 +44,7 @@
       },
       "searchLink": {
         "text": "Display all"
-        }
+      }
     },
     "wordcloud-card-container": {
       "title": "Keywords"
@@ -53,12 +53,41 @@
   "home": {
     "container-1": {
       "title": "Platform « Data Smart City »",
-      "heading": "Data visualisation",
-      "text": "",
-      "nota": "[]"
+      "heading": "Dashboard",
+      "text": "Metacity is a multi-domain data hub to help you on data analysis, visualisations and supervision of urban networks and services. A platform for all: citizens, politics and developers. Metacity is a smart city enabled platform that ease the good work beetween the different actors. Let the citizen be at the core of smart cities initiatives.",
+      "nota": "[Collaborative platform]"
     },
-    "container-2": "",
-    "container-3": ""
+    "container-2": {
+      "title": "Category",
+      "category": {
+        "accessibility": "Accessibility",
+        "town-planning": "Town planning",
+        "territory": "Territory",
+        "citizenship": "Citizenship",
+        "economy": "Economy",
+        "education-young": "Education & Young people",
+        "environment": "Environment",
+        "sports-leisure": "Sports & Leisure time",
+        "health": "Health",
+        "security": "Security",
+        "mobility": "Mobility",
+        "culture-tourism": "Culture & Tourism"
+      }
+    },
+    "container-3": {
+      "open-source": {
+        "title": "OPEN SOURCE",
+        "content": "MetaCity is an open-source « smart » data manager for territories. It contributes in the emergence of a user community constituted of cities, their citizen and private companies."
+      },
+      "innovative": {
+        "title": "INNOVATIVE",
+        "content": ""
+      },
+      "scalable": {
+        "title": "SCALABLE",
+        "content": ""
+      }
+    }
   },
   "overview": {
     "accident-chart-filters": {
