@@ -54,7 +54,7 @@
     "container-1": {
       "title": "Platform « Data Smart City »",
       "heading": "Dashboard",
-      "text": "Metacity is a multi-domain data hub to help you on data analysis, visualisations and supervision of urban networks and services. A platform for all: citizens, politics and developers. Metacity is a smart city enabled platform that ease the good work beetween the different actors. Let the citizen be at the core of smart cities initiatives.",
+      "text": "Metacity is a multi-domain data hub to help you on data analysis, visualisations and supervision of urban networks and services. A platform for all: citizens, politicians and developers. Metacity is a smart city enabled platform that ease the good work beetween the different actors. Let the citizen be at the core of smart cities initiatives.",
       "nota": "[Collaborative platform]"
     },
     "container-2": {
@@ -85,7 +85,7 @@
       },
       "scalable": {
         "title": "SCALABLE",
-        "content": ""
+        "content": "The platform is scalable and answer to the ever lasting growing datasets production made by cities, local authorities and politicians."
       }
     }
   },
