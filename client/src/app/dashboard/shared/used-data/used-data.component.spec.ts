@@ -2,13 +2,17 @@ import { async, ComponentFixture, TestBed } from "@angular/core/testing";
 
 import { UsedDataComponent } from "./used-data.component";
 
+import {  TranslateModule, TranslateService } from "@ngx-translate/core";
+
 describe("UsedDataComponent", () => {
   let component: UsedDataComponent;
   let fixture: ComponentFixture<UsedDataComponent>;
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [ UsedDataComponent ]
+      declarations: [ UsedDataComponent ],
+      providers: [TranslateService],
+      imports: [TranslateModule.forRoot()]
     })
     .compileComponents();
   }));

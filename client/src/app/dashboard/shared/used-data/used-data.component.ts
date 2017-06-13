@@ -1,4 +1,6 @@
 import { Component, Input } from "@angular/core";
+import { TranslateService } from "@ngx-translate/core";
+
 import { Dataset } from "../../../common/dataset";
 
 @Component({
@@ -14,7 +16,7 @@ export class UsedDataComponent {
   @Input()
   public theme: string;
 
-  constructor() {
+  constructor(private translation: TranslateService) {
     this.theme = "block_jdd_row";
     this.datasets = [{ title: "", content: "" }];
   }

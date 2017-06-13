@@ -3,11 +3,11 @@
     <div *ngFor="let block of blocks" class="col-md-4">
       <div class="card">
         <div class="card-block">
-          <h4 class="card-title">{{block.title}}</h4>
+          <h4 class="card-title">{{block.title | translate}}</h4>
         </div>
         <div class="card-text">
           <p>
-            {{block.text}}
+            {{block.text | translate}}
           </p>
         </div>
       </div>

@@ -1,4 +1,6 @@
 import { Component } from "@angular/core";
+import { TranslateService } from "@ngx-translate/core";
+
 import { LocationService } from "../../../../shared/location.service";
 
 @Component({
@@ -17,5 +19,5 @@ export class AccidentChartFiltersComponent {
     {button: "Âge des victimes"},
   ];
 
-  constructor(private locationService: LocationService) { }
+  constructor(private locationService: LocationService, private translate: TranslateService) { }
 }
