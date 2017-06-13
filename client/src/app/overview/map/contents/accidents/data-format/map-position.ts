@@ -36,6 +36,7 @@ export class MapPosition {
     const result: MapPosition[] = [];
     let newTopLeft: Coordinate;
     let newBottowRight: Coordinate;
+    // We will add new sqare from north to south and then from west to east
     if (target.topLeft.isNorthOf(this.topLeft)) {
       newTopLeft = new Coordinate(target.topLeft.latitude, this.topLeft.longitude);
       newBottowRight = new Coordinate(this.topLeft.latitude, this.bottomRight.longitude);
