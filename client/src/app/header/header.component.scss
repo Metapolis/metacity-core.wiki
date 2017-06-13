@@ -6,18 +6,20 @@
 
 .subnav {
   border-bottom: 1px solid $gray-light;
+  position: relative;
 
   &::after {
     content: "";
     background-image: url("/assets/img/blueCity.svg");
     background-size: 250px;
     width: 250px;
-    height: 250px;
+    height: 119px;
     display: block;
     position: absolute;
-    top: 13px;
-    left: 70%;
+    bottom: 0px;
+    right: 0;
     opacity: 0.8;
+    background-position-y: -110px;
   }
 }
 

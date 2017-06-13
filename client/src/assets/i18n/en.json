@@ -12,6 +12,12 @@
           "text": "Map interraction"
         }
       },
+      "footer": {
+        "contact": "Contact",
+        "faq": "FAQ",
+        "terms": "Terms of Use",
+        "":"" 
+      },
       "graph": {
         "title": "Analysis",
         "link": {
