@@ -3,7 +3,7 @@ import { Component } from "@angular/core";
 import "leaflet.markercluster";
 
 import { MapContentService } from "../shared/map-content.service";
-import { MapContent } from "./contents/map-specific";
+import { MapContentInterface } from "./contents/map-content-interface";
 import { LocationService } from "../../shared/location.service";
 
 @Component({
@@ -13,7 +13,7 @@ import { LocationService } from "../../shared/location.service";
 })
 export class MapComponent {
 
-  private mapspecific: MapContent;
+  private mapspecific: MapContentInterface;
 
   private options = {
     layers: [
