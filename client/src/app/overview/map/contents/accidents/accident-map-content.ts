@@ -71,13 +71,13 @@ export class AccidentMapContent implements MapContent {
     this.map.addLayer(this.markers);
     this.getMapContentAndDraw();
     this.map.on("moveend", () => {
-      this.refresh();
+      this.getMapContentAndDraw();
     });
   }
 
-  public refresh(): void {
+  public reDraw(): void {
     this.markers.clearLayers();
-    this.getMapContentAndDraw();
+    this.drawMarkerCluster(this.data);
   }
 
   public setWeatherFilters(weatherFilters: number[]): void {
@@ -119,15 +119,14 @@ export class AccidentMapContent implements MapContent {
       this.covered.getMissingAreas(here).forEach((item, index, array) => {
         this.covered.extendWith(item);
         this.getMapSquareAndDraw(item);
+        return;
       });
     }
-    this.getMapSquareAndDraw(here);
   }
 
   private getMapSquareAndDraw(area: MapPosition, limit: number = 1, offset: number = 0) {
     this.httpRequestService.getRequestData(this.forgeRequest(limit, offset, area))
       .then((answer: string) => {
-        console.log(area);
         const elasticLimit: number = 10000;
         const subRequestLimit = 1000;
         const response = JSON.parse(answer);
@@ -144,7 +143,6 @@ export class AccidentMapContent implements MapContent {
         } else
           // If we need several request but still bellow the limit of the server we launch them
           if (response["total"] < elasticLimit) {
-            console.log("get other tields");
             while (response["total"] > 0) {
               offset = offset + limit;
               this.getMapSquareAndDraw(area, subRequestLimit, offset);
@@ -155,7 +153,6 @@ export class AccidentMapContent implements MapContent {
             area.splitFour().forEach((item, index, array) => {
               // TODO: uncomment bellow when we get accurate data
               // this.getMapSquareAndDraw(item);
-              console.log(response["total"]);
             });
           }
 
