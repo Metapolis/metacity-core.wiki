@@ -16,7 +16,6 @@ interface InitialBoundsInterface {
 }
 const ICON_SIZE: number = 50;
 const ICON_OFFSET: number = 25;
-const ONE_HUNDRED_THOUSAND: number = 100000;
 
 export class AccidentMapContent implements MapContent {
   private weatherFilters: number[];
@@ -89,8 +88,7 @@ export class AccidentMapContent implements MapContent {
     const bounds: L.LatLngBounds = this.map.getBounds();
     const NorthWest: L.LatLng = bounds.getNorthWest();
     const SouthdEast: L.LatLng = bounds.getSouthEast();
-    const mapPosition: MapPosition = new MapPosition(new Coordinate(NorthWest.lat, NorthWest.lng), new Coordinate(SouthdEast.lat, SouthdEast.lng));
-    return mapPosition;
+    return new MapPosition(new Coordinate(NorthWest.lat, NorthWest.lng), new Coordinate(SouthdEast.lat, SouthdEast.lng));
   }
 
   private forgeRequest(limit: number, offset: number, area: MapPosition): RequestForm {
@@ -106,12 +104,24 @@ export class AccidentMapContent implements MapContent {
       ]
     };
     return request;
-
   }
 
   private getMapContentAndDraw(): void {
-    // waiting for a real server communication we will continue to use mock data
-    this.getMapSquareAndDraw(this.getMapPosition());
+    const here: MapPosition = this.getMapPosition();
+    if (typeof (this.covered) === "undefined") {
+      this.covered = here;
+      this.getMapSquareAndDraw(here);
+      return;
+    }
+    if (here.isIn(this.covered)) {
+      return;
+    } else {
+      this.covered.getMissingAreas(here).forEach((item, index, array) => {
+        this.covered.extendWith(item);
+        this.getMapSquareAndDraw(item);
+      });
+    }
+    this.getMapSquareAndDraw(here);
   }
 
   private getMapSquareAndDraw(area: MapPosition, limit: number = 1, offset: number = 0) {
@@ -122,15 +132,17 @@ export class AccidentMapContent implements MapContent {
         const subRequestLimit = 1000;
         const response = JSON.parse(answer);
         const result = response["results"] as AccidentSummary[];
+        // If we have enough capacity to treat the data, we do it
         if ((response["total"] < subRequestLimit || offset > 0)) {
+          // check if we already have data or then request it again
           if (limit > 1) {
-            console.log("print data");
             this.drawMarkerCluster(result);
             this.data.concat(result);
           } else {
             this.getMapSquareAndDraw(area, subRequestLimit);
           }
         } else
+          // If we need several request but still bellow the limit of the server we launch them
           if (response["total"] < elasticLimit) {
             console.log("get other tields");
             while (response["total"] > 0) {
@@ -138,9 +150,10 @@ export class AccidentMapContent implements MapContent {
               this.getMapSquareAndDraw(area, subRequestLimit, offset);
               response["total"] -= limit;
             }
+            // If we need something over the server capacity we split our area in four and to it all over again
           } else {
-            console.log("miaou");
-            area.splitfour().forEach((item, index, array) => {
+            area.splitFour().forEach((item, index, array) => {
+              // TODO: uncomment bellow when we get accurate data
               // this.getMapSquareAndDraw(item);
               console.log(response["total"]);
             });
