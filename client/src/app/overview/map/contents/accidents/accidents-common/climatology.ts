@@ -1,5 +1,5 @@
-import { Luminosity } from "./enum/luminosity";
-import { AtmosphericCondition } from "./enum/atmospheric-condition";
+import { Luminosity } from "../../../../../common/enum/accident/luminosity";
+import { AtmosphericCondition } from "../../../../../common/enum/accident/atmospheric-condition";
 
 /**
  * Data transfer object with all details about a climatology

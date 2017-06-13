@@ -1,5 +1,5 @@
 import { Location } from "./location";
-import { CollisionType } from "./enum/collision-type";
+import { CollisionType } from "../../../../../common/enum/accident/collision-type";
 import { Climatology } from "./climatology";
 
 /**

@@ -1,45 +1,34 @@
 import * as d3 from "d3-request";
-import { MapContent } from "../map-specific";
 import * as fmt from "sprintf-js";
 
 import { HttpRequestService } from "../../../../shared/http-request.service";
+import { MapContentInterface } from "../map-content-interface";
 import { RequestForm } from "../../../../common/request-form";
-import { AccidentSummary } from "./data-format/accident-summary";
-import { AtmosphericCondition } from "./data-format/enum/atmospheric-condition";
-import { CollisionType } from "./data-format/enum/collision-type";
-import { MapPosition } from "./data-format/map-position";
-import { Coordinate } from "./data-format/coordinate";
+import { AccidentSummary } from "./accidents-common/accident-summary";
+import { AtmosphericCondition } from "../../../../common/enum/accident/atmospheric-condition";
+import { CollisionType } from "../../../../common/enum/accident/collision-type";
+import { MapPosition } from "../map-common/map-position";
+import { Coordinate } from "../map-common/coordinate";
+import { MapPointIcon } from "../map-common/map-point-icon";
+import { AccidentMapConfig } from "./accidents-map-config";
 
-interface InitialBoundsInterface {
-  northWest: L.LatLng;
-  southEast: L.LatLng;
-}
-const ICON_SIZE: number = 50;
-const ICON_OFFSET: number = 25;
-
-export class AccidentMapContent implements MapContent {
+export class AccidentMapContent implements MapContentInterface {
+  private conf: AccidentMapConfig;
   private weatherFilters: number[];
   private weatherFiltersMap: string[];
   private collisionMap: string[];
-  private icon: {
-    icon: L.Icon
-  };
+  private icon: MapPointIcon;
   private map: L.Map;
   private markers: L.MarkerClusterGroup;
   private data: AccidentSummary[];
   private covered: MapPosition;
 
   constructor(private httpRequestService: HttpRequestService) {
+    this.conf = new AccidentMapConfig();
     this.data = [];
     this.weatherFilters = Array.from({ length: 9 }, (v, k) => k + 1);
     this.markers = L.markerClusterGroup({ chunkedLoading: true });
-    this.icon = {
-      icon: L.icon({
-        iconSize: [ICON_SIZE, ICON_SIZE],
-        iconAnchor: [ICON_OFFSET, ICON_OFFSET],
-        iconUrl: "assets/markers.png",
-      })
-    };
+    this.icon = new MapPointIcon(this.conf.ICON_SIZE, this.conf.ICON_OFFSET, this.conf.ICON_URL);
 
     this.weatherFiltersMap = new Array<string>(
       "empty",
@@ -161,7 +150,7 @@ export class AccidentMapContent implements MapContent {
       .catch((err: any) => { alert("Data not available ==> " + err); });
   }
 
-  public drawMarkerCluster(mapContent: AccidentSummary[]): void {
+  private drawMarkerCluster(mapContent: AccidentSummary[]): void {
     const points: L.Marker[] = [];
     mapContent.forEach((item, index, array) => {
       if (this.filterCompliant(item)) {

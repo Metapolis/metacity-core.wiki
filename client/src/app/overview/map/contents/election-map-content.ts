@@ -1,9 +1,9 @@
 import * as d3 from "d3-request";
-import { MapContent } from "./map-specific";
+import { MapContentInterface } from "./map-content-interface";
 
 const MAX_POLLING: number = 55;
 
-export class ElectionMapContent implements MapContent {
+export class ElectionMapContent implements MapContentInterface {
 
   private option: L.GeoJSONOptions;
   private electionDataPath: string;
