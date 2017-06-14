@@ -5,8 +5,8 @@ export class MapPosition {
   public bottomRight: Coordinate;
 
   constructor(topLeft: Coordinate, bottomRight: Coordinate) {
-    this.topLeft = topLeft,
-      this.bottomRight = bottomRight;
+    this.topLeft = topLeft;
+    this.bottomRight = bottomRight;
   }
 
   public splitFour(): MapPosition[] {
@@ -68,4 +68,5 @@ export class MapPosition {
     }
   }
 
-};
+}
+;
