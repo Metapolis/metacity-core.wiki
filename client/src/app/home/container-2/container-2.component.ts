@@ -1,4 +1,6 @@
 import { Component } from "@angular/core";
+import { TranslateService } from "@ngx-translate/core";
+
 import { AssetService } from "../../shared/asset.service";
 import { Link } from "../../common/link";
 
@@ -8,22 +10,22 @@ import { Link } from "../../common/link";
   styleUrls: ["../home.component.scss"],
 })
 export class Container2Component {
-  private thematiqueslinks1: Link[] = [
-    {src: "/", text: "Accessibilité"},
-    {src: "/", text: "Urbanisme"},
-    {src: "/", text: "Territoire"},
-    {src: "/", text: "Citoyenneté"},
-    {src: "/", text: "Économie"},
-    {src: "/", text: "Éducation & Jeunesse"},
+  private thematicsLinks1: Link[] = [
+    {src: "/", text: "home.container-2.category.accessibility"},
+    {src: "/", text: "home.container-2.category.town-planning"},
+    {src: "/", text: "home.container-2.category.territory"},
+    {src: "/", text: "home.container-2.category.citizenship"},
+    {src: "/", text: "home.container-2.category.economy"},
+    {src: "/", text: "home.container-2.category.education-young"},
   ];
-  private thematiqueslinks2: Link[] = [
-    {src: "/", text: "Environnement"},
-    {src: "/", text: "Sports & Loisirs"},
-    {src: "/", text: "Santé"},
-    {src: "/", text: "Sécurité"},
-    {src: "/", text: "Mobilité"},
-    {src: "/", text: "Culture & Tourisme"},
+private thematicsLinks2: Link[] = [
+    {src: "/", text: "home.container-2.category.environment"},
+    {src: "/", text: "home.container-2.category.sports-leisure"},
+    {src: "/", text: "home.container-2.category.health"},
+    {src: "/", text: "home.container-2.category.security"},
+    {src: "/", text: "home.container-2.category.mobility"},
+    {src: "/", text: "home.container-2.category.culture-tourism"},
   ];
-  constructor(private assets: AssetService) {}
+  constructor(private assets: AssetService, private translate: TranslateService) {}
 
 }

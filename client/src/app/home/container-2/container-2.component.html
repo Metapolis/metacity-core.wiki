@@ -2,13 +2,13 @@
 <div class="container">
   <div class="card">
     <div class="card-block">
-      <h4 class="card-title text-left">Les thématiques</h4>
+      <h4 class="card-title text-left">{{"home.container-2.title" | translate}}</h4>
       <div class="card-text row">
         <div class="col-md-4">
           <ul class="text-center space-element">
-            <a *ngFor="let link of thematiqueslinks1" routerLink="{{link.src}}" routerLinkActive="active">
+            <a *ngFor="let link of thematicsLinks1" routerLink="{{link.src}}" routerLinkActive="active">
               <li>
-                <h6>{{link.text}}</h6>
+                <h6>{{link.text | translate}}</h6>
               </li>
             </a>
           </ul>
@@ -18,9 +18,9 @@
         </div>
         <div class="col-md-4">
           <ul class="text-center space-element">
-            <a *ngFor="let link of thematiqueslinks2" routerLink="{{link.src}}" routerLinkActive="active">
+            <a *ngFor="let link of thematicsLinks2" routerLink="{{link.src}}" routerLinkActive="active">
               <li>
-                <h6>{{link.text}}</h6>
+                <h6>{{link.text | translate}}</h6>
               </li>
             </a>
           </ul>

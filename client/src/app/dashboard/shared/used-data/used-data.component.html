@@ -1,11 +1,11 @@
 <div class="card">
   <div class="card-block jdd">
-    <h4 class="card-title">Jeux de données utilisés</h4>
+    <h4 class="card-title">{{"app.used-data.title" | translate}}</h4>
     <div class="card-text">
       <div class="row justify-content-center {{theme}}">
         <div *ngFor="let dataset of datasets" class="block_jdd">
-          <h6 class="text-center">{{dataset.title}}</h6>
-          <p>{{dataset.content}}</p>
+          <h6 class="text-center">{{dataset.title | translate }}</h6>
+          <p [innerHTML]="dataset.content | translate"></p>
         </div>
       </div>
     </div>

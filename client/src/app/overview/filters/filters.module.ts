@@ -5,6 +5,8 @@ import { CommonModule } from "@angular/common";
 import { Ng2SelectModule } from "ng2-material-select";
 import { MaterialModule, MdButtonModule, MdCheckboxModule } from "@angular/material";
 
+import { SharedModule } from "../../shared/shared.module";
+
 // Components
 import { AccidentMapFiltersComponent } from "./accidents/accident-map-filters/accident-map-filters.component";
 import { AccidentChartFiltersComponent } from "./accidents/accident-chart-filters/accident-chart-filters.component";
@@ -25,7 +27,8 @@ import { OverviewRoutingModule } from "../overview-routing.module";
     MaterialModule,
     MdButtonModule,
     MdCheckboxModule,
-    OverviewRoutingModule
+    OverviewRoutingModule,
+    SharedModule
   ],
   declarations: [
     AccidentMapFiltersComponent,
