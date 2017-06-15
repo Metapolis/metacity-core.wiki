@@ -11,6 +11,7 @@ import { MapPosition } from "../map-common/map-position";
 import { Coordinate } from "../map-common/coordinate";
 import { MapPointIcon } from "../map-common/map-point-icon";
 import { AccidentMapConfig } from "./accidents-map-config";
+import { TranslateService } from "@ngx-translate/core";
 
 export class AccidentMapContent implements MapContentInterface {
   private conf: AccidentMapConfig;
@@ -23,26 +24,14 @@ export class AccidentMapContent implements MapContentInterface {
   private data: AccidentSummary[];
   private covered: MapPosition;
 
-  constructor(private httpRequestService: HttpRequestService) {
+  constructor(private httpRequestService: HttpRequestService, private translate: TranslateService) {
     this.conf = new AccidentMapConfig();
     this.data = [];
-    this.weatherFilters = Array.from({ length: 9 }, (v, k) => k + 1);
+    this.weatherFilters = [];
     this.markers = L.markerClusterGroup({ chunkedLoading: true });
     this.icon = new MapPointIcon(this.conf.ICON_SIZE, this.conf.ICON_OFFSET, this.conf.ICON_URL);
-
-    this.weatherFiltersMap = new Array<string>(
-      "empty",
-      "Normale",
-      "Pluie légère",
-      "Pluie forte",
-      "Neige - grêle",
-      "Brouillard - fumée",
-      "Vent fort - tempête",
-      "Temps éblouissant",
-      "Temps couvert",
-      "Autre"
-    );
-
+    // const miaou: string = await this.translate.get("home.container-1.title");
+    // console.log(miaou);
     this.collisionMap = new Array<string>(
       "empty",
       "Deux véhicules - frontale",
@@ -61,6 +50,7 @@ export class AccidentMapContent implements MapContentInterface {
     this.getMapContentAndDraw();
     this.map.on("moveend", () => {
       this.getMapContentAndDraw();
+      alert(this.getPopUpContent({ id: 1, location: { address: "miaou", latitude: 1, longitude: 1 }, collisionType: "miaou", climatology: { luminosity: "robert", atmosphericCondition: "NORMAL" } }));
     });
   }
 
@@ -166,7 +156,7 @@ export class AccidentMapContent implements MapContentInterface {
   private getPopUpContent(point: AccidentSummary): string {
     return "<h6>" + point.location.address + "</h6>" +
       "<hr>" +
-      "<b>meteo</b>: " + this.weatherFiltersMap[AtmosphericCondition[point.climatology.atmosphericCondition]] +
+      "<b>meteo</b>: {{" + "home.container-1.title" + "| translate}}" +
       "<br>" +
       "<b>type de collision</b>: " + this.collisionMap[CollisionType[point.collisionType]];
   }

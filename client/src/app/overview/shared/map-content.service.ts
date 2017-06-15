@@ -1,8 +1,8 @@
 import { Injectable } from "@angular/core";
+import { TranslateService } from "@ngx-translate/core";
 
 import { AccidentMapContent } from "../map/contents/accidents/accident-map-content";
 import { ElectionMapContent } from "../map/contents/election-map-content";
-
 import { AccidentMapControl } from "./map-control/accident-map-control";
 import { ElectionMapControl } from "./map-control/election-map-control";
 import { MapContentInterface } from "../map/contents/map-content-interface";
@@ -19,11 +19,11 @@ export class MapContentService {
     [candidate: string]: string
   } = {};
 
-  constructor(private httpRequestService: HttpRequestService) { }
+  constructor(private httpRequestService: HttpRequestService, private translate: TranslateService) { }
 
   public getMapContent(): Promise<MapContentInterface> {
     if (this.selectedMap === "accident-map") {
-      this.accidentMap = new AccidentMapContent(this.httpRequestService);
+      this.accidentMap = new AccidentMapContent(this.httpRequestService, this.translate);
       this.accidentMapControl = new AccidentMapControl(this.accidentMap);
       return Promise.resolve(this.accidentMap);
     }

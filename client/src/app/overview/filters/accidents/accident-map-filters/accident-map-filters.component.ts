@@ -30,14 +30,13 @@ export class AccidentMapFiltersComponent {
   private weatherFiltersList: WeatherFiltersElement[];
 
   constructor(private mapcontentservice: MapContentService, private locationService: LocationService) {
-    // this.resetWeatherFilter();
-    // this.
+    this.resetWeatherFilter();
+    // this.setWeatherFilterOnMap();
   }
 
   private check(curentBox: HTMLInputElement) {
     this.setOneWeatherFilter(Number(curentBox.value), curentBox.checked);
-    console.log("miaou " + curentBox.value + " " + curentBox.checked);
-    this.setWeatherFilterService();
+    this.setWeatherFilterOnMap();
   }
 
   public setOneWeatherFilter(code: number, value: boolean) {
@@ -62,7 +61,7 @@ export class AccidentMapFiltersComponent {
     }
   }
 
-  public setWeatherFilterService() {
+  public setWeatherFilterOnMap() {
     const list: number[] = [];
     for (const element in this.weatherFiltersList) {
       if (this.weatherFiltersList[element]["value"]) {
