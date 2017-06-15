@@ -2,18 +2,18 @@ import { AccidentMapContent } from "../../map/contents/accidents/accident-map-co
 
 export class AccidentMapControl {
   private accidentMap: AccidentMapContent;
-  private weatherFilters: Array<{ name: string, code: number, value: boolean }>;
+  private weatherFilters: number[];
 
   constructor(accidentMap: AccidentMapContent) {
     this.accidentMap = accidentMap;
   }
 
-  public setWeatherFilter(weatherFilters: Array<{ name: string, code: number, value: boolean }>) {
+  public setWeatherFilter(weatherFilters: number[]) {
     this.weatherFilters = weatherFilters;
-    this.accidentMap.setWeatherFilters(this.getWeatherFiltersList());
+    this.accidentMap.setWeatherFilters(this.weatherFilters);
     this.accidentMap.reDraw();
   }
-
+  
   public getWeatherFiltersList() {
     const list: number[] = [];
     for (const element in this.weatherFilters) {
@@ -23,5 +23,4 @@ export class AccidentMapControl {
     }
     return list;
   }
-
 }

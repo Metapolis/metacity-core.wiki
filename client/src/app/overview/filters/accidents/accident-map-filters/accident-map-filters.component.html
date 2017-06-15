@@ -3,7 +3,7 @@
   <app-accident-view-switcher></app-accident-view-switcher>
   <div class="choice choice-content d-flex flex-column">
     <p *ngIf="multipleValuesModel.length">
-      <span>Vous avez séléctionné
+      <span>Vous avez séléctionné :
       </span>
       <span *ngFor="let option of multipleValuesModel">
         {{ option.value }},
@@ -17,29 +17,9 @@
           <div>
             <fieldset class="demo-fieldset">
               <div layout="row" layout-wrap flex>
-                <div flex-xs flex="50">
-                  <md-checkbox #Pluie value="Pluie" (change)="check(Pluie)" [checked]="true" aria-label="Select All" ng-checked="isChecked()" md-indeterminate="isIndeterminate()" ng-click="toggleAll()">
-                    <span ng-if="isChecked()">Pluie</span>
-                  </md-checkbox>
-                </div>
-                <div flex-xs flex="50">
-                  <md-checkbox #Vent value="Vent" (change)="check(Vent)" [checked]="true" aria-label="Select All" ng-checked="isChecked()" md-indeterminate="isIndeterminate()" ng-click="toggleAll()">
-                    <span ng-if="isChecked()">Vents forts</span>
-                  </md-checkbox>
-                </div>
-                <div flex-xs flex="50">
-                  <md-checkbox #Brouillard value="Brouillard" (change)="check(Brouillard)" [checked]="true" aria-label="Select All" ng-checked="isChecked()" md-indeterminate="isIndeterminate()" ng-click="toggleAll()">
-                    <span ng-if="isChecked()">Brouillard</span>
-                  </md-checkbox>
-                </div>
-                <div flex-xs flex="50">
-                  <md-checkbox #Beau value="Beau" (change)="check(Beau)" [checked]="true" aria-label="Select All" ng-checked="isChecked()" md-indeterminate="isIndeterminate()" ng-click="toggleAll()">
-                    <span ng-if="isChecked()">Beau temps</span>
-                  </md-checkbox>
-                </div>
-                <div flex-xs flex="50">
-                  <md-checkbox #Neige value="Neige" (change)="check(Neige)" [checked]="true" aria-label="Select All" ng-checked="isChecked()" md-indeterminate="isIndeterminate()" ng-click="toggleAll()">
-                    <span ng-if="isChecked()">Neige</span>
+                <div *ngFor="let filter of weatherFiltersList" flex-xs flex="50">
+                  <md-checkbox #curbox value="{{filter.code}}" (change)="check(curbox)" [checked]="true" aria-label="Select All" ng-checked="isChecked()" md-indeterminate="isIndeterminate()" ng-click="toggleAll()">
+                    <span ng-if="isChecked()">{{"overview.accident-map-filters." + filter.name | translate}}</span>
                   </md-checkbox>
                 </div>
               </div>

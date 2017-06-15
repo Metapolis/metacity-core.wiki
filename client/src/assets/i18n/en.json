@@ -16,7 +16,7 @@
         "contact": "Contact",
         "faq": "FAQ",
         "terms": "Terms of Use",
-        "":"" 
+        "": ""
       },
       "graph": {
         "title": "Analysis",
@@ -100,7 +100,16 @@
       "title": "Traffic and accidents at "
     },
     "accident-map-filters": {
-      "title": "Traffic and accidents at "
+      "title": "Traffic and accidents at ",
+      "NORMAL" : "Normal",
+      "LIGHT_RAIN": "Light rain",
+      "HEAVY_RAIN": "Heavy rain",
+      "SNOW_OR_HAIL": "Snow or hail",
+      "FOG_OR_SMOG": "For or Smog",
+      "STRONG_WIND": "String wind",
+      "DAZZLING_WEATHER": "Dazzling weather",
+      "CLOUDY_WEATHER": "Cloudy weather",
+      "OTHERS": "Other"
     },
     "generic-nav-panel": {
       "title": "Data Visualisations",

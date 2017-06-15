@@ -1,4 +1,5 @@
 {
+  "foobar": "hello world",
   "app": {
     "accident-view-switcher": {
       "analysis": "Analysis",
@@ -10,6 +11,12 @@
         "link": {
           "text": "Map interraction"
         }
+      },
+      "footer": {
+        "contact": "Contact",
+        "faq": "FAQ",
+        "terms": "Terms of Use",
+        "": ""
       },
       "graph": {
         "title": "Analysis",
@@ -93,7 +100,16 @@
       "title": "Traffic and accidents at "
     },
     "accident-map-filters": {
-      "title": "Traffic and accidents at "
+      "title": "Traffic and accidents at ",
+      "NORMAL": "Normale",
+      "LIGHT_RAIN": "Pluie légère",
+      "HEAVY_RAIN": "Pluie forte",
+      "SNOW_OR_HAIL": "Neige - grêle",
+      "FOG_OR_SMOG": "Brouillard - fumée",
+      "STRONG_WIND": "Vent fort - tempête",
+      "DAZZLING_WEATHER": "Temps éblouissant",
+      "CLOUDY_WEATHER": "Temps couvert",
+      "OTHERS": "Autre"
     },
     "generic-nav-panel": {
       "title": "Data Visualisations",
