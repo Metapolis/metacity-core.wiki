@@ -1,5 +1,6 @@
 import * as d3 from "d3-request";
 import * as fmt from "sprintf-js";
+// import {Observable} from "rxjs/Observable";
 
 import { HttpRequestService } from "../../../../shared/http-request.service";
 import { MapContentInterface } from "../map-content-interface";
@@ -30,8 +31,6 @@ export class AccidentMapContent implements MapContentInterface {
     this.weatherFilters = [];
     this.markers = L.markerClusterGroup({ chunkedLoading: true });
     this.icon = new MapPointIcon(this.conf.ICON_SIZE, this.conf.ICON_OFFSET, this.conf.ICON_URL);
-    // const miaou: string = await this.translate.get("home.container-1.title");
-    // console.log(miaou);
     this.collisionMap = new Array<string>(
       "empty",
       "Deux véhicules - frontale",
@@ -48,9 +47,10 @@ export class AccidentMapContent implements MapContentInterface {
     this.map = map;
     this.map.addLayer(this.markers);
     this.getMapContentAndDraw();
+    this.data = [{ id: 1, location: { address: "miaou", latitude: 44.8635, longitude: -0.6290 }, collisionType: "miaou", climatology: { luminosity: "robert", atmosphericCondition: "NORMAL" } }];
+    this.drawMarkerCluster([{ id: 1, location: { address: "miaou", latitude: 44.8635, longitude: -0.6290 }, collisionType: "miaou", climatology: { luminosity: "robert", atmosphericCondition: "NORMAL" } }]);
     this.map.on("moveend", () => {
       this.getMapContentAndDraw();
-      alert(this.getPopUpContent({ id: 1, location: { address: "miaou", latitude: 1, longitude: 1 }, collisionType: "miaou", climatology: { luminosity: "robert", atmosphericCondition: "NORMAL" } }));
     });
   }
 
@@ -140,28 +140,32 @@ export class AccidentMapContent implements MapContentInterface {
       .catch((err: any) => { alert("Data not available ==> " + err); });
   }
 
-  private drawMarkerCluster(mapContent: AccidentSummary[]): void {
+  private async drawMarkerCluster(mapContent: AccidentSummary[]): Promise<void> {
     const points: L.Marker[] = [];
-    mapContent.forEach((item, index, array) => {
+    for (const item of mapContent) {
       if (this.filterCompliant(item)) {
         const lat_lon = [item.location.latitude, item.location.longitude] as L.LatLngExpression;
         const point = L.marker(lat_lon, this.icon);
-        point.bindPopup(this.getPopUpContent(item));
+        point.bindPopup(await this.getPopUpContent(item));
         points.push(point);
       }
-    });
+    }
     this.markers.addLayers(points);
   }
 
-  private getPopUpContent(point: AccidentSummary): string {
+  private async getPopUpContent(point: AccidentSummary): Promise<string> {
+    const weather: string = await this.translate.get("home.container-1.title").first().toPromise();
     return "<h6>" + point.location.address + "</h6>" +
       "<hr>" +
-      "<b>meteo</b>: {{" + "home.container-1.title" + "| translate}}" +
+      "<b>meteo</b>: " + weather +
       "<br>" +
       "<b>type de collision</b>: " + this.collisionMap[CollisionType[point.collisionType]];
   }
 
   private filterCompliant(item: AccidentSummary): boolean {
+    console.log(item.climatology.atmosphericCondition);
+    console.log(this.weatherFilters);
+    console.log(this.weatherFilters.indexOf(AtmosphericCondition[item.climatology.atmosphericCondition]));
     return this.weatherFilters.indexOf(AtmosphericCondition[item.climatology.atmosphericCondition]) >= 0;
   }
 }

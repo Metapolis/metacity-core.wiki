@@ -23,8 +23,12 @@ export class MapContentService {
 
   public getMapContent(): Promise<MapContentInterface> {
     if (this.selectedMap === "accident-map") {
-      this.accidentMap = new AccidentMapContent(this.httpRequestService, this.translate);
-      this.accidentMapControl = new AccidentMapControl(this.accidentMap);
+      if (!this.accidentMap) {
+        this.accidentMap = new AccidentMapContent(this.httpRequestService, this.translate);
+      }
+      if (!this.accidentMapControl) {
+        this.accidentMapControl = new AccidentMapControl(this.accidentMap);
+      }
       return Promise.resolve(this.accidentMap);
     }
     if (this.selectedMap === "election-map") {

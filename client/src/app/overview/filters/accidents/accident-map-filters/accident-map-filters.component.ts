@@ -1,4 +1,4 @@
-import { Component } from "@angular/core";
+import { Component, OnInit } from "@angular/core";
 import { Ng2SelectModule } from "ng2-material-select";
 import "hammerjs";
 
@@ -13,7 +13,7 @@ import { WeatherFiltersElement } from "./weather-filters-element";
   styleUrls: ["../../generique-filters.component.scss"]
 })
 
-export class AccidentMapFiltersComponent {
+export class AccidentMapFiltersComponent implements OnInit {
   private vehicules = [
     { value: "voiture", id: 0 },
     { value: "vélo", id: 1 },
@@ -29,9 +29,14 @@ export class AccidentMapFiltersComponent {
 
   private weatherFiltersList: WeatherFiltersElement[];
 
-  constructor(private mapcontentservice: MapContentService, private locationService: LocationService) {
+  constructor(private mapcontentservice: MapContentService, private locationService: LocationService) { }
+
+  public ngOnInit() {
+    this.mapcontentservice.setSelectedMap("accident-map");
+    this.mapcontentservice.getMapContent();
     this.resetWeatherFilter();
-    // this.setWeatherFilterOnMap();
+    this.setWeatherFilterOnMap();
+
   }
 
   private check(curentBox: HTMLInputElement) {
