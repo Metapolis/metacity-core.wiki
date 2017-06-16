@@ -32,11 +32,9 @@ export class AccidentMapFiltersComponent implements OnInit {
   constructor(private mapcontentservice: MapContentService, private locationService: LocationService) { }
 
   public ngOnInit() {
-    this.mapcontentservice.setSelectedMap("accident-map");
-    this.mapcontentservice.getMapContent();
+    this.initMapControl();
     this.resetWeatherFilter();
     this.setWeatherFilterOnMap();
-
   }
 
   private check(curentBox: HTMLInputElement) {
@@ -74,6 +72,11 @@ export class AccidentMapFiltersComponent implements OnInit {
       }
     }
     this.mapcontentservice.accidentMapControl.setWeatherFilter(list);
+  }
+
+  private initMapControl() {
+    this.mapcontentservice.setSelectedMap("accident-map");
+    this.mapcontentservice.getMapContent();
   }
 
 }

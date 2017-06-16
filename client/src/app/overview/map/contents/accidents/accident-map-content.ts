@@ -31,24 +31,12 @@ export class AccidentMapContent implements MapContentInterface {
     this.weatherFilters = [];
     this.markers = L.markerClusterGroup({ chunkedLoading: true });
     this.icon = new MapPointIcon(this.conf.ICON_SIZE, this.conf.ICON_OFFSET, this.conf.ICON_URL);
-    this.collisionMap = new Array<string>(
-      "empty",
-      "Deux véhicules - frontale",
-      "Deux véhicules - par l’arrière",
-      "Deux véhicules - par le coté",
-      "Trois véhicules et plus – en chaîne",
-      "Trois véhicules et plus  - collisions multiples",
-      "Autre collision",
-      "Sans collision"
-    );
   }
 
   public onMapReady(map: L.Map) {
     this.map = map;
     this.map.addLayer(this.markers);
     this.getMapContentAndDraw();
-    this.data = [{ id: 1, location: { address: "miaou", latitude: 44.8635, longitude: -0.6290 }, collisionType: "miaou", climatology: { luminosity: "robert", atmosphericCondition: "NORMAL" } }];
-    this.drawMarkerCluster([{ id: 1, location: { address: "miaou", latitude: 44.8635, longitude: -0.6290 }, collisionType: "miaou", climatology: { luminosity: "robert", atmosphericCondition: "NORMAL" } }]);
     this.map.on("moveend", () => {
       this.getMapContentAndDraw();
     });
@@ -154,12 +142,15 @@ export class AccidentMapContent implements MapContentInterface {
   }
 
   private async getPopUpContent(point: AccidentSummary): Promise<string> {
-    const weather: string = await this.translate.get("home.container-1.title").first().toPromise();
+    const weather: string = await this.translate.get("common.enum.accident.atmosphericCondition."
+      + point.climatology).first().toPromise();
+    const collision: string = await this.translate.get("common.enum.accident.collision-type."
+      + point.collisionType).first().toPromise();
     return "<h6>" + point.location.address + "</h6>" +
       "<hr>" +
       "<b>meteo</b>: " + weather +
       "<br>" +
-      "<b>type de collision</b>: " + this.collisionMap[CollisionType[point.collisionType]];
+      "<b>type de collision</b>: " + collision;
   }
 
   private filterCompliant(item: AccidentSummary): boolean {
