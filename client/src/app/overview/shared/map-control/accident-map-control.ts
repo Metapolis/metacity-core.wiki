@@ -13,7 +13,7 @@ export class AccidentMapControl {
     this.accidentMap.setWeatherFilters(this.weatherFilters);
     this.accidentMap.reDraw();
   }
-  
+
   public getWeatherFiltersList() {
     const list: number[] = [];
     for (const element in this.weatherFilters) {

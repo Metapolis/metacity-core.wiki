@@ -89,8 +89,8 @@ export class AccidentMapContent implements MapContentInterface {
       this.covered.getMissingAreas(here).forEach((item, index, array) => {
         this.covered.extendWith(item);
         this.getMapSquareAndDraw(item);
-        return;
       });
+      return;
     }
   }
 
