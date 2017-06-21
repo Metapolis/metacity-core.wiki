@@ -1,35 +1,35 @@
 {
   "foobar": "hello world",
+  "common": {
+    "enum": {
+      "accident": {
+        "atmospheric-condition": {
+          "NORMAL": "Normale",
+          "LIGHT_RAIN": "Pluie légère",
+          "HEAVY_RAIN": "Pluie forte",
+          "SNOW_OR_HAIL": "Neige - grêle",
+          "FOG_OR_SMOG": "Brouillard - fumée",
+          "STRONG_WIND": "Vent fort - tempête",
+          "DAZZLING_WEATHER": "Temps éblouissant",
+          "CLOUDY_WEATHER": "Temps couvert",
+          "OTHERS": "Autre"
+        },
+        "collision-type": {
+          "TWO_CARS_FRONTAL": "Deux voitures frontal",
+          "TWO_CARS_BACKSIDE": "Deux voitures par l'arrière",
+          "TWO_CARS_ON_SIDE": "Deux voitures sûr le côté",
+          "THREE_AND_MORE_IN_CHAIN": "Trois voitures ou plus à la suite",
+          "THREE_AND_MORE_MULTIPLE_COLLISION": "Trois voitures et plus dans un carambolage",
+          "OTHERS": "Autres",
+          "WITHOUT_COLLISION": "Sans collision"
+        }
+      }
+    }
+  },
   "app": {
     "accident-view-switcher": {
       "analysis": "Analysis",
       "map": "Map"
-    },
-    "common": {
-      "enum": {
-        "accident": {
-          "atmospheric-condition": {
-            "NORMAL": "Normale",
-            "LIGHT_RAIN": "Pluie légère",
-            "HEAVY_RAIN": "Pluie forte",
-            "SNOW_OR_HAIL": "Neige - grêle",
-            "FOG_OR_SMOG": "Brouillard - fumée",
-            "STRONG_WIND": "Vent fort - tempête",
-            "DAZZLING_WEATHER": "Temps éblouissant",
-            "CLOUDY_WEATHER": "Temps couvert",
-            "OTHERS": "Autre"
-          },
-          "collision-type": {
-            "TWO_CARS_FRONTAL": "Deux voitures frontal",
-            "TWO_CARS_BACKSIDE": "Deux voitures par l'arrière",
-            "TWO_CARS_ON_SIDE": "Deux voitures sûr le côté",
-            "THREE_AND_MORE_IN_CHAIN": "Trois voitures ou plus à la suite",
-            "THREE_AND_MORE_MULTIPLE_COLLISION": "Trois voitures et plus dans un carambolage",
-            "OTHERS": "Autres",
-            "WITHOUT_COLLISION": "Sans collision"
-          }
-        }
-      }
     },
     "dbaccident": {
       "map": {
@@ -126,7 +126,7 @@
       "title": "Traffic and accidents at "
     },
     "accident-map-filters": {
-      "title": "Traffic and accidents at ",
+      "title": "Traffic and accidents at "
     },
     "generic-nav-panel": {
       "title": "Data Visualisations",

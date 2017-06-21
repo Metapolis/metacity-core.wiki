@@ -44,6 +44,7 @@ export class AccidentMapContent implements MapContentInterface {
 
   public reDraw(): void {
     this.markers.clearLayers();
+    console.log(this.data);
     this.drawMarkerCluster(this.data);
   }
 
@@ -59,6 +60,8 @@ export class AccidentMapContent implements MapContentInterface {
   }
 
   private forgeRequest(limit: number, offset: number, area: MapPosition): RequestForm {
+    console.log("[[" + area.topLeft.latitude + "|" + area.topLeft.longitude + "]|["
+          + area.bottomRight.latitude + "|" + area.bottomRight.longitude + "]]");
     const request: RequestForm = {
       path: "traffics/accidents",
       params: [
@@ -96,6 +99,7 @@ export class AccidentMapContent implements MapContentInterface {
       .then((answer: string) => {
         const elasticLimit: number = 10000;
         const subRequestLimit = 1000;
+        console.log(answer);
         const response = JSON.parse(answer);
         const result = response["results"] as AccidentSummary[];
         // If we have enough capacity to treat the data, we do it
@@ -103,7 +107,7 @@ export class AccidentMapContent implements MapContentInterface {
           // check if we already have data or then request it again
           if (limit > 1) {
             this.drawMarkerCluster(result);
-            this.data.concat(result);
+            this.data = this.data.concat(result);
           } else {
             this.getMapSquareAndDraw(area, subRequestLimit);
           }
@@ -142,8 +146,8 @@ export class AccidentMapContent implements MapContentInterface {
   }
 
   private async getPopUpContent(point: AccidentSummary): Promise<string> {
-    const weather: string = await this.translate.get("common.enum.accident.atmosphericCondition."
-      + point.climatology).first().toPromise();
+    const weather: string = await this.translate.get("common.enum.accident.atmospheric-condition."
+      + point.climatology.atmosphericCondition).first().toPromise();
     const collision: string = await this.translate.get("common.enum.accident.collision-type."
       + point.collisionType).first().toPromise();
     return "<h6>" + point.location.address + "</h6>" +
@@ -154,9 +158,6 @@ export class AccidentMapContent implements MapContentInterface {
   }
 
   private filterCompliant(item: AccidentSummary): boolean {
-    console.log(item.climatology.atmosphericCondition);
-    console.log(this.weatherFilters);
-    console.log(this.weatherFilters.indexOf(AtmosphericCondition[item.climatology.atmosphericCondition]));
     return this.weatherFilters.indexOf(AtmosphericCondition[item.climatology.atmosphericCondition]) >= 0;
   }
 }
