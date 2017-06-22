@@ -42,30 +42,25 @@ export class MapPosition {
       newTopLeft = new Coordinate(target.topLeft.latitude, this.topLeft.longitude);
       newBottowRight = new Coordinate(this.topLeft.latitude, this.bottomRight.longitude);
       result.push(new MapPosition(newTopLeft, newBottowRight));
-      console.log("over area");
     }
-    // is the new sqare ending bellow our area
+    // is the new sqare ending bellow our area ?
     if (this.bottomRight.isNorthOf(target.bottomRight)) {
       newTopLeft = new Coordinate(this.bottomRight.latitude, this.topLeft.longitude);
       newBottowRight = new Coordinate(target.bottomRight.latitude, this.bottomRight.longitude);
       result.push(new MapPosition(newTopLeft, newBottowRight));
-      console.log("bellow area");
     }
-    // is the new sqare left our area
+    // is the new sqare left our area ?
     if (this.topLeft.isEastOf(target.topLeft)) {
       newTopLeft = new Coordinate(this.topLeft.getMaxLattitude(target.topLeft), target.topLeft.longitude);
       newBottowRight = new Coordinate(this.bottomRight.getMinLattitude(target.bottomRight), this.topLeft.longitude);
       result.push(new MapPosition(newTopLeft, newBottowRight));
-      console.log("left area");
     }
-    // is the new sqare right of our area
+    // is the new sqare right of our area ?
     if (target.bottomRight.isEastOf(this.bottomRight)) {
-      newTopLeft = new Coordinate(this.topLeft.getMaxLattitude(target.topLeft), this.topLeft.longitude);
+      newTopLeft = new Coordinate(this.topLeft.getMaxLattitude(target.topLeft), this.bottomRight.longitude);
       newBottowRight = new Coordinate(this.bottomRight.getMinLattitude(target.bottomRight), target.bottomRight.longitude);
       result.push(new MapPosition(newTopLeft, newBottowRight));
-      console.log("right area");
     }
-    console.log(result);
     return result;
   }
 
@@ -73,7 +68,7 @@ export class MapPosition {
     if (newArea.topLeft.isNorthWestOf(this.topLeft) && this.topLeft.isNorthWestOf(newArea.bottomRight)) {
       this.topLeft = newArea.topLeft;
     }
-    if (this.bottomRight.isNorthOf(newArea.bottomRight) && newArea.topLeft.isNorthOf(this.bottomRight)) {
+    if (this.bottomRight.isNorthWestOf(newArea.bottomRight) && newArea.topLeft.isNorthWestOf(this.bottomRight)) {
       this.bottomRight = newArea.bottomRight;
     }
   }

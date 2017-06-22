@@ -60,8 +60,8 @@ export class AccidentMapContent implements MapContentInterface {
   }
 
   private forgeRequest(limit: number, offset: number, area: MapPosition): RequestForm {
-    console.log("[[" + area.topLeft.latitude + "|" + area.topLeft.longitude + "]|["
-          + area.bottomRight.latitude + "|" + area.bottomRight.longitude + "]]");
+    // console.log("[[" + area.topLeft.latitude + "|" + area.topLeft.longitude + "]|["
+    //       + area.bottomRight.latitude + "|" + area.bottomRight.longitude + "]]");
     const request: RequestForm = {
       path: "traffics/accidents",
       params: [
@@ -99,31 +99,29 @@ export class AccidentMapContent implements MapContentInterface {
       .then((answer: string) => {
         const elasticLimit: number = 10000;
         const subRequestLimit = 1000;
-        console.log(answer);
         const response = JSON.parse(answer);
         const result = response["results"] as AccidentSummary[];
-        // If we have enough capacity to treat the data, we do it
-        if ((response["total"] < subRequestLimit || offset > 0)) {
+        // If we have enough capacity to process the data, we do it
+        if ((response["total"] < subRequestLimit || (limit > 1 && limit <= subRequestLimit)) || offset > 0) {
           // check if we already have data or then request it again
           if (limit > 1) {
             this.drawMarkerCluster(result);
             this.data = this.data.concat(result);
           } else {
-            this.getMapSquareAndDraw(area, subRequestLimit);
+            this.getMapSquareAndDraw(area, subRequestLimit, offset);
           }
         } else
           // If we need several request but still bellow the limit of the server we launch them
           if (response["total"] < elasticLimit) {
             while (response["total"] > 0) {
-              offset = offset + limit;
               this.getMapSquareAndDraw(area, subRequestLimit, offset);
-              response["total"] -= limit;
+              offset = offset + subRequestLimit;
+              response["total"] -= subRequestLimit;
             }
             // If we need something over the server capacity we split our area in four and to it all over again
           } else {
             area.splitFour().forEach((item, index, array) => {
-              // TODO: uncomment bellow when we get accurate data
-              // this.getMapSquareAndDraw(item);
+              this.getMapSquareAndDraw(item);
             });
           }
 
