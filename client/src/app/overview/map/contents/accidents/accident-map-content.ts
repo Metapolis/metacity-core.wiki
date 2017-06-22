@@ -44,7 +44,6 @@ export class AccidentMapContent implements MapContentInterface {
 
   public reDraw(): void {
     this.markers.clearLayers();
-    console.log(this.data);
     this.drawMarkerCluster(this.data);
   }
 
@@ -60,8 +59,6 @@ export class AccidentMapContent implements MapContentInterface {
   }
 
   private forgeRequest(limit: number, offset: number, area: MapPosition): RequestForm {
-    // console.log("[[" + area.topLeft.latitude + "|" + area.topLeft.longitude + "]|["
-    //       + area.bottomRight.latitude + "|" + area.bottomRight.longitude + "]]");
     const request: RequestForm = {
       path: "traffics/accidents",
       params: [
