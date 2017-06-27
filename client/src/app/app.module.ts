@@ -35,6 +35,7 @@ import { ConnexionService } from "./shared/connexion.service";
 import { LocationService } from "./shared/location.service";
 import { AssetService } from "./shared/asset.service";
 import { HttpRequestService } from "./shared/http-request.service";
+import { ConfigurationService } from "./shared/configuration.service";
 // AoT requires an exported function for factories
 export function HttpLoaderFactory(http: Http) {
     return new TranslateHttpLoader(http);
@@ -80,7 +81,8 @@ export function HttpLoaderFactory(http: Http) {
     ConnexionService,
     LocationService,
     AssetService,
-    HttpRequestService
+    HttpRequestService,
+    ConfigurationService
   ],
   bootstrap: [AppComponent]
 })
