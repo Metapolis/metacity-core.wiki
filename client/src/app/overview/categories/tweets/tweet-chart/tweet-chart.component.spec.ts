@@ -1,12 +1,10 @@
 import { async, ComponentFixture, TestBed } from "@angular/core/testing";
 import { RouterTestingModule } from "@angular/router/testing";
+import { TranslateModule, TranslateService } from "@ngx-translate/core";
 
 import { TweetChartComponent } from "./tweet-chart.component";
-import { SimpleCardComponent } from "../../../common/simple-card/simple-card.component";
 import { GenericNavPanelComponent } from "../../../nav-pannels/generic-nav-panel/generic-nav-panel.component";
-import { TwoColumnsTemplateComponent } from "../../../templates/two-columns/two-columns-template.component";
-
-import { TranslateModule, TranslateService } from "@ngx-translate/core";
+import { TemplatesModule } from "../../../templates/templates.module";
 
 import { AssetService } from "../../../../shared/asset.service";
 import { LocationService } from "../../../../shared/location.service";
@@ -17,9 +15,9 @@ describe("TweetChartComponent", () => {
 
   beforeEach(async(() => {
     TestBed.configureTestingModule({
-      declarations: [TweetChartComponent, GenericNavPanelComponent, TwoColumnsTemplateComponent, SimpleCardComponent],
+      declarations: [TweetChartComponent, GenericNavPanelComponent],
       providers: [AssetService, LocationService, TranslateService],
-      imports: [RouterTestingModule, TranslateModule.forRoot()]
+      imports: [RouterTestingModule, TranslateModule.forRoot(), TemplatesModule]
     })
       .compileComponents();
   }));

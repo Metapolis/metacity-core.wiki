@@ -1,9 +1,7 @@
 import { Component } from "@angular/core";
 
 @Component({
-    moduleId: module.id,
     selector: "overview-tweets-dash-template",
-    templateUrl: "tweets-dash-template.component.html",
-    styleUrls: ["tweets-dash-template.component.scss"]
+    templateUrl: "tweets-dash-template.component.html"
 })
 export class TweetsDashTemplateComponent { }
