@@ -6,6 +6,8 @@ import { CommonModule } from "@angular/common";
 // Components
 import { ThreeColumnsTemplateComponent } from "./three-columns/three-columns-template.component";
 import { TwoColumnsTemplateComponent } from "./two-columns/two-columns-template.component";
+import { TweetsDashTemplateComponent } from "./tiled/tweets-dash-template/tweets-dash-template.component";
+import { SimpleTileComponent } from "./tiled/simple-tile/simple-tile.component";
 
 // Services
 
@@ -13,12 +15,15 @@ import { TwoColumnsTemplateComponent } from "./two-columns/two-columns-template.
   imports: [],
   declarations: [
     ThreeColumnsTemplateComponent,
-    TwoColumnsTemplateComponent
+    TwoColumnsTemplateComponent,
+    TweetsDashTemplateComponent,
+    SimpleTileComponent
   ],
   providers: [],
   exports: [
     ThreeColumnsTemplateComponent,
-    TwoColumnsTemplateComponent
+    TwoColumnsTemplateComponent,
+    TweetsDashTemplateComponent,
   ]
 })
 export class TemplatesModule { }

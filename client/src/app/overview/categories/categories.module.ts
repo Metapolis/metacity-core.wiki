@@ -13,7 +13,6 @@ import { ElectionChartComponent } from "./elections/election-chart/election-char
 import { AccidentChartComponent } from "./accidents/accident-chart/accident-chart.component";
 import { AccidentMapComponent } from "./accidents/accident-map/accident-map.component";
 import { TweetChartComponent } from "./tweets/tweet-chart/tweet-chart.component";
-import { SimpleCardComponent } from "../common/simple-card/simple-card.component";
 
 // Services
 
@@ -31,7 +30,6 @@ import { SimpleCardComponent } from "../common/simple-card/simple-card.component
     AccidentChartComponent,
     AccidentMapComponent,
     TweetChartComponent,
-    SimpleCardComponent
   ],
   providers: [],
   exports: [

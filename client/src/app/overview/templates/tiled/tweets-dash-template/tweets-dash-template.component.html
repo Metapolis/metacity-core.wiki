@@ -1,0 +1,59 @@
+<div class="container">
+  <div class="row">
+    <div class="col-6">
+      <overview-simple-tile>
+        <div class="embed-responsive embed-responsive-16by9">
+          <ng-content select="[top-left-tile]"></ng-content>
+        </div>
+      </overview-simple-tile>
+    </div>
+    <div class="col-6">
+      <overview-simple-tile>
+        <div class="embed-responsive embed-responsive-16by9">
+          <ng-content select="[top-right-tile]"></ng-content>
+        </div>
+      </overview-simple-tile>
+    </div>
+  </div>
+
+  <br><br>
+
+  <overview-simple-tile>
+    <div class="row">
+      <div class="col-3">
+        <div class="embed-responsive embed-responsive-16by9">
+          <ng-content select="[center-tile-1]"></ng-content>
+        </div>
+      </div>
+      <div class="col-3">
+        <div class="embed-responsive embed-responsive-16by9">
+          <ng-content select="[center-tile-2]"></ng-content>
+        </div>
+      </div>
+      <div class="col-3">
+        <div class="embed-responsive embed-responsive-16by9">
+          <ng-content select="[center-tile-3]"></ng-content>
+        </div>
+      </div>
+      <div class="col-3">
+        <div class="embed-responsive embed-responsive-16by9">
+          <ng-content select="[center-tile-4]"></ng-content>
+        </div>
+      </div>
+    </div>
+  </overview-simple-tile>
+
+  <div class="row">
+
+  </div>
+
+  <br><br>
+
+  <overview-simple-tile>
+    <div class="row">
+      <div class="embed-responsive embed-responsive-16by9">
+        <ng-content select="[bottom-tile]"></ng-content>
+      </div>
+    </div>
+  </overview-simple-tile>
+</div>
