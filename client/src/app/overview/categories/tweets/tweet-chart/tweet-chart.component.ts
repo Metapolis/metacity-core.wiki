@@ -5,7 +5,7 @@ import { Component, OnInit } from "@angular/core";
   templateUrl: "./tweet-chart.component.html"
 })
 export class TweetChartComponent {
-
+  public miaou: string = "mignonmignon";
   constructor() { }
 
 }

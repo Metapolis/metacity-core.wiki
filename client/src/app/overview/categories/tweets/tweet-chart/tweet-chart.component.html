@@ -1,9 +1,12 @@
+<!-- <app-bar-chart [miaou]="miaou"></app-bar-chart> -->
+
 <overview-two-columns-template>
   <overview-generic-nav-panel left-block></overview-generic-nav-panel>
   <overview-tweets-dash-template center-block>
-    <div top-left-tile>
+    <!-- <div top-left-tile>
       <iframe class="embed-responsive-item" src="http://grafana.metapolis.fr/dashboard-solo/db/tweets-bordeaux?panelId=3&theme=light"></iframe>
-    </div>
+    </div> -->
+    <app-bar-chart top-left-tile [miaou]="miaou"></app-bar-chart>
     <div top-right-tile>
       <iframe class="embed-responsive-item" src="http://grafana.metapolis.fr/dashboard-solo/db/tweets-bordeaux?panelId=16&theme=light"></iframe>
     </div>
