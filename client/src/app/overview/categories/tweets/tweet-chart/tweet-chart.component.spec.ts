@@ -8,6 +8,7 @@ import { TemplatesModule } from "../../../templates/templates.module";
 
 import { AssetService } from "../../../../shared/asset.service";
 import { LocationService } from "../../../../shared/location.service";
+import { ChartsModule } from "../../../charts/charts.module";
 
 describe("TweetChartComponent", () => {
   let component: TweetChartComponent;
@@ -17,7 +18,7 @@ describe("TweetChartComponent", () => {
     TestBed.configureTestingModule({
       declarations: [TweetChartComponent, GenericNavPanelComponent],
       providers: [AssetService, LocationService, TranslateService],
-      imports: [RouterTestingModule, TranslateModule.forRoot(), TemplatesModule]
+      imports: [RouterTestingModule, TranslateModule.forRoot(), TemplatesModule, ChartsModule]
     })
       .compileComponents();
   }));
