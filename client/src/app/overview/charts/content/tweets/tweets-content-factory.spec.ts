@@ -1,0 +1,19 @@
+import { TestBed } from "@angular/core/testing";
+import { TweetsContentFactory } from "./tweets-content-factory";
+import { TweetsContentList } from "./tweets-content-list";
+import { TweetsPerDayBar } from "./tweets-per-day-bar/tweets-per-day-bar";
+import { FeelingsPerDayDotCloud } from "./feelings-per-day-dot-cloud/feelings-per-day-dot-cloud";
+
+describe("Tweets Content picker", () => {
+  let picker: TweetsContentFactory;
+
+  beforeEach(() => {
+    picker = new TweetsContentFactory();
+  });
+  it("Request chart content tweets per day bar get an objec back", () => {
+    expect(picker.getChartContent(TweetsContentList.TWEETS_PER_DAY_BAR) instanceof TweetsPerDayBar).toBe(true);
+  });
+  it("Request chart content feeling per day dot cloud get an object back", () => {
+    expect(picker.getChartContent(TweetsContentList.FEELINGS_PER_DAY_DOT_CLOUD) instanceof FeelingsPerDayDotCloud).toBe(true);
+  });
+});
