@@ -4,8 +4,12 @@ import { Component, OnInit } from "@angular/core";
   selector: "overview-tweet-chart",
   templateUrl: "./tweet-chart.component.html"
 })
-export class TweetChartComponent {
+export class TweetChartComponent implements OnInit {
   public miaou: string = "mignonmignon";
   constructor() { }
+
+  public ngOnInit() {
+    
+  }
 
 }
