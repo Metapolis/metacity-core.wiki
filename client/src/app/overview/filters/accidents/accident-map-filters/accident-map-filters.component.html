@@ -1,5 +1,5 @@
 <div class="with_border_left div_without_padding">
-  <div class="title align-middle">Le trafic et l'accidentologie à {{ locationService.getCurrentLocationName() }}</div>
+  <div class="title align-middle">{{ "overview.accident-map-filters.title" | translate }} {{ locationService.getCurrentLocationName() }}</div>
   <app-accident-view-switcher></app-accident-view-switcher>
   <div class="choice choice-content d-flex flex-column">
     <p *ngIf="multipleValuesModel.length">

@@ -6,6 +6,8 @@ import { SimpleCardComponent } from "../../../common/simple-card/simple-card.com
 import { GenericNavPanelComponent } from "../../../nav-pannels/generic-nav-panel/generic-nav-panel.component";
 import { TwoColumnsTemplateComponent } from "../../../templates/two-columns/two-columns-template.component";
 
+import { TranslateModule, TranslateService } from "@ngx-translate/core";
+
 import { AssetService } from "../../../../shared/asset.service";
 import { LocationService } from "../../../../shared/location.service";
 
@@ -16,8 +18,8 @@ describe("TweetChartComponent", () => {
   beforeEach(async(() => {
     TestBed.configureTestingModule({
       declarations: [TweetChartComponent, GenericNavPanelComponent, TwoColumnsTemplateComponent, SimpleCardComponent],
-      providers: [AssetService, LocationService],
-      imports: [RouterTestingModule]
+      providers: [AssetService, LocationService, TranslateService],
+      imports: [RouterTestingModule, TranslateModule.forRoot()]
     })
       .compileComponents();
   }));

@@ -1,4 +1,6 @@
 import { Component, OnInit } from "@angular/core";
+import { TranslateService } from "@ngx-translate/core";
+
 import { AssetService } from "../../../shared/asset.service";
 
 @Component({
@@ -8,6 +10,6 @@ import { AssetService } from "../../../shared/asset.service";
 })
 export class WordcloudCardContainerComponent {
 
-  constructor(private assets: AssetService) {}
+  constructor(private assets: AssetService, private translate: TranslateService) {}
 
 }

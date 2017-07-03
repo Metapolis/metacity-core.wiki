@@ -3,18 +3,18 @@ import { Dataset } from "../../../common/dataset";
 export const MOCK_TWEET_DATASET: Dataset[] = [
   {
     title: "314",
-    content: "Nombre total de tweets"
+    content: "app.dbtweet.mock.content-1"
   },
   {
     title: "67",
-    content: "Nombre total de retweets"
+    content: "app.dbtweet.mock.content-2"
   },
   {
     title: "N/A",
-    content: "Tweets dans les dernières 24h"
+    content: "app.dbtweet.mock.content-3"
   },
   {
     title: "0",
-    content: "Tweets dans la dernière heure"
+    content: "app.dbtweet.mock.content-4"
   }
 ];

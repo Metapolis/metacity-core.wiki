@@ -1,4 +1,5 @@
 import { Component, OnInit } from "@angular/core";
+import { TranslateService } from "@ngx-translate/core";
 
 import { AssetService } from "../shared/asset.service";
 import { Link } from "../common/link";
@@ -13,7 +14,7 @@ export class HeaderComponent implements OnInit {
   private navlinks: Link[];
   public isCollapsed = true;
 
-  constructor(private menuService: MenuService, private assets: AssetService) {}
+  constructor(private menuService: MenuService, private assets: AssetService, private translate: TranslateService) {}
 
   public ngOnInit(): void {
     this.getMenu();

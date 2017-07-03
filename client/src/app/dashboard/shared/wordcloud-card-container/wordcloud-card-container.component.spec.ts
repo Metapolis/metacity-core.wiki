@@ -2,6 +2,8 @@ import { async, ComponentFixture, TestBed } from "@angular/core/testing";
 
 import { WordcloudCardContainerComponent } from "./wordcloud-card-container.component";
 
+import { TranslateModule, TranslateService } from "@ngx-translate/core";
+
 import { AssetService } from "../../../shared/asset.service";
 import { LocationService } from "../../../shared/location.service";
 
@@ -12,7 +14,8 @@ describe("WordcloudCardContainerComponent", () => {
   beforeEach(async(() => {
     TestBed.configureTestingModule({
       declarations: [WordcloudCardContainerComponent],
-      providers: [AssetService, LocationService]
+      providers: [AssetService, LocationService, TranslateService],
+      imports: [TranslateModule.forRoot()]
     })
       .compileComponents();
   }));

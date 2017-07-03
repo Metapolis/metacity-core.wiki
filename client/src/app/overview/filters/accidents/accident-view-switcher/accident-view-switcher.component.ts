@@ -14,11 +14,11 @@ export class AccidentViewSwitcherComponent {
     this.links = [
       {
         src: "/overview/accidents/carte",
-        text: "La carte"
+        text: "app.accident-view-switcher.map"
       },
       {
         src: "/overview/accidents/analyse",
-        text: "Les analyses"
+        text: "app.accident-view-switcher.analysis"
       }
     ];
   }

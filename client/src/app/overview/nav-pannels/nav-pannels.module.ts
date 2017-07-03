@@ -3,6 +3,7 @@ import { NgModule } from "@angular/core";
 import { CommonModule } from "@angular/common";
 
 import { OverviewRoutingModule } from "../overview-routing.module";
+import { SharedModule } from "../../shared/shared.module";
 
 // Components
 import { GenericNavPanelComponent } from "./generic-nav-panel/generic-nav-panel.component";
@@ -12,7 +13,8 @@ import { GenericNavPanelComponent } from "./generic-nav-panel/generic-nav-panel.
 @NgModule({
   imports: [
     CommonModule,
-    OverviewRoutingModule
+    OverviewRoutingModule,
+    SharedModule
   ],
   declarations: [
     GenericNavPanelComponent

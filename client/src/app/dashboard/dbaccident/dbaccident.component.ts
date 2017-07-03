@@ -15,7 +15,7 @@ export class DbaccidentComponent {
   private cardGraph: Card;
   constructor(private assets: AssetService) {
     this.datasets = MOCK_ACCIDENT_DATASET;
-    this.cardMap = { title: "La carte", link: { src: "/overview/accidents/carte", text: "Intéragir avec la carte" } };
-    this.cardGraph = { title: "Les analyses", link: { src: "/overview/accidents/analyse", text: "Visualiser toutes les analyses" } };
+    this.cardMap = { title: "app.dbaccident.map.title", link: { src: "/overview/accidents/carte", text: "app.dbaccident.map.link.text" } };
+    this.cardGraph = { title: "app.dbaccident.graph.title", link: { src: "/overview/accidents/analyse", text: "app.dbaccident.graph.link.text" } };
   }
 }

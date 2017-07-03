@@ -2,6 +2,8 @@ import { async, ComponentFixture, TestBed } from "@angular/core/testing";
 
 import { RouterTestingModule } from "@angular/router/testing";
 
+import {  TranslateModule, TranslateService } from "@ngx-translate/core";
+
 import { DbtweetComponent } from "./dbtweet.component";
 import { DashboardComponent } from "../dashboard.component";
 import { UsedDataComponent } from "../shared/used-data/used-data.component";
@@ -20,8 +22,8 @@ describe("DbtweetComponent", () => {
     TestBed.configureTestingModule({
       declarations: [DbtweetComponent, DashboardComponent, UsedDataComponent,
         DashboardCardContainerComponent, WordcloudCardContainerComponent, SourceCardContainerComponent],
-      providers: [AssetService, LocationService],
-      imports: [RouterTestingModule]
+      providers: [AssetService, LocationService, TranslateService],
+      imports: [RouterTestingModule, TranslateModule.forRoot()]
     })
       .compileComponents();
   }));

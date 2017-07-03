@@ -1,4 +1,6 @@
 import { Component, Input } from "@angular/core";
+import { TranslateService } from "@ngx-translate/core";
+
 import { Card } from "../../../common/card";
 
 @Component({
@@ -11,7 +13,7 @@ export class DashboardCardContainerComponent {
   @Input()
   public card: Card;
 
-  constructor() {
+  constructor(translate: TranslateService) {
     this.card = { title: "", link: { src: "", text: "" } };
   }
 
