@@ -1,4 +1,4 @@
-import { AccidentMapContent } from "../../map/contents/accident-map-content";
+import { AccidentMapContent } from "../../map/contents/accidents/accident-map-content";
 
 export class AccidentMapControl {
   private accidentMap: AccidentMapContent;
@@ -11,7 +11,7 @@ export class AccidentMapControl {
   public setWeatherFilter(weatherFilters: Array<{ name: string, code: number, value: boolean }>) {
     this.weatherFilters = weatherFilters;
     this.accidentMap.setWeatherFilters(this.getWeatherFiltersList());
-    this.accidentMap.refresh();
+    this.accidentMap.reDraw();
   }
 
   public getWeatherFiltersList() {

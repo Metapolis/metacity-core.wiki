@@ -1,11 +1,11 @@
 import { Injectable } from "@angular/core";
 
-import { AccidentMapContent } from "../map/contents/accident-map-content";
+import { AccidentMapContent } from "../map/contents/accidents/accident-map-content";
 import { ElectionMapContent } from "../map/contents/election-map-content";
 
 import { AccidentMapControl } from "./map-control/accident-map-control";
 import { ElectionMapControl } from "./map-control/election-map-control";
-import { MapContent } from "../map/contents/map-specific";
+import { MapContentInterface } from "../map/contents/map-content-interface";
 import { HttpRequestService } from "../../shared/http-request.service";
 
 @Injectable()
@@ -21,10 +21,10 @@ export class MapContentService {
 
   constructor(private httpRequestService: HttpRequestService) { }
 
-  public getMapContent(): Promise<MapContent> {
+  public getMapContent(): Promise<MapContentInterface> {
     if (this.selectedMap === "accident-map") {
       this.accidentMap = new AccidentMapContent(this.httpRequestService);
-      this.accidentMapControl = new AccidentMapControl(this.accidentMap); 
+      this.accidentMapControl = new AccidentMapControl(this.accidentMap);
       return Promise.resolve(this.accidentMap);
     }
     if (this.selectedMap === "election-map") {
