@@ -2,6 +2,7 @@ import { TweetsContentList } from "./tweets-content-list";
 import { TweetsPerDayBar } from "./tweets-per-day-bar/tweets-per-day-bar";
 import { TweetsContentInterface } from "./tweets-content-interface";
 import { FeelingsPerDayDotCloud } from "./feelings-per-day-dot-cloud/feelings-per-day-dot-cloud";
+import { NoObjectAvailableError } from "../../../../common/errors/No-Object-Available-Error";
 
 export class TweetsContentFactory {
 
@@ -13,7 +14,7 @@ export class TweetsContentFactory {
         return new FeelingsPerDayDotCloud();
 
       default:
-        return;
+        throw new NoObjectAvailableError();
     }
   }
 }

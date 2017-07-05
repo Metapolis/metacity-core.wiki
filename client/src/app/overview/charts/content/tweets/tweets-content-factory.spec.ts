@@ -3,6 +3,7 @@ import { TweetsContentFactory } from "./tweets-content-factory";
 import { TweetsContentList } from "./tweets-content-list";
 import { TweetsPerDayBar } from "./tweets-per-day-bar/tweets-per-day-bar";
 import { FeelingsPerDayDotCloud } from "./feelings-per-day-dot-cloud/feelings-per-day-dot-cloud";
+import { NoObjectAvailableError } from "../../../../common/errors/No-Object-Available-Error";
 
 describe("Tweets Content picker", () => {
   let picker: TweetsContentFactory;
@@ -16,4 +17,8 @@ describe("Tweets Content picker", () => {
   it("Request chart content feeling per day dot cloud get an object back", () => {
     expect(picker.getChartContent(TweetsContentList.FEELINGS_PER_DAY_DOT_CLOUD) instanceof FeelingsPerDayDotCloud).toBe(true);
   });
+  it("Send empty enum get error back", () => {
+    expect(() => {picker.getChartContent(TweetsContentList.EMPTY_FOR_TESTING_PURPOSE); }).toThrow(new NoObjectAvailableError());
+  });
+
 });
