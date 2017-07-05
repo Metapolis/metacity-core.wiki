@@ -1,4 +1,5 @@
 import { TestBed } from "@angular/core/testing";
+
 import { TweetsContentFactory } from "./tweets-content-factory";
 import { TweetsContentList } from "../../../common/enum/tweets-content-list";
 import { TweetsPerDayBar } from "./tweets-per-day-bar/tweets-per-day-bar";
