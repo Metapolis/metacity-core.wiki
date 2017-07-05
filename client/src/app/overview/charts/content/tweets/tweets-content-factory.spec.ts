@@ -1,6 +1,6 @@
 import { TestBed } from "@angular/core/testing";
 import { TweetsContentFactory } from "./tweets-content-factory";
-import { TweetsContentList } from "./tweets-content-list";
+import { TweetsContentList } from "../../../common/enum/tweets-content-list";
 import { TweetsPerDayBar } from "./tweets-per-day-bar/tweets-per-day-bar";
 import { FeelingsPerDayDotCloud } from "./feelings-per-day-dot-cloud/feelings-per-day-dot-cloud";
 import { NoObjectAvailableError } from "../../../../common/errors/No-Object-Available-Error";

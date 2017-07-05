@@ -1,6 +1,7 @@
 import { Injectable } from "@angular/core";
 import { TranslateService } from "@ngx-translate/core";
 
+import { AvailableMapList } from "../common/enum/available-map-list";
 import { AccidentMapContent } from "../map/contents/accidents/accident-map-content";
 import { ElectionMapContent } from "../map/contents/election-map-content";
 import { AccidentMapControl } from "./map-control/accident-map-control";
@@ -11,7 +12,7 @@ import { ConfigurationService } from "../../shared/configuration.service";
 
 @Injectable()
 export class MapContentService {
-  public selectedMap: string;
+  public selectedMap: AvailableMapList;
   public accidentMap: AccidentMapContent;
   public accidentMapControl: AccidentMapControl;
   public electionMap: ElectionMapContent;
@@ -23,23 +24,31 @@ export class MapContentService {
   constructor(private httpRequestService: HttpRequestService, private translate: TranslateService, private conf: ConfigurationService) { }
 
   public getMapContent(): Promise<MapContentInterface> {
-    if (this.selectedMap === "accident-map") {
-      if (!this.accidentMap) {
-        this.accidentMap = new AccidentMapContent(this.httpRequestService, this.translate, this.conf);
+    switch (this.selectedMap) {
+
+      case AvailableMapList.ACCIDENT_MAP: {
+        if (!this.accidentMap) {
+          this.accidentMap = new AccidentMapContent(this.httpRequestService, this.translate, this.conf);
+        }
+        if (!this.accidentMapControl) {
+          this.accidentMapControl = new AccidentMapControl(this.accidentMap);
+        }
+        return Promise.resolve(this.accidentMap);
       }
-      if (!this.accidentMapControl) {
-        this.accidentMapControl = new AccidentMapControl(this.accidentMap);
+
+      case AvailableMapList.ELECTION_MAP: {
+        this.electionMap = new ElectionMapContent();
+        this.electionMapControl = new ElectionMapControl(this.electionMap);
+        return Promise.resolve(this.electionMap);
       }
-      return Promise.resolve(this.accidentMap);
+      
+      default:
+        break;
     }
-    if (this.selectedMap === "election-map") {
-      this.electionMap = new ElectionMapContent();
-      this.electionMapControl = new ElectionMapControl(this.electionMap);
-      return Promise.resolve(this.electionMap);
-    }
+
   }
 
-  public setSelectedMap(selectedMap: string): void {
-    this.selectedMap = selectedMap;
-  }
+  public setSelectedMap(selectedMap: AvailableMapList): void {
+  this.selectedMap = selectedMap;
+}
 }

@@ -1,4 +1,4 @@
-import { TweetsContentList } from "./tweets-content-list";
+import { TweetsContentList } from "../../../common/enum/tweets-content-list";
 import { TweetsPerDayBar } from "./tweets-per-day-bar/tweets-per-day-bar";
 import { TweetsContentInterface } from "./tweets-content-interface";
 import { FeelingsPerDayDotCloud } from "./feelings-per-day-dot-cloud/feelings-per-day-dot-cloud";
