@@ -6,6 +6,7 @@ import { MapContentService } from "../../../shared/map-content.service";
 import { LocationService } from "../../../../shared/location.service";
 import { AtmosphericCondition } from "../../../../common/enum/accident/atmospheric-condition";
 import { WeatherFiltersElement } from "./weather-filters-element";
+import {AvailableMapList } from "../../../common/enum/available-map-list";
 
 @Component({
   selector: "overview-accident-map-filters",
@@ -75,7 +76,7 @@ export class AccidentMapFiltersComponent implements OnInit {
   }
 
   private initMapControl() {
-    this.mapcontentservice.setSelectedMap("accident-map");
+    this.mapcontentservice.setSelectedMap(AvailableMapList.ACCIDENT_MAP);
     this.mapcontentservice.getMapContent();
   }
 
