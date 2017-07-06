@@ -4,7 +4,8 @@ import "d3pie";
 import { AvailableChartList } from "../common/enum/available-chart-list";
 import { TweetsContentList } from "../common/enum/tweets-content-list";
 import { TweetsContentInterface } from "../charts/content/tweets/tweets-content-interface";
-import { TweetsPerDayBar } from "../charts/content/tweets/tweets-per-day-bar/tweets-per-day-bar";
+import { TweetsContentFactory } from "../charts/content/tweets/tweets-content-factory";
+import { NoObjectAvailableError } from "../../common/errors/No-Object-Available-Error";
 
 import { ACCIDENTLUMINOSITYGRAPHCONTENT } from "./mock-chart-content/accidents/mock-pie-chart-road-accident-luminosity";
 import { ACCIDENTMETEOGRAPHCONTENT } from "./mock-chart-content/accidents/mock-pie-chart-road-accident-meteo";
@@ -16,7 +17,8 @@ import { ELECTION2NDTOUR2017GRAPHCONTENT } from "./mock-chart-content/elections/
 @Injectable()
 export class ChartContentService {
   private selectedChart: AvailableChartList;
-  private TweetCharts: {[key: number]: TweetsContentInterface} = {};
+  private tweetCharts: { [key: number]: TweetsContentInterface } = {};
+  private tweetFactory: TweetsContentFactory = new TweetsContentFactory();
 
   public getPieChartContent(selectedPieChart: string): Promise<d3pie.ID3PieOptions> {
     if (selectedPieChart === "accidents-luminosity-pie-chart") {
@@ -42,13 +44,15 @@ export class ChartContentService {
     this.selectedChart = selectedChart;
   }
 
-  public startChart(choosenChart: TweetsContentList): void {
-    console.log(choosenChart);
-    this.TweetCharts[choosenChart] = new TweetsPerDayBar();
+  public startChart(choosenChart: TweetsContentList): boolean {
+    try {
+      this.tweetCharts[choosenChart] = this.tweetFactory.getChartContent(choosenChart);
+    } catch (NoObjectAvailableError) {
+      return false;
+    }
   }
 
   public getChart(choosenChart: TweetsContentList): Promise<TweetsContentInterface> {
-    console.log(choosenChart);
-    return Promise.resolve(this.TweetCharts[choosenChart]);
+    return Promise.resolve(this.tweetCharts[choosenChart]);
   }
 }
