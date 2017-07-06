@@ -14,6 +14,6 @@ export class ElectionChartComponent implements OnInit {
   }
 
   public setMapContent(selectedMap: string): void {
-    this.mapcontentservice.setSelectedMap(selectedMap);
+    // this.mapcontentservice.setSelectedMap(selectedMap);
   }
 }

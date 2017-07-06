@@ -15,6 +15,6 @@ export class AccidentChartComponent implements OnInit {
   }
 
   public setChartContent(selectedChart: string): void {
-    this.chartContentService.setSelectedChart(selectedChart);
+    // this.chartContentService.setSelectedChart(selectedChart);
   }
 }
