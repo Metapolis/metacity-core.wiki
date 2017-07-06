@@ -50,6 +50,7 @@ export class ChartContentService {
     } catch (NoObjectAvailableError) {
       return false;
     }
+    return true;
   }
 
   public getChart(choosenChart: TweetsContentList): Promise<TweetsContentInterface> {
