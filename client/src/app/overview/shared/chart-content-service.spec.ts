@@ -3,7 +3,7 @@ import { TestBed, fakeAsync, tick } from "@angular/core/testing";
 import { ChartContentService } from "./chart-content.service";
 import { AvailableChartList } from "../common/enum/available-chart-list";
 import { TweetsContentList } from "../common/enum/tweets-content-list";
-// import { TweetsContentInterface } from "../charts/content/tweets/tweets-content-interface";
+import { ChartsContentInterface } from "../charts/content/charts-content-interface";
 import { TweetsPerDayBar } from "../charts/content/tweets/tweets-per-day-bar/tweets-per-day-bar";
 import { FeelingsPerDayDotCloud } from "../charts/content/tweets/feelings-per-day-dot-cloud/feelings-per-day-dot-cloud";
 import { NoObjectAvailableError } from "../../common/errors/No-Object-Available-Error";
@@ -17,7 +17,7 @@ describe("Chart Content service", () => {
     chartService = new ChartContentService();
   });
 
-  it("Request the manager object for twee, get it back", () => {
+  it("Request the manager object for tweet, get it back", () => {
     let result: ChartsManagersInterface;
 
     chartService.setSelectedChart(AvailableChartList.TWEETS_DASHBOARD);
@@ -25,4 +25,13 @@ describe("Chart Content service", () => {
 
     expect(result instanceof TweetsContentManager).toBe(true);
   });
+
+  it("Request a graph to manager object, get it back", fakeAsync(() => {
+    let result: ChartsContentInterface;
+
+    chartService.setSelectedChart(AvailableChartList.TWEETS_DASHBOARD);
+    chartService.getCurrentManager().startChart(TweetsContentList.TWEETS_PER_DAY_BAR);
+    chartService.getCurrentManager().getChart(TweetsContentList.TWEETS_PER_DAY_BAR)
+      .then((answer: ChartsContentInterface) => result = answer);
+  }));
 });

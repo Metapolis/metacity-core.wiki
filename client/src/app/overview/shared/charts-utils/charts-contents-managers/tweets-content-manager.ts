@@ -8,9 +8,9 @@ export class TweetsContentManager implements ChartsManagersInterface {
   private tweetCharts: { [key: number]: ChartsContentInterface } = {};
   private tweetFactory: TweetsContentFactory = new TweetsContentFactory();
 
-  public startChart(choosenChart: TweetsContentList): boolean {
+  public startChart<TweetsContentList>(choosenChart: TweetsContentList): boolean {
     try {
-      this.tweetCharts[choosenChart] = this.tweetFactory.getChartContent(choosenChart);
+      this.tweetCharts[Number(choosenChart)] = this.tweetFactory.getChartContent(Number(choosenChart));
     } catch (NoObjectAvailableError) {
       return false;
     }
