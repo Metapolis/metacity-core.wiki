@@ -1,5 +1,5 @@
-import { TweetsContentInterface } from "../tweets-content-interface";
+import { ChartsContentInterface } from "../../charts-content-interface";
 
-export class TweetsPerDayBar implements TweetsContentInterface {
+export class TweetsPerDayBar implements ChartsContentInterface {
   public draw(): void { }
 }

@@ -1,6 +1,6 @@
-import { TweetsContentInterface } from "../tweets-content-interface";
+import { ChartsContentInterface } from "../../charts-content-interface";
 
-export class FeelingsPerDayDotCloud implements TweetsContentInterface {
+export class FeelingsPerDayDotCloud implements ChartsContentInterface {
 
   public draw(): void { }
 }

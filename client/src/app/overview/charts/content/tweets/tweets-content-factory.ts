@@ -1,12 +1,12 @@
 import { TweetsContentList } from "../../../common/enum/tweets-content-list";
 import { TweetsPerDayBar } from "./tweets-per-day-bar/tweets-per-day-bar";
-import { TweetsContentInterface } from "./tweets-content-interface";
+import { ChartsContentInterface } from "../charts-content-interface";
 import { FeelingsPerDayDotCloud } from "./feelings-per-day-dot-cloud/feelings-per-day-dot-cloud";
 import { NoObjectAvailableError } from "../../../../common/errors/No-Object-Available-Error";
 
 export class TweetsContentFactory {
 
-  public getChartContent(target: TweetsContentList): TweetsContentInterface {
+  public getChartContent(target: TweetsContentList): ChartsContentInterface {
     switch (target) {
       case TweetsContentList.TWEETS_PER_DAY_BAR:
         return new TweetsPerDayBar();

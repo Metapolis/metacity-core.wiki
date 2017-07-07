@@ -3,7 +3,7 @@ import "d3pie";
 
 import { AvailableChartList } from "../common/enum/available-chart-list";
 import { TweetsContentList } from "../common/enum/tweets-content-list";
-import { TweetsContentInterface } from "../charts/content/tweets/tweets-content-interface";
+import { ChartsContentInterface } from "../charts/content/charts-content-interface";
 import { TweetsContentFactory } from "../charts/content/tweets/tweets-content-factory";
 import { NoObjectAvailableError } from "../../common/errors/No-Object-Available-Error";
 
@@ -17,7 +17,7 @@ import { ELECTION2NDTOUR2017GRAPHCONTENT } from "./mock-chart-content/elections/
 @Injectable()
 export class ChartContentService {
   private selectedChart: AvailableChartList;
-  private tweetCharts: { [key: number]: TweetsContentInterface } = {};
+  private tweetCharts: { [key: number]: ChartsContentInterface } = {};
   private tweetFactory: TweetsContentFactory = new TweetsContentFactory();
 
   public getPieChartContent(selectedPieChart: string): Promise<d3pie.ID3PieOptions> {
@@ -44,7 +44,7 @@ export class ChartContentService {
     this.selectedChart = selectedChart;
   }
 
-  public startChart(choosenChart: TweetsContentList): boolean {
+  public startChart(choosenChart: number): boolean {
     try {
       this.tweetCharts[choosenChart] = this.tweetFactory.getChartContent(choosenChart);
     } catch (NoObjectAvailableError) {
@@ -53,12 +53,11 @@ export class ChartContentService {
     return true;
   }
 
-  public getChart(choosenChart: TweetsContentList): Promise<TweetsContentInterface> {
+  public getChart(choosenChart: number): Promise<ChartsContentInterface> {
     if (choosenChart in this.tweetCharts) {
       return Promise.resolve(this.tweetCharts[choosenChart]);
     } else {
       return Promise.reject(new NoObjectAvailableError());
-      // return Promise.reject("miaou");
     }
   }
 }
