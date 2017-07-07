@@ -2,10 +2,10 @@ import { Injectable } from "@angular/core";
 import "d3pie";
 
 import { AvailableChartList } from "../common/enum/available-chart-list";
-import { TweetsContentList } from "../common/enum/tweets-content-list";
 import { ChartsContentInterface } from "../charts/content/charts-content-interface";
-import { TweetsContentFactory } from "../charts/content/tweets/tweets-content-factory";
+import { ChartsManagersInterface } from "./charts-utils/charts-manager-interface";
 import { NoObjectAvailableError } from "../../common/errors/No-Object-Available-Error";
+import { TweetsContentManager } from "./charts-utils/charts-contents-managers/tweets-content-manager";
 
 import { ACCIDENTLUMINOSITYGRAPHCONTENT } from "./mock-chart-content/accidents/mock-pie-chart-road-accident-luminosity";
 import { ACCIDENTMETEOGRAPHCONTENT } from "./mock-chart-content/accidents/mock-pie-chart-road-accident-meteo";
@@ -17,8 +17,7 @@ import { ELECTION2NDTOUR2017GRAPHCONTENT } from "./mock-chart-content/elections/
 @Injectable()
 export class ChartContentService {
   private selectedChart: AvailableChartList;
-  private tweetCharts: { [key: number]: ChartsContentInterface } = {};
-  private tweetFactory: TweetsContentFactory = new TweetsContentFactory();
+  private managers: {[key: number]: ChartsManagersInterface} = {};
 
   public getPieChartContent(selectedPieChart: string): Promise<d3pie.ID3PieOptions> {
     if (selectedPieChart === "accidents-luminosity-pie-chart") {
@@ -40,24 +39,14 @@ export class ChartContentService {
       return Promise.resolve(ELECTION2NDTOUR2017GRAPHCONTENT);
     }
   }
+
   public setSelectedChart(selectedChart: AvailableChartList): void {
     this.selectedChart = selectedChart;
+    this.managers[selectedChart] = new TweetsContentManager();
   }
 
-  public startChart(choosenChart: number): boolean {
-    try {
-      this.tweetCharts[choosenChart] = this.tweetFactory.getChartContent(choosenChart);
-    } catch (NoObjectAvailableError) {
-      return false;
-    }
-    return true;
+  public getCurrentManager(): ChartsManagersInterface {
+    return this.managers[this.selectedChart];
   }
 
-  public getChart(choosenChart: number): Promise<ChartsContentInterface> {
-    if (choosenChart in this.tweetCharts) {
-      return Promise.resolve(this.tweetCharts[choosenChart]);
-    } else {
-      return Promise.reject(new NoObjectAvailableError());
-    }
-  }
 }
