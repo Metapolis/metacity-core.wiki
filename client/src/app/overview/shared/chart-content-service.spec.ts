@@ -55,14 +55,14 @@ describe("Chart Content service", () => {
       .toBe(true);
   });
 
-  it("Request a graph which has not been started raise error", fakeAsync(() => {
+  it("Request a graph which has not been started raise No Object available error", fakeAsync(() => {
     let error: NoObjectAvailableError;
     chartService.setSelectedChart(AvailableChartList.TWEETS_DASHBOARD);
     chartService.startChart(TweetsContentList.EMPTY_FOR_TESTING_PURPOSE);
     chartService.getChart(TweetsContentList.EMPTY_FOR_TESTING_PURPOSE)
       .catch((e: NoObjectAvailableError) => { error = e; });
     tick();
-    expect(error instanceof NoObjectAvailableError)
-      .toBe(true);
+    expect(() => { throw (error); })
+      .toThrow(new NoObjectAvailableError());
   }));
 });

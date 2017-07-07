@@ -54,6 +54,11 @@ export class ChartContentService {
   }
 
   public getChart(choosenChart: TweetsContentList): Promise<TweetsContentInterface> {
-    return Promise.resolve(this.tweetCharts[choosenChart]);
+    if (choosenChart in this.tweetCharts) {
+      return Promise.resolve(this.tweetCharts[choosenChart]);
+    } else {
+      return Promise.reject(new NoObjectAvailableError());
+      // return Promise.reject("miaou");
+    }
   }
 }
