@@ -10,6 +10,7 @@ import { RequestForm } from "../../../../common/request-form";
 
 class MockHttpRequestService {
   private requestForm: RequestForm;
+  private requestData: string;
 
   public setMockRequest(request: RequestForm): void {
     this.requestForm = request;
@@ -20,11 +21,11 @@ class MockHttpRequestService {
   }
 
   public setMockData(data: string): void {
-
+    this.requestData = data;
   }
 
   public getMockData(): string {
-    return
+    return this.requestData;
   }
 }
 
