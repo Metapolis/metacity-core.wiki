@@ -6,6 +6,7 @@ import { Response, ResponseOptions } from "@angular/http";
 import { MockBackend, MockConnection } from "@angular/http/testing";
 
 import { HttpRequestService } from "./http-request.service";
+import { ConfigurationService } from "./configuration.service";
 import { RequestForm } from "../common/request-form";
 
 describe("Set server parameters", () => {
@@ -13,6 +14,7 @@ describe("Set server parameters", () => {
     { provide: ConnectionBackend, useClass: MockBackend },
     { provide: RequestOptions, useClass: BaseRequestOptions },
     Http,
+    ConfigurationService,
     HttpRequestService,
   ]);
   this.backend = this.injector.get(ConnectionBackend) as MockBackend;
@@ -45,6 +47,7 @@ describe("get data from server", () => {
       { provide: ConnectionBackend, useClass: MockBackend },
       { provide: RequestOptions, useClass: BaseRequestOptions },
       Http,
+      ConfigurationService,
       HttpRequestService,
     ]);
     this.backend = this.injector.get(ConnectionBackend) as MockBackend;

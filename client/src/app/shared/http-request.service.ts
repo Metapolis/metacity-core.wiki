@@ -4,17 +4,16 @@ import { Response, ResponseOptions } from "@angular/http";
 import "rxjs/add/operator/toPromise";
 
 import { RequestForm } from "../common/request-form";
+import { ConfigurationService } from "./configuration.service";
 
 @Injectable()
 export class HttpRequestService {
   private serverAddress: string;
   private serverPort: number;
 
-  constructor(private http: Http) {
-    const devPort: number = 3000;
-    const devAdress: string = "http://localhost";
-    this.setServerPort(devPort);
-    this.setServerAddress(devAdress);
+  constructor(private http: Http, private config: ConfigurationService) {
+    this.setServerPort(this.config.dataServerConf.SERVER_PORT);
+    this.setServerAddress(this.config.dataServerConf.SERVER_ADRESS);
   }
 
   public setServerAddress(serverAddress: string) {
