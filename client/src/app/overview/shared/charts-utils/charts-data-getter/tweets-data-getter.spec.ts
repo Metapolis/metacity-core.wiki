@@ -27,6 +27,10 @@ class MockHttpRequestService {
   public getMockData(): string {
     return this.requestData;
   }
+
+  public getRequestData(data: RequestForm): string {
+    return
+  }
 }
 
 describe("test the mock http request service", () => {
@@ -57,9 +61,14 @@ describe("test the mock http request service", () => {
     mockService.setMockData(mockMockData);
     expect(mockService.getMockData()).toBe(mockMockData);
   });
+  it("request data get mock data if correct url", () => {
+    mockService.setMockData(mockMockData);
+    mockService.setMockRequest(mockMockRequest);
+    expect(mockService.getRequestData(mockMockRequest)).toBe(mockMockData);
+  });
 });
 
-describe('Chart data getter for Tweets', () => {
+describe("Chart data getter for Tweets", () => {
   beforeEach(() => {
     // const httpService: HttpRequestService = new HttpRequestService();
 
