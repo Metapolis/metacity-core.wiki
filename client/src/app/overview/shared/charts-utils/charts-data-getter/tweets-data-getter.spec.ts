@@ -29,7 +29,7 @@ class MockHttpRequestService {
   }
 
   public getRequestData(data: RequestForm): string {
-    return
+    return this.getMockData();
   }
 }
 
