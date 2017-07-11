@@ -9,11 +9,14 @@ import { HttpRequestService } from "../../../../shared/http-request.service";
 import { RequestForm } from "../../../../common/request-form";
 
 class MockHttpRequestService {
+  private requestForm: RequestForm;
 
-  public setMockRequest(request: RequestForm): void { }
+  public setMockRequest(request: RequestForm): void {
+    this.requestForm = request;
+  }
 
   public getMockRequest(): RequestForm {
-    return
+    return this.requestForm;
   }
 }
 
