@@ -66,6 +66,20 @@ describe("test the mock http request service", () => {
     mockService.setMockRequest(mockMockRequest);
     expect(mockService.getRequestData(mockMockRequest)).toBe(mockMockData);
   });
+  it("request data with wrong request get no data back", () => {
+    mockService.setMockData(mockMockData);
+    mockService.setMockRequest(mockMockRequest);
+    const badRequest: RequestForm = {
+      path: "miaou",
+      params: [
+        {
+          key: "ok",
+          value: "bad"
+        }
+      ]
+    };
+    expect(typeof(mockService.getRequestData(badRequest))).toBe("undefined");
+  });
 });
 
 describe("Chart data getter for Tweets", () => {
