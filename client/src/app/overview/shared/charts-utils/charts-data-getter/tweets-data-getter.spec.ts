@@ -18,6 +18,14 @@ class MockHttpRequestService {
   public getMockRequest(): RequestForm {
     return this.requestForm;
   }
+
+  public setMockData(data: string): void {
+
+  }
+
+  public getMockData(): string {
+    return
+  }
 }
 
 describe("test the mock http request service", () => {
@@ -35,6 +43,7 @@ describe("test the mock http request service", () => {
       }
     ]
   };
+  const mockMockData: string = "123456picksomme cherry up";
   beforeEach(() => {
     mockService = new MockHttpRequestService();
   });
@@ -42,6 +51,10 @@ describe("test the mock http request service", () => {
   it("set request as it should get request as given", () => {
     mockService.setMockRequest(mockMockRequest);
     expect(mockService.getMockRequest()).toBe(mockMockRequest);
+  });
+  it("set mock data get mock data back", () => {
+    mockService.setMockData(mockMockData);
+    expect(mockService.getMockData()).toBe(mockMockData);
   });
 });
 
