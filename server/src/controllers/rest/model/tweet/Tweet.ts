@@ -12,7 +12,7 @@ export class Tweet {
     /**
      * tweet's creation date
      */
-    public createdAt: string;
+    public createdAt: number;
 
     /**
      * tweet's author pseudo
@@ -50,7 +50,7 @@ export class Tweet {
     public mentions: string[];
 
     /**
-     * tweet's tags
+     * tweet's keywords
      */
-    public tags: string[];
+    public keywords: string[];
 }

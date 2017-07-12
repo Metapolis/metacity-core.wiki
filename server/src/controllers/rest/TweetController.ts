@@ -148,7 +148,7 @@ export class TweetController implements interfaces.Controller {
             tweet.createdAt = tweetDTO.getCreatedAt();
             tweet.feeling = tweetDTO.getFeeling();
             tweet.hashtags = tweetDTO.getHashtags();
-            tweet.tags = tweetDTO.getTags();
+            tweet.keywords = tweetDTO.getKeywords();
             tweet.mentions = tweetDTO.getMentions();
             tweet.pseudo = tweetDTO.getPseudo();
             tweet.text = tweetDTO.getText();

@@ -7,9 +7,9 @@ export class MapPointIcon {
 
   public setIcon(ICON_SIZE: number, ICON_OFFSET: number, ICON_URL: string): void {
     this.icon = L.icon({
-      iconSize: [ICON_SIZE, ICON_SIZE],
-      iconAnchor: [ICON_OFFSET, ICON_OFFSET],
-      iconUrl: ICON_URL
-    });
+        iconSize: [ICON_SIZE, ICON_SIZE],
+        iconAnchor: [ICON_OFFSET, ICON_OFFSET],
+        iconUrl: ICON_URL
+      });
   }
 }

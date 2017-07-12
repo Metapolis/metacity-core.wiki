@@ -117,5 +117,5 @@ describe("test the mock http request service", () => {
       .catch((e: string) => { expected = e; });
     tick();
     expect(expected).toBe(mockMessage);
-  }));
+  }))
 });

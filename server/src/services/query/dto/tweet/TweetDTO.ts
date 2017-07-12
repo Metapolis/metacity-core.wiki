@@ -14,9 +14,9 @@ export class TweetDTO {
     private id: number;
 
     /**
-     * tweet's creation date (ISO8601)
+     * tweet's creation date
      */
-    private createdAt: string;
+    private createdAt: number;
 
     /**
      * tweet's author pseudo
@@ -56,19 +56,17 @@ export class TweetDTO {
     /**
      * tweet's keywords
      */
-    private tags: string[];
+    private keywords: string[];
 
     /**
      * Constructor from JSON
      *
      * @param json json used to construction
      */
-    constructor(json?: { type: string, category: string }) {
-        if (json !== undefined) {
-            Object.assign(this, json);
-            this.type = TweetTypeFactory.getTweetType(json.type);
-            this.category = TweetCategoryFactory.getTweetCategory(json.category);
-        }
+    constructor(json: { type: string, category: string } = {type: "", category: ""}) {
+        Object.assign(this, json);
+        this.type = TweetTypeFactory.getTweetType(json.type);
+        this.category = TweetCategoryFactory.getTweetCategory(json.category);
     }
 
     /**
@@ -92,9 +90,9 @@ export class TweetDTO {
     /**
      * Getter createdAt
      *
-     * @returns {string}
+     * @returns {number}
      */
-    public getCreatedAt(): string {
+    public getCreatedAt(): number {
         return this.createdAt;
     }
 
@@ -103,7 +101,7 @@ export class TweetDTO {
      *
      * @param createdAt new createdAtvalue
      */
-    public setCreatedAt(createdAt: string): void {
+    public setCreatedAt(createdAt: number): void {
         this.createdAt = createdAt;
     }
 
@@ -234,20 +232,20 @@ export class TweetDTO {
     }
 
     /**
-     * Getter tags
+     * Getter keywords
      *
      * @returns {string[]}
      */
-    public getTags(): string[] {
-        return this.tags;
+    public getKeywords(): string[] {
+        return this.keywords;
     }
 
     /**
-     * Setter tags
+     * Setter keywords
      *
-     * @param tags new tags value
+     * @param keywords new keywords value
      */
-    public setTags(tags: string[]): void {
-        this.tags = tags;
+    public setKeywords(keywords: string[]): void {
+        this.keywords = keywords;
     }
 }
