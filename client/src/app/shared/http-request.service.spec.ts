@@ -98,9 +98,9 @@ describe("get data from server", () => {
     expect(result).toEqual(mockRespond);
   }));
   it("Server not 2xx raise exeption with bad response from server", fakeAsync(() => {
-    let error: Error;
+    let error: string;
     this.httpRequestService.getRequestData(this.mockUrlValue)
-      .catch((err: Error) => {
+      .catch((err: string) => {
         error = err;
       });
     this.lastConnection.mockRespond(new Response(new ResponseOptions({

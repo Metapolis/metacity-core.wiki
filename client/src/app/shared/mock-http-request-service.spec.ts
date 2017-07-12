@@ -31,8 +31,7 @@ export class MockHttpRequestService {
     if (request === this.getMockRequest()) {
       return Promise.resolve(this.getMockData());
     } else {
-      let empty: string;
-      return Promise.resolve(empty);
+      return Promise.reject("Bad response from server");
     }
   }
 }
@@ -74,7 +73,7 @@ describe("test the mock http request service", () => {
     tick();
     expect(answer).toBe(mockMockData);
   }));
-  it("request data with wrong request get no data back", fakeAsync(() => {
+  it("request data with wrong request raise a bad response from server error", fakeAsync(() => {
     let result: string;
     mockService.setMockData(mockMockData);
     mockService.setMockRequest(mockMockRequest);
@@ -88,8 +87,8 @@ describe("test the mock http request service", () => {
       ]
     };
     mockService.getRequestData(badRequest)
-      .then((response: string) => result = typeof (response));
+      .catch((err) => result = err);
     tick();
-    expect(result).toBe("undefined");
+    expect(result).toBe("Bad response from server");
   }));
 });
