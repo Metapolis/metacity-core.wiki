@@ -10,6 +10,7 @@ import { RequestForm } from "../common/request-form";
 export class MockHttpRequestService {
   private requestForm: RequestForm;
   private requestData: string;
+  private mockError: Error;
 
   public setMockRequest(request: RequestForm): void {
     this.requestForm = request;
@@ -27,7 +28,14 @@ export class MockHttpRequestService {
     return this.requestData;
   }
 
+  public setMockError(error: Error) {
+    this.mockError = error;
+  }
+
   public getRequestData(request: RequestForm): Promise<string> {
+    if (this.mockError) {
+      return Promise.reject(this.mockError);
+    }
     if (request === this.getMockRequest()) {
       return Promise.resolve(this.getMockData());
     } else {
@@ -90,5 +98,14 @@ describe("test the mock http request service", () => {
       .catch((err) => result = err);
     tick();
     expect(result).toBe("Bad response from server");
+  }));
+  it("Request an error from mock get an error back", fakeAsync(() => {
+    const mockError: Error = new Error();
+    let expected: Error;
+    mockService.setMockError(mockError);
+    mockService.getRequestData(mockMockRequest)
+      .catch((e: Error) => { expected = e });
+    tick();
+    expect(() => { throw (expected) }).toThrow(mockError);
   }));
 });
