@@ -43,7 +43,7 @@ export class HttpRequestService {
     const max200 = 299;
     const min200 = 200;
     if (typeof (answer.status) === "number" && (answer.status > max200 || answer.status < min200)) {
-      throw new Error("404");
+      throw new Error("Bad response from server");
     }
     return answer.text().toString();
   }

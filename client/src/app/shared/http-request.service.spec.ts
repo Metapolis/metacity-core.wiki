@@ -61,8 +61,8 @@ describe("get data from server", () => {
     const mockUrlValue: RequestForm = {
       path: "trafics/accidents",
       params: [
-        {key: "login", value: "roberto"},
-        {key: "password", value: "shut"}
+        { key: "login", value: "roberto" },
+        { key: "password", value: "shut" }
       ]
     };
     this.mockUrlValue = mockUrlValue;
@@ -97,18 +97,41 @@ describe("get data from server", () => {
     tick();
     expect(result).toEqual(mockRespond);
   }));
-  it("Request doesn't return 2xx raise exeption", fakeAsync(() => {
-    let result: string;
-    let error: any;
+  it("Server not 2xx raise exeption with bad response from server", fakeAsync(() => {
+    let error: Error;
     this.httpRequestService.getRequestData(this.mockUrlValue)
-      .then((answer: string) => result = answer)
-      .catch((err: any) => error = err);
-    this.lastConnection.mockRespond(new Response(new ResponseOptions ({
-      status: 404,
+      .catch((err: Error) => {
+        error = err;
+      });
+    this.lastConnection.mockRespond(new Response(new ResponseOptions({
+      status: 1000,
       statusText: "Too Bad"
     })));
     tick();
-    expect(result).toBeUndefined();
-    expect(error).toBeDefined();
+    expect(error).toBe("Bad response from server");
+  }));
+  // For later the test for specific server response
+  // it("Request return 5xx raise exeption with 500", fakeAsync(() => {
+  //   let error: any;
+  //   this.httpRequestService.getRequestData(this.mockUrlValue)
+  //     .catch((err: any) => {
+  //       error = err;
+  //     });
+  //   this.lastConnection.mockRespond(new Response(new ResponseOptions({
+  //     status: 502,
+  //     statusText: "Too Bad"
+  //   })));
+  //   tick();
+  //   expect(error).toBe("500");
+  // }));
+  it("Request data to server in fault raise exeption", fakeAsync(() => {
+    let error: Error;
+    this.httpRequestService.getRequestData(this.mockUrlValue)
+      .catch((err: Error) => {
+        error = err;
+      });
+    this.lastConnection.mockError(new Error());
+    tick();
+    expect(() => { throw (error); }).toThrow(new Error());
   }));
 });
