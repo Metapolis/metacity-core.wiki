@@ -13,7 +13,7 @@ export abstract class AbstractTestService {
      */
     public static before(): void {
         AbstractTestService.app = new AppTestModule();
-        AbstractTestService.app.bootstrap();
+        // AbstractTestService.app.bootstrap();
     }
 
     /**
