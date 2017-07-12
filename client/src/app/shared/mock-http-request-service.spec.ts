@@ -34,7 +34,7 @@ export class MockHttpRequestService {
 
   public getRequestData(request: RequestForm): Promise<string> {
     if (this.mockError) {
-      return Promise.reject(this.mockError);
+      return Promise.reject(this.mockError.message || this.mockError);
     }
     if (request === this.getMockRequest()) {
       return Promise.resolve(this.getMockData());
@@ -104,8 +104,18 @@ describe("test the mock http request service", () => {
     let expected: Error;
     mockService.setMockError(mockError);
     mockService.getRequestData(mockMockRequest)
-      .catch((e: Error) => { expected = e });
+      .catch((e: Error) => { expected = e; });
     tick();
-    expect(() => { throw (expected) }).toThrow(mockError);
+    expect(() => { throw (expected); }).toThrow(mockError);
   }));
+  it("Request an error with error message get the message back", fakeAsync(() => {
+    const mockMessage: string = "My mock error message";
+    const mockError: Error = new Error(mockMessage);
+    let expected: string;
+    mockService.setMockError(mockError);
+    mockService.getRequestData(mockMockRequest)
+      .catch((e: string) => { expected = e; });
+    tick();
+    expect(expected).toBe(mockMessage);
+  }))
 });
