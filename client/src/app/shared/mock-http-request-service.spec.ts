@@ -8,16 +8,17 @@ import { HttpRequestService } from "../shared/http-request.service";
 import { RequestForm } from "../common/request-form";
 
 export class MockHttpRequestService {
-  private requestForm: RequestForm;
+  private mockedRequestForm: RequestForm;
+  private requestedForm: RequestForm;
   private requestData: string;
   private mockError: Error;
 
   public setMockRequest(request: RequestForm): void {
-    this.requestForm = request;
+    this.mockedRequestForm = request;
   }
 
   public getMockRequest(): RequestForm {
-    return this.requestForm;
+    return this.mockedRequestForm;
   }
 
   public setMockData(data: string): void {
@@ -32,11 +33,16 @@ export class MockHttpRequestService {
     this.mockError = error;
   }
 
+  public isRequestCorrect(): boolean {
+    return this.mockedRequestForm === this.requestedForm;
+  }
+
   public getRequestData(request: RequestForm): Promise<string> {
     if (this.mockError) {
       return Promise.reject(this.mockError.message || this.mockError);
     }
-    if (request === this.getMockRequest()) {
+    this.requestedForm = request;
+    if (this.isRequestCorrect()) {
       return Promise.resolve(this.getMockData());
     } else {
       return Promise.reject("Bad response from server");
@@ -59,6 +65,15 @@ describe("test the mock http request service", () => {
       }
     ]
   };
+  const badRequest: RequestForm = {
+    path: "miaou",
+    params: [
+      {
+        key: "ok",
+        value: "bad"
+      }
+    ]
+  };
   const mockMockData: string = "123456picksomme cherry up";
   beforeEach(() => {
     mockService = new MockHttpRequestService();
@@ -68,6 +83,19 @@ describe("test the mock http request service", () => {
     mockService.setMockRequest(mockMockRequest);
     expect(mockService.getMockRequest()).toBe(mockMockRequest);
   });
+  it("after request check if it is what we expected", fakeAsync(() => {
+    mockService.setMockRequest(mockMockRequest);
+    mockService.getRequestData(mockMockRequest);
+    tick();
+    expect(mockService.isRequestCorrect()).toBe(true);
+  }));
+  it("after bad request check if it is not what we expected", fakeAsync(() => {
+    mockService.setMockRequest(badRequest);
+    mockService.getRequestData(mockMockRequest)
+      .catch((e) => e);
+    tick();
+    expect(mockService.isRequestCorrect()).toBe(false);
+  }));
   it("set mock data get mock data back", () => {
     mockService.setMockData(mockMockData);
     expect(mockService.getMockData()).toBe(mockMockData);
@@ -85,15 +113,6 @@ describe("test the mock http request service", () => {
     let result: string;
     mockService.setMockData(mockMockData);
     mockService.setMockRequest(mockMockRequest);
-    const badRequest: RequestForm = {
-      path: "miaou",
-      params: [
-        {
-          key: "ok",
-          value: "bad"
-        }
-      ]
-    };
     mockService.getRequestData(badRequest)
       .catch((err) => result = err);
     tick();
