@@ -1,35 +1,34 @@
 {
-  "foobar": "hello world",
+  "common": {
+    "enum": {
+      "accident": {
+        "atmospheric-condition": {
+          "NORMAL": "Normal",
+          "LIGHT_RAIN": "Light rain",
+          "HEAVY_RAIN": "Heavy rain",
+          "SNOW_OR_HAIL": "Snow or hail",
+          "FOG_OR_SMOG": "For or Smog",
+          "STRONG_WIND": "String wind",
+          "DAZZLING_WEATHER": "Dazzling weather",
+          "CLOUDY_WEATHER": "Cloudy weather",
+          "OTHERS": "Other"
+        },
+        "collision-type": {
+          "TWO_CARS_FRONTAL": "Two cars frontal",
+          "TWO_CARS_BACKSIDE": "Two cars Backside",
+          "TWO_CARS_ON_SIDE": "Two cars on side",
+          "THREE_AND_MORE_IN_CHAIN": "Three cars and more in chain",
+          "THREE_AND_MORE_MULTIPLE_COLLISION": "Three and more multiple collision",
+          "OTHERS": "Other",
+          "WITHOUT_COLLISION": "Without collision"
+        }
+      }
+    }
+  },
   "app": {
     "accident-view-switcher": {
       "analysis": "Analysis",
       "map": "Map"
-    },
-    "common": {
-      "enum": {
-        "accident": {
-          "atmospheric-condition": {
-            "NORMAL": "Normal",
-            "LIGHT_RAIN": "Light rain",
-            "HEAVY_RAIN": "Heavy rain",
-            "SNOW_OR_HAIL": "Snow or hail",
-            "FOG_OR_SMOG": "For or Smog",
-            "STRONG_WIND": "String wind",
-            "DAZZLING_WEATHER": "Dazzling weather",
-            "CLOUDY_WEATHER": "Cloudy weather",
-            "OTHERS": "Other"
-          },
-          "collision-type": {
-            "TWO_CARS_FRONTAL": "Two cars frontal",
-            "TWO_CARS_BACKSIDE": "Two cars Backside",
-            "TWO_CARS_ON_SIDE": "Two cars on side",
-            "THREE_AND_MORE_IN_CHAIN": "Three cars and more in chain",
-            "THREE_AND_MORE_MULTIPLE_COLLISION": "Three and more multiple collision",
-            "OTHERS": "Other",
-            "WITHOUT_COLLISION": "Without collision"
-          }
-        }
-      }
     },
     "dbaccident": {
       "map": {

@@ -3,6 +3,7 @@ import * as fmt from "sprintf-js";
 // import {Observable} from "rxjs/Observable";
 
 import { HttpRequestService } from "../../../../shared/http-request.service";
+import { ConfigurationService } from "../../../../shared/configuration.service";
 import { MapContentInterface } from "../map-content-interface";
 import { RequestForm } from "../../../../common/request-form";
 import { AccidentSummary } from "./accidents-common/accident-summary";
@@ -11,11 +12,9 @@ import { CollisionType } from "../../../../common/enum/accident/collision-type";
 import { MapPosition } from "../map-common/map-position";
 import { Coordinate } from "../map-common/coordinate";
 import { MapPointIcon } from "../map-common/map-point-icon";
-import { AccidentMapConfig } from "./accidents-map-config";
 import { TranslateService } from "@ngx-translate/core";
 
 export class AccidentMapContent implements MapContentInterface {
-  private conf: AccidentMapConfig;
   private weatherFilters: number[];
   private weatherFiltersMap: string[];
   private collisionMap: string[];
@@ -25,12 +24,11 @@ export class AccidentMapContent implements MapContentInterface {
   private data: AccidentSummary[];
   private covered: MapPosition;
 
-  constructor(private httpRequestService: HttpRequestService, private translate: TranslateService) {
-    this.conf = new AccidentMapConfig();
+  constructor(private httpRequestService: HttpRequestService, private translate: TranslateService, private conf: ConfigurationService) {
     this.data = [];
     this.weatherFilters = [];
     this.markers = L.markerClusterGroup({ chunkedLoading: true });
-    this.icon = new MapPointIcon(this.conf.ICON_SIZE, this.conf.ICON_OFFSET, this.conf.ICON_URL);
+    this.icon = new MapPointIcon(this.conf.mapConf.ICON_SIZE, this.conf.mapConf.ICON_OFFSET, this.conf.mapConf.ICON_URL);
   }
 
   public onMapReady(map: L.Map) {
@@ -94,8 +92,8 @@ export class AccidentMapContent implements MapContentInterface {
   private getMapSquareAndDraw(area: MapPosition, limit: number = 1, offset: number = 0) {
     this.httpRequestService.getRequestData(this.forgeRequest(limit, offset, area))
       .then((answer: string) => {
-        const elasticLimit: number = 10000;
-        const subRequestLimit = 1000;
+        const elasticLimit: number = this.conf.mapConf.ELASTIC_LIMIT;
+        const subRequestLimit = this.conf.mapConf.SUB_REQUEST_LIMIT;
         const response = JSON.parse(answer);
         const result = response["results"] as AccidentSummary[];
         // If we have enough capacity to process the data, we do it

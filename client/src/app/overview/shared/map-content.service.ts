@@ -7,6 +7,7 @@ import { AccidentMapControl } from "./map-control/accident-map-control";
 import { ElectionMapControl } from "./map-control/election-map-control";
 import { MapContentInterface } from "../map/contents/map-content-interface";
 import { HttpRequestService } from "../../shared/http-request.service";
+import { ConfigurationService } from "../../shared/configuration.service";
 
 @Injectable()
 export class MapContentService {
@@ -19,12 +20,12 @@ export class MapContentService {
     [candidate: string]: string
   } = {};
 
-  constructor(private httpRequestService: HttpRequestService, private translate: TranslateService) { }
+  constructor(private httpRequestService: HttpRequestService, private translate: TranslateService, private conf: ConfigurationService) { }
 
   public getMapContent(): Promise<MapContentInterface> {
     if (this.selectedMap === "accident-map") {
       if (!this.accidentMap) {
-        this.accidentMap = new AccidentMapContent(this.httpRequestService, this.translate);
+        this.accidentMap = new AccidentMapContent(this.httpRequestService, this.translate, this.conf);
       }
       if (!this.accidentMapControl) {
         this.accidentMapControl = new AccidentMapControl(this.accidentMap);

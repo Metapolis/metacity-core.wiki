@@ -43,7 +43,7 @@ export class HttpRequestService {
   private extractAnswer(answer: Response): string {
     const max200 = 299;
     const min200 = 200;
-    if (typeof(answer.status) === "number" && (answer.status > max200 || answer.status < min200)) {
+    if (typeof (answer.status) === "number" && (answer.status > max200 || answer.status < min200)) {
       throw new Error("404");
     }
     return answer.text().toString();
