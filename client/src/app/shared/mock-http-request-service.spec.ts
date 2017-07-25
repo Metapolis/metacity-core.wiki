@@ -2,9 +2,10 @@ import { TestBed, fakeAsync, tick } from "@angular/core/testing";
 import { BaseRequestOptions, ConnectionBackend, Http, RequestOptions } from "@angular/http";
 import { Response, ResponseOptions } from "@angular/http";
 import { MockBackend, MockConnection } from "@angular/http/testing";
+import { mock, instance, verify } from "ts-mockito";
 
-import { ConfigurationService } from "../shared/configuration.service";
-import { HttpRequestService } from "../shared/http-request.service";
+import { ConfigurationService } from "./configuration.service";
+import { HttpRequestService } from "./http-request.service";
 import { RequestForm } from "../common/request-form";
 
 export class MockHttpRequestService {
@@ -12,6 +13,8 @@ export class MockHttpRequestService {
   private requestedForm: RequestForm;
   private requestData: string;
   private mockError: Error;
+
+  public setServerAddress(serverAddress: string): void { }
 
   public setMockRequest(request: RequestForm): void {
     this.mockedRequestForm = request;
