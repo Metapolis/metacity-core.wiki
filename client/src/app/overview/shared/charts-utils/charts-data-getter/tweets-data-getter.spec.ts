@@ -69,6 +69,7 @@ describe("Chart data getter for Tweets", () => {
 
   beforeEach(() => {
     mockitoHttp = mock(HttpRequestService);
+    
   });
   it("Request data the right request is sent", fakeAsync(() => {
     when(mockitoHttp.getRequestData(mockRequest)).thenReturn(Promise.resolve(mockResponse));
