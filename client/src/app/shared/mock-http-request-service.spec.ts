@@ -2,7 +2,6 @@ import { TestBed, fakeAsync, tick } from "@angular/core/testing";
 import { BaseRequestOptions, ConnectionBackend, Http, RequestOptions } from "@angular/http";
 import { Response, ResponseOptions } from "@angular/http";
 import { MockBackend, MockConnection } from "@angular/http/testing";
-import { mock, instance, verify } from "ts-mockito";
 
 import { ConfigurationService } from "./configuration.service";
 import { HttpRequestService } from "./http-request.service";

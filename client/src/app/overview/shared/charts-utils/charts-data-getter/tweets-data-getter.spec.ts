@@ -2,7 +2,7 @@ import { TestBed, fakeAsync, tick } from "@angular/core/testing";
 import { BaseRequestOptions, ConnectionBackend, Http, RequestOptions } from "@angular/http";
 import { Response, ResponseOptions } from "@angular/http";
 import { MockBackend, MockConnection } from "@angular/http/testing";
-import { mock, instance, verify } from "ts-mockito";
+import { mock, instance, verify, when, capture } from "ts-mockito";
 
 import { TweetsDataGetter } from "./tweets-data-getter";
 import { ConfigurationService } from "../../../../shared/configuration.service";
@@ -11,8 +11,9 @@ import { HttpRequestService } from "../../../../shared/http-request.service";
 import { RequestForm } from "../../../../common/request-form";
 
 describe("Chart data getter for Tweets", () => {
+  let mockitoHttp: HttpRequestService;
   let tweetDataGetter: TweetsDataGetter;
-  let mockHttp: MockHttpRequestService;
+  let mockHttp: HttpRequestService;
 
   const mockResponse: string = `{"total":288,"results":
   [{"id":"858509015580342968","type":"RT","category":"UNOFFICIAL","createdAt":"2017-05-29T17:24:35Z","feeling":0.81,"hashtags":["BGF","tbm","Bordeaux","Transformers"],
@@ -52,22 +53,31 @@ describe("Chart data getter for Tweets", () => {
     ]
   };
 
+  const mockBadRequest: RequestForm = {
+    path: "/api/tweets/mlkj",
+    params: [
+      {
+        key: "limit",
+        value: "5"
+      },
+      {
+        key: "offset",
+        value: "0"
+      }
+    ]
+  };
+
   beforeEach(() => {
-    TestBed.configureTestingModule({
-      providers: [
-        { provide: HttpRequestService, useClass: MockHttpRequestService },
-        TweetsDataGetter
-      ]
-    });
-    tweetDataGetter = TestBed.get(TweetsDataGetter);
-    mockHttp = TestBed.get(HttpRequestService);
-    console.log("miaou");
+    mockitoHttp = mock(HttpRequestService);
   });
   it("Request data the right request is sent", fakeAsync(() => {
-    mockHttp.setMockRequest(mockRequest);
+    when(mockitoHttp.getRequestData(mockRequest)).thenReturn(Promise.resolve(mockResponse));
+    mockHttp = instance(mockitoHttp);
+    tweetDataGetter = new TweetsDataGetter(mockHttp);
     tweetDataGetter.getRawData();
     tick();
-    expect(mockHttp.isRequestCorrect()).toBe(true);
+    const [sended] = capture(mockitoHttp.getRequestData).last();
+    expect(JSON.stringify(sended) === JSON.stringify(mockRequest)).toBe(true);
   }));
 
 });
