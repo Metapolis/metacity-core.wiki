@@ -1,5 +1,6 @@
 import { HttpRequestService } from "../../../../shared/http-request.service";
 import { RequestForm } from "../../../../common/request-form";
+import { TweetModel } from "../../../common/tweets/tweet-model";
 
 export class TweetsDataGetter {
 
@@ -22,12 +23,18 @@ export class TweetsDataGetter {
     return request;
   }
 
-  public getRawData(): string {
-    this.httpRequestService.getRequestData(this.getRequest(1))
+  public getRawData(): Promise<TweetModel[]> {
+    return Promise.resolve(this.httpRequestService.getRequestData(this.getRequest(1))
       .then((answer) => {
         const discover = JSON.parse(answer);
-        this.httpRequestService.getRequestData(this.getRequest(discover["total"]));
-      });
-    return;
-  }
+        return this.httpRequestService.getRequestData(this.getRequest(discover["total"]))
+          .then((answer1) => {
+            const result = JSON.parse(answer1);
+            return result["results"] as TweetModel[];
+          });
+      }));
+  };
+  // return response;
+  // console.log(response);
+  // return Promise.resolve(response);
 }

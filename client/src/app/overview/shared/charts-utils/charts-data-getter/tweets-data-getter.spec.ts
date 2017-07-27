@@ -10,6 +10,7 @@ import { ConfigurationService } from "../../../../shared/configuration.service";
 import { MockHttpRequestService } from "../../../../shared/mock-http-request-service.spec";
 import { HttpRequestService } from "../../../../shared/http-request.service";
 import { RequestForm } from "../../../../common/request-form";
+import { TweetModel } from "../../../common/tweets/tweet-model";
 
 describe("Chart data getter for Tweets", () => {
   let tweetDataGetter: TweetsDataGetter;
@@ -89,30 +90,47 @@ describe("Chart data getter for Tweets", () => {
     ]
   };
 
-  const tmoq: TypeMoq.IMock<HttpRequestService> = TypeMoq.Mock.ofType<HttpRequestService>();
+  const HttpServiseMoq: TypeMoq.IMock<HttpRequestService> = TypeMoq.Mock.ofType<HttpRequestService>();
   beforeEach(() => {
-    tmoq.reset();
+    HttpServiseMoq.reset();
   });
 
   it("Get raw data request two time, one with limit 1 one with limit to the total result when the answer is small", fakeAsync(() => {
-    tmoq
+    HttpServiseMoq
       .setup((me) => me.getRequestData(TypeMoq.It.isValue(mockRequestLimit1)))
       .returns(() => Promise.resolve(mockResponseLimit1));
 
-    tmoq
+    HttpServiseMoq
       .setup((me) => me.getRequestData(TypeMoq.It.isValue(mockRequestLimit5)))
       .returns(() => Promise.resolve(mockResponseLimit5));
 
-    tweetDataGetter = new TweetsDataGetter(tmoq.object);
+    tweetDataGetter = new TweetsDataGetter(HttpServiseMoq.object);
     tweetDataGetter.getRawData();
     tick();
-    tmoq.verify(
+    HttpServiseMoq.verify(
       (me) => me.getRequestData(TypeMoq.It.isValue(mockRequestLimit1)),
       TypeMoq.Times.once()
     );
-    tmoq.verify(
+    HttpServiseMoq.verify(
       (me) => me.getRequestData(TypeMoq.It.isValue(mockRequestLimit5)),
       TypeMoq.Times.once()
     );
+  }));
+
+  it("Get raw data get the right data as tweet-model list", fakeAsync(() => {
+    let returned: TweetModel[];
+    HttpServiseMoq
+      .setup((me) => me.getRequestData(TypeMoq.It.isValue(mockRequestLimit1)))
+      .returns(() => Promise.resolve(mockResponseLimit1));
+    HttpServiseMoq
+      .setup((me) => me.getRequestData(TypeMoq.It.isValue(mockRequestLimit5)))
+      .returns(() => Promise.resolve(mockResponseLimit5));
+    tweetDataGetter = new TweetsDataGetter(HttpServiseMoq.object);
+    tweetDataGetter.getRawData()
+      .then((answer: TweetModel[]) => returned = answer);
+    tick();
+    const expected = JSON.parse(mockResponseLimit5)["results"] as TweetModel[];
+    console.log(JSON.stringify(returned));
+    expect(JSON.stringify(returned) === JSON.stringify(expected)).toBe(true);
   }));
 });
