@@ -23,7 +23,7 @@ export class TweetsDataGetter {
   }
 
   public getRawData(): string {
-    this.httpRequestService.getRequestData(this.getRequest());
+    console.log(this.httpRequestService.getRequestData(this.getRequest()));
     return;
   }
 }

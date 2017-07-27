@@ -15,5 +15,4 @@ export class ConfigurationService {
     this.mapConf = new MapConf();
     this.chartConf = new ChartConf();
   }
-
 }

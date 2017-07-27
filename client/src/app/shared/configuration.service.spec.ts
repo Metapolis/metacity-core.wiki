@@ -15,5 +15,5 @@ describe("Set the configuration service", () => {
   });
   it("Request elastic limit get elastic limit for chart", () => {
     expect(subject.chartConf.ELASTIC_LIMIT).toBe(chartTarget.ELASTIC_LIMIT);
-  })
+  });
 });
