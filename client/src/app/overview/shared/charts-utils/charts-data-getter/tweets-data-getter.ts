@@ -5,13 +5,13 @@ export class TweetsDataGetter {
 
   constructor(private httpRequestService: HttpRequestService) { }
 
-  private getRequest(): RequestForm {
+  private getRequest(limit: number): RequestForm {
     const request: RequestForm = {
       path: "/api/tweets/",
       params: [
         {
           key: "limit",
-          value: "5"
+          value: limit.toString()
         },
         {
           key: "offset",
@@ -23,7 +23,11 @@ export class TweetsDataGetter {
   }
 
   public getRawData(): string {
-    console.log(this.httpRequestService.getRequestData(this.getRequest()));
+    this.httpRequestService.getRequestData(this.getRequest(1))
+      .then((answer) => {
+        const discover = JSON.parse(answer);
+        this.httpRequestService.getRequestData(this.getRequest(discover["total"]));
+      });
     return;
   }
 }

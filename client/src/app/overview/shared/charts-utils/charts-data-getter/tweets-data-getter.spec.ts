@@ -94,16 +94,6 @@ describe("Chart data getter for Tweets", () => {
     tmoq.reset();
   });
 
-  // it("Request data the right request is sent", fakeAsync(() => {
-  //   when(mockitoHttp.getRequestData((argument: RequestForm) => {return true;} )).thenReturn(Promise.resolve(mockResponse));
-  //   mockHttp = instance(mockitoHttp);
-  //   tweetDataGetter = new TweetsDataGetter(mockHttp);
-  //   tweetDataGetter.getRawData();
-  //   tick();
-  //   const [sended] = capture(mockitoHttp.getRequestData).last();
-  //   expect(JSON.stringify(sended) === JSON.stringify(mockRequest)).toBe(true);
-  // }));
-
   it("Get raw data request two time, one with limit 1 one with limit to the total result when the answer is small", fakeAsync(() => {
     tmoq
       .setup((me) => me.getRequestData(TypeMoq.It.isValue(mockRequestLimit1)))
@@ -125,5 +115,4 @@ describe("Chart data getter for Tweets", () => {
       TypeMoq.Times.once()
     );
   }));
-
 });
