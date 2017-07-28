@@ -11,15 +11,8 @@ export class ElectionViewSwitcherComponent {
 
   constructor() {
     this.links = [
-      {
-        src: "../carte",
-        text: "La carte"
-      },
-      {
-        src: "../analyse",
-        text: "Les analyses"
-      }
-    ];
+      new Link("../carte", "La carte"),
+      new Link("../analyse", "Les analyses")];
   }
 
 }

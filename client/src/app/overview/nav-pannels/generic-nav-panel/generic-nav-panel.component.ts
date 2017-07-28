@@ -14,22 +14,22 @@ export class GenericNavPanelComponent {
 
   private visuallinks: Array<{ link: Link, img: Img }> = [
     {
-      link: {src: "/404", text: "overview.generic-nav-panel.dashboard"},
-      img: { src: this.assets.home.src, alt: this.assets.home.alt }
+      link: new Link("/404", "overview.generic-nav-panel.dashboard"),
+      img: new Img(this.assets.home.src, this.assets.home.alt)
     },
     {
-      link: {src: "/404", text: "overview.generic-nav-panel.integrate"},
-      img: { src: this.assets.code.src, alt: this.assets.code.alt }
+      link: new Link("/404", "overview.generic-nav-panel.integrate"),
+      img: new Img(this.assets.code.src, this.assets.code.alt)
     },
     {
-      link: {src: "/404", text: "overview.generic-nav-panel.search"},
-      img: { src: this.assets.search.src, alt: this.assets.search.alt }
+      link: new Link("/404", "overview.generic-nav-panel.search"),
+      img: new Img(this.assets.search.src, this.assets.search.alt)
     },
     {
-      link: {src: "/404", text: "overview.generic-nav-panel.map"},
-      img: { src: this.assets.worldwide.src, alt: this.assets.worldwide.alt }
+      link: new Link("/404", "overview.generic-nav-panel.map"),
+      img: new Img(this.assets.worldwide.src, this.assets.worldwide.alt)
     },
   ];
 
-  constructor(private assets: AssetService) {}
+  constructor(private assets: AssetService) { }
 }
