@@ -130,7 +130,6 @@ describe("Chart data getter for Tweets", () => {
       .then((answer: TweetModel[]) => returned = answer);
     tick();
     const expected = JSON.parse(mockResponseLimit5)["results"] as TweetModel[];
-    console.log(JSON.stringify(returned));
     expect(JSON.stringify(returned) === JSON.stringify(expected)).toBe(true);
   }));
 });

@@ -34,7 +34,4 @@ export class TweetsDataGetter {
           });
       }));
   };
-  // return response;
-  // console.log(response);
-  // return Promise.resolve(response);
 }
