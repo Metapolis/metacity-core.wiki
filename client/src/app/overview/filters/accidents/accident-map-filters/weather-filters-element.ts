@@ -1,11 +1,13 @@
+import { AtmosphericCondition } from "../../../../common/enum/accident/atmospheric-condition";
+
 export class WeatherFiltersElement {
-  public name: string;
-  public code: number;
+  public htmlCode: number;
+  public code: AtmosphericCondition;
   public value: boolean;
 
-  constructor (name: string, code: number, value: boolean) {
-      this.name = name;
-      this.code = code;
-      this.value = value;
+  constructor(htmlCode: number, code: AtmosphericCondition, value: boolean) {
+    this.htmlCode = htmlCode;
+    this.code = code;
+    this.value = value;
   }
 }

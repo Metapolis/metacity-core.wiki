@@ -15,7 +15,7 @@ import { MapPointIcon } from "../map-common/map-point-icon";
 import { TranslateService } from "@ngx-translate/core";
 
 export class AccidentMapContent implements MapContentInterface {
-  private weatherFilters: number[];
+  private weatherFilters: AtmosphericCondition[] = [];
   private weatherFiltersMap: string[];
   private collisionMap: string[];
   private icon: MapPointIcon;
@@ -26,7 +26,6 @@ export class AccidentMapContent implements MapContentInterface {
 
   constructor(private httpRequestService: HttpRequestService, private translate: TranslateService, private conf: ConfigurationService) {
     this.data = [];
-    this.weatherFilters = [];
     this.markers = L.markerClusterGroup({ chunkedLoading: true });
     this.icon = new MapPointIcon(this.conf.mapConf.ICON_SIZE, this.conf.mapConf.ICON_OFFSET, this.conf.mapConf.ICON_URL);
   }
@@ -45,7 +44,7 @@ export class AccidentMapContent implements MapContentInterface {
     this.drawMarkerCluster(this.data);
   }
 
-  public setWeatherFilters(weatherFilters: number[]): void {
+  public setWeatherFilters(weatherFilters: AtmosphericCondition[]): void {
     this.weatherFilters = weatherFilters;
   }
 
