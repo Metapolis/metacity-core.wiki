@@ -13,3 +13,10 @@ pipelines:
         script:
           - npm install
           - npm run build
+  definition:
+    database:
+        image: postgres:9.4
+        environment:
+          POSTGRES_PASSWORD: metacity
+          POSTGRES_USER: metacity
+          POSTGRES_DB: metacity-test
