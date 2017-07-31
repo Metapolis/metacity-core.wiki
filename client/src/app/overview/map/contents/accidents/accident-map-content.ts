@@ -14,40 +14,67 @@ import { Coordinate } from "../map-common/coordinate";
 import { MapPointIcon } from "../map-common/map-point-icon";
 import { TranslateService } from "@ngx-translate/core";
 
+/**
+ * Print a map with all the accidents
+ * @param  {HttpRequestService}   privatehttpRequestService HttpRequest service needed to request the data
+ * @param  {TranslateService}     privatetranslate          Translation service
+ * @param  {ConfigurationService} privateconf               All the configuration for the server
+ */
 export class AccidentMapContent implements MapContentInterface {
+  private httpRequestService: HttpRequestService;
+  private translate: TranslateService;
+  private conf: ConfigurationService;
   private weatherFilters: AtmosphericCondition[] = [];
-  private weatherFiltersMap: string[];
-  private collisionMap: string[];
-  private icon: MapPointIcon;
+  private icon: MapPointIcon = new MapPointIcon(this.conf.mapConf.ICON_SIZE, this.conf.mapConf.ICON_OFFSET, this.conf.mapConf.ICON_URL);
+  private markersOnMap: L.MarkerClusterGroup = L.markerClusterGroup({ chunkedLoading: true });
+  private dataLocalyStored: AccidentSummary[] = [];
+  private areaAlreadyLoaded: MapPosition;
   private map: L.Map;
-  private markers: L.MarkerClusterGroup;
-  private data: AccidentSummary[];
-  private covered: MapPosition;
+  // private weatherFiltersMap: string[];
+  // private collisionMap: string[];
 
-  constructor(private httpRequestService: HttpRequestService, private translate: TranslateService, private conf: ConfigurationService) {
-    this.data = [];
-    this.markers = L.markerClusterGroup({ chunkedLoading: true });
-    this.icon = new MapPointIcon(this.conf.mapConf.ICON_SIZE, this.conf.mapConf.ICON_OFFSET, this.conf.mapConf.ICON_URL);
+  constructor(httpRequestService: HttpRequestService, translate: TranslateService, conf: ConfigurationService) {
+    this.httpRequestService = httpRequestService;
+    this.translate = translate;
+    this.conf = conf;
   }
 
-  public onMapReady(map: L.Map) {
+  /**
+   * overide - see MapContentInterface
+   * @param {L.Map} map The map we will edit
+   */
+  public onMapReady(map: L.Map): void {
     this.map = map;
-    this.map.addLayer(this.markers);
+    // Create the layer for the points
+    this.map.addLayer(this.markersOnMap);
+    // Add the points to the layer and draw it on the map
     this.getMapContentAndDraw();
+    // If map move, draw the missing areas
     this.map.on("moveend", () => {
       this.getMapContentAndDraw();
     });
   }
 
+  /**
+   * Remove points from the layer and print it agin from local data
+   */
   public reDraw(): void {
-    this.markers.clearLayers();
-    this.drawMarkerCluster(this.data);
+    this.markersOnMap.clearLayers();
+    this.drawMarkerCluster(this.dataLocalyStored);
   }
 
+  /**
+   * Set the filter for weather
+   * @param {AtmosphericCondition[]} weatherFilters List of the activ weather filters
+   */
   public setWeatherFilters(weatherFilters: AtmosphericCondition[]): void {
     this.weatherFilters = weatherFilters;
   }
 
+  /**
+   * get the current map position from the map itself
+   * @return {MapPosition} the object with the top left and bottow right Coordinate of the map
+   */
   private getMapPosition(): MapPosition {
     const bounds: L.LatLngBounds = this.map.getBounds();
     const NorthWest: L.LatLng = bounds.getNorthWest();
@@ -55,6 +82,13 @@ export class AccidentMapContent implements MapContentInterface {
     return new MapPosition(new Coordinate(NorthWest.lat, NorthWest.lng), new Coordinate(SouthdEast.lat, SouthdEast.lng));
   }
 
+  /**
+   * Return the request form to be sent to the http server in order to get the data
+   * @param  {number}      limit  number of result requested
+   * @param  {number}      offset starting point of the results
+   * @param  {MapPosition} area   what is the area of the map needed
+   * @return {RequestForm}        the form request to be givent to httpRequestService
+   */
   private forgeRequest(limit: number, offset: number, area: MapPosition): RequestForm {
     const request: RequestForm = {
       path: "traffics/accidents",
@@ -72,16 +106,16 @@ export class AccidentMapContent implements MapContentInterface {
 
   private getMapContentAndDraw(): void {
     const here: MapPosition = this.getMapPosition();
-    if (typeof (this.covered) === "undefined") {
-      this.covered = here;
+    if (typeof (this.areaAlreadyLoaded) === "undefined") {
+      this.areaAlreadyLoaded = here;
       this.getMapSquareAndDraw(here);
       return;
     }
-    if (here.isIn(this.covered)) {
+    if (here.isIn(this.areaAlreadyLoaded)) {
       return;
     } else {
-      this.covered.getMissingAreas(here).forEach((item, index, array) => {
-        this.covered.extendWith(item);
+      this.areaAlreadyLoaded.getMissingAreas(here).forEach((item, index, array) => {
+        this.areaAlreadyLoaded.extendWith(item);
         this.getMapSquareAndDraw(item);
       });
       return;
@@ -100,7 +134,7 @@ export class AccidentMapContent implements MapContentInterface {
           // check if we already have data or then request it again
           if (limit > 1) {
             this.drawMarkerCluster(result);
-            this.data = this.data.concat(result);
+            this.dataLocalyStored = this.dataLocalyStored.concat(result);
           } else {
             this.getMapSquareAndDraw(area, subRequestLimit, offset);
           }
@@ -134,7 +168,7 @@ export class AccidentMapContent implements MapContentInterface {
         points.push(point);
       }
     }
-    this.markers.addLayers(points);
+    this.markersOnMap.addLayers(points);
   }
 
   private async getPopUpContent(point: AccidentSummary): Promise<string> {
