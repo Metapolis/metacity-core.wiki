@@ -51,39 +51,57 @@ export class HttpRequestService {
 
   public forgeURL(requestForm: RequestForm): string {
     let url: string = "/api/" + requestForm.path + "?";
-    let first: boolean = true;
-    // for (const parameterList of [requestForm.mustParams, requestForm.shouldParams]){}
-    for (const [key, value] of requestForm.mustParams.entries()) {
-      if (!first) {
-        url += "&";
-      }
-      let args: string = "";
-      let isFirstArg: boolean = true;
-      for (const argument of value) {
-        if (!isFirstArg) {
-          args += ",";
+    let isFirstParameter: boolean = true;
+    let availablesParameters: number = requestForm.mustParams.size + requestForm.shouldParams.size;
+    let parameterList: Map<string, string[]> = requestForm.mustParams;
+    let isShould = false;
+
+    // Will loop in both must and should parameter list to print all the arguments
+    while (availablesParameters > 0) {
+      // loop in a list of parameters first with must then should
+      for (const [key, value] of parameterList.entries()) {
+        // remove an argument firstg (to leave the loop)
+        availablesParameters--;
+        // Add "&" between parameters only if it is not the first of the URL
+        if (!isFirstParameter) {
+          url += "&";
         }
-        args += argument;
-        isFirstArg = false;
-      }
-      url += key + "=" + args;
-      first = false;
-    }
-    for (const [key, value] of requestForm.shouldParams.entries()) {
-      if (!first) {
-        url += "&";
-      }
-      let args: string = ";";
-      let isFirstArg: boolean = true;
-      for (const argument of value) {
-        if (!isFirstArg) {
-          args += ",";
+        let args: string = "";
+        let isFirstArg: boolean = true;
+        // Case it is should parameters then add the ";"
+        if (isShould) {
+          args += ";";
         }
-        args += argument;
-        isFirstArg = false;
+        // loop in arguments to concatenate it
+        for (const argument of value) {
+          // no coma for the first argument of course
+          if (!isFirstArg) {
+            args += ",";
+          }
+          args += argument;
+          isFirstArg = false;
+        }
+        if(requestForm.shouldParams.has(key) && !isShould) {
+          availablesParameters --;
+          isFirstArg = true;
+          args += ";";
+          for (const argument of requestForm.shouldParams.get(key)) {
+            // no coma for the first argument of course
+            if (!isFirstArg) {
+              args += ",";
+            }
+            args += argument;
+            isFirstArg = false;
+          }
+          requestForm.shouldParams.delete(key);
+        }
+        url += key + "=" + args;
+        isFirstParameter = false;
       }
-      url += key + "=" + args;
-      first = false;
+      // after must we set should
+      parameterList = requestForm.shouldParams;
+      // because it is should we can set should to true
+      isShould = true;
     }
     return url;
   }

@@ -92,6 +92,12 @@ describe("get data from server", () => {
     const url: string = this.httpRequestService.forgeURL(this.mockUrlValue);
     expect(url).toBe("/api/trafics/accidents?login=roberto&password=shut&should=;A,B,C");
   });
+  it("A parameter has must and should arguments retrive the right URL", () => {
+    this.mockUrlValue.mustParams.set("mustAndShould", ["A", "B", "C"]);
+    this.mockUrlValue.shouldParams.set("mustAndShould", ["D", "E", "F"]);
+    const url: string = this.httpRequestService.forgeURL(this.mockUrlValue);
+    expect(url).toBe("/api/trafics/accidents?login=roberto&password=shut&mustAndShould=A,B,C;D,E,F");
+  });
   it("Request get data return the data", fakeAsync(() => {
     let result: string;
     const mockRespond: string = "It could be a JSON as well";
