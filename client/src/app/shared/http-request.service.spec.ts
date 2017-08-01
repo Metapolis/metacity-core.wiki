@@ -85,7 +85,12 @@ describe("get data from server", () => {
   it("Give key with multiple values retrive the right URL", () => {
     this.mockUrlValue.mustParams.set("multiple", ["A", "B", "C"]);
     const url: string = this.httpRequestService.forgeURL(this.mockUrlValue);
-    expect(url).toBe("/api/trafics/accidents?login=roberto&password=shut&multiple=A,B,C")
+    expect(url).toBe("/api/trafics/accidents?login=roberto&password=shut&multiple=A,B,C");
+  });
+  it("Give should parameters retrive the right URL", () => {
+    this.mockUrlValue.shouldParams.set("should", ["A", "B", "C"]);
+    const url: string = this.httpRequestService.forgeURL(this.mockUrlValue);
+    expect(url).toBe("/api/trafics/accidents?login=roberto&password=shut&should=;A,B,C");
   });
   it("Request get data return the data", fakeAsync(() => {
     let result: string;

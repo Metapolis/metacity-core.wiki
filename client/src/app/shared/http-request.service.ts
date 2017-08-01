@@ -52,12 +52,28 @@ export class HttpRequestService {
   public forgeURL(requestForm: RequestForm): string {
     let url: string = "/api/" + requestForm.path + "?";
     let first: boolean = true;
-
+    // for (const parameterList of [requestForm.mustParams, requestForm.shouldParams]){}
     for (const [key, value] of requestForm.mustParams.entries()) {
       if (!first) {
         url += "&";
       }
       let args: string = "";
+      let isFirstArg: boolean = true;
+      for (const argument of value) {
+        if (!isFirstArg) {
+          args += ",";
+        }
+        args += argument;
+        isFirstArg = false;
+      }
+      url += key + "=" + args;
+      first = false;
+    }
+    for (const [key, value] of requestForm.shouldParams.entries()) {
+      if (!first) {
+        url += "&";
+      }
+      let args: string = ";";
       let isFirstArg: boolean = true;
       for (const argument of value) {
         if (!isFirstArg) {
