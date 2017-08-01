@@ -57,7 +57,16 @@ export class HttpRequestService {
       if (!first) {
         url += "&";
       }
-      url += key + "=" + value[0];
+      let args: string = "";
+      let isFirstArg: boolean = true;
+      for (const argument of value) {
+        if (!isFirstArg) {
+          args += ",";
+        }
+        args += argument;
+        isFirstArg = false;
+      }
+      url += key + "=" + args;
       first = false;
     }
     return url;

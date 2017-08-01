@@ -79,8 +79,13 @@ describe("get data from server", () => {
     tick();
     expect(result).toEqual(mockRespond);
   }));
-  it("Give key/values retrive URL with simple data", () => {
+  it("Give key/values only with must params retrive URL with simple data", () => {
     expect(this.httpRequestService.forgeURL(this.mockUrlValue)).toBe("/api/trafics/accidents?login=roberto&password=shut");
+  });
+  it("Give key with multiple values retrive the right URL", () => {
+    this.mockUrlValue.mustParams.set("multiple", ["A", "B", "C"]);
+    const url: string = this.httpRequestService.forgeURL(this.mockUrlValue);
+    expect(url).toBe("/api/trafics/accidents?login=roberto&password=shut&multiple=A,B,C")
   });
   it("Request get data return the data", fakeAsync(() => {
     let result: string;
