@@ -15,7 +15,7 @@ pipelines:
           - npm run build
         services:
           - postgres
-definition:
+definitions:
   services:
     postgres:
       image: postgres:9.4
