@@ -15,11 +15,11 @@ pipelines:
           - npm run build
         services:
           - postgres
-  definition:
-    services:
-      postgres:
-        image: postgres:9.4
-        environment:
-          POSTGRES_PASSWORD: metacity
-          POSTGRES_USER: metacity
-          POSTGRES_DB: metacity-test
+definition:
+  services:
+    postgres:
+      image: postgres:9.4
+      environment:
+        POSTGRES_PASSWORD: metacity
+        POSTGRES_USER: metacity
+        POSTGRES_DB: metacity-test
