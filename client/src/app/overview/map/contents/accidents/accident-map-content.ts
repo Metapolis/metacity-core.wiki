@@ -90,17 +90,17 @@ export class AccidentMapContent implements MapContentInterface {
    * @return {RequestForm}        the form request to be givent to httpRequestService
    */
   private forgeRequest(limit: number, offset: number, area: MapPosition): RequestForm {
-    const request: RequestForm = {
-      path: "traffics/accidents",
-      params: [
-        { key: "limit", value: limit.toString() },
-        { key: "offset", value: offset.toString() },
-        {
-          key: "areas", value: "[[" + area.topLeft.latitude + "|" + area.topLeft.longitude + "]|["
-          + area.bottomRight.latitude + "|" + area.bottomRight.longitude + "]]"
-        }
-      ]
-    };
+    const mustParams: Map<string, string[]> = new Map<string, string[]>();
+    mustParams.set("limit", [limit.toString()]);
+    mustParams.set("offset", [offset.toString()]);
+    mustParams.set("area", [
+      "[[" + area.topLeft.latitude + "|" + area.topLeft.longitude + "]|["
+      + area.bottomRight.latitude + "|" + area.bottomRight.longitude + "]]"
+    ]);
+
+    const request: RequestForm =
+      new RequestForm("traffics/accidents", mustParams);
+
     return request;
   }
 

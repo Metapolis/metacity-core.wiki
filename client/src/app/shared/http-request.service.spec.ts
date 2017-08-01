@@ -55,13 +55,11 @@ describe("get data from server", () => {
     const serverAdress: string = "https://metacity.xyz";
     this.httpRequestService.setServerPort(serverPort);
     this.httpRequestService.setServerAddress(serverAdress);
-    const mockUrlValue: RequestForm = {
-      path: "trafics/accidents",
-      params: [
-        {key: "login", value: "roberto"},
-        {key: "password", value: "shut"}
-      ]
-    };
+    const mustParams: Map<string, string[]> = new Map<string, string[]>();
+    mustParams.set("login", ["roberto"]);
+    mustParams.set("password", ["shut"]);
+    const mockUrlValue: RequestForm =
+      new RequestForm("trafics/accidents", mustParams);
     this.mockUrlValue = mockUrlValue;
   });
 
@@ -100,7 +98,7 @@ describe("get data from server", () => {
     this.httpRequestService.getRequestData(this.mockUrlValue)
       .then((answer: string) => result = answer)
       .catch((err: any) => error = err);
-    this.lastConnection.mockRespond(new Response(new ResponseOptions ({
+    this.lastConnection.mockRespond(new Response(new ResponseOptions({
       status: 404,
       statusText: "Too Bad"
     })));
