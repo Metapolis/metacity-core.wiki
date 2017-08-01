@@ -68,32 +68,32 @@ export class HttpRequestService {
         }
         let args: string = "";
         let isFirstArg: boolean = true;
-        // Case it is should parameters then add the ";"
-        if (isShould) {
-          args += ";";
+        let argumentsLists: string[][];
+        let isConcatenateShould: boolean = false;
+        if (requestForm.shouldParams.has(key) && !isShould) {
+          availablesParameters--;
+          argumentsLists = [value, requestForm.shouldParams.get(key)];
+          requestForm.shouldParams.delete(key);
+        } else {
+          argumentsLists = [value];
         }
-        // loop in arguments to concatenate it
-        for (const argument of value) {
-          // no coma for the first argument of course
-          if (!isFirstArg) {
-            args += ",";
-          }
-          args += argument;
-          isFirstArg = false;
-        }
-        if(requestForm.shouldParams.has(key) && !isShould) {
-          availablesParameters --;
-          isFirstArg = true;
-          args += ";";
-          for (const argument of requestForm.shouldParams.get(key)) {
+        for (const argumentsList of argumentsLists) {
+          // loop in arguments to concatenate it
+          for (const argument of argumentsList) {
             // no coma for the first argument of course
             if (!isFirstArg) {
               args += ",";
+            } else {
+              // Case it is should parameters then add the ";"
+              if (isShould || isConcatenateShould) {
+                args += ";";
+              }
             }
             args += argument;
             isFirstArg = false;
           }
-          requestForm.shouldParams.delete(key);
+          isFirstArg = true;
+          isConcatenateShould = true;
         }
         url += key + "=" + args;
         isFirstParameter = false;
