@@ -97,7 +97,7 @@
     "mocha": "3.4.2",
     "mocha-typescript": "1.1.5",
     "nyc": "11.0.3-candidate.0",
-    "request": "2.81.0",
+    "request": "^2.81.0",
     "request-promise": "4.2.0",
     "require": "2.4.20",
     "rimraf": "2.5.4",
