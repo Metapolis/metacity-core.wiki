@@ -20,3 +20,4 @@ pipelines:
           POSTGRES_PASSWORD: metacity
           POSTGRES_USER: metacity
           POSTGRES_DB: metacity-test
+          DATABASE_URL: postgres://metacity@127.0.0.1:5432/metacity-test
