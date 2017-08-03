@@ -60,23 +60,32 @@ export class HttpRequestService {
     while (availablesParameters > 0) {
       // loop in a list of parameters first with must then should
       for (const [key, value] of parameterList.entries()) {
-        // remove an argument firstg (to leave the loop)
+        // remove an argument first (to leave the loop)
         availablesParameters--;
         // Add "&" between parameters only if it is not the first of the URL
         if (!isFirstParameter) {
           url += "&";
         }
+        // prepare the final arguments to be returned
         let args: string = "";
         let isFirstArg: boolean = true;
+        // store the arguments to be printed (may be only must or must and should)
         let argumentsLists: string[][];
+        // in case we have should parameter
         let isConcatenateShould: boolean = false;
+        // Check if we have should parameter and we are not already working on it
         if (requestForm.shouldParams.has(key) && !isShould) {
+          // then remove this parameter for the while
           availablesParameters--;
+          // store the liste of parameter to be printed
           argumentsLists = [value, requestForm.shouldParams.get(key)];
+          // remove the parameter of the should to not print it again later on.
           requestForm.shouldParams.delete(key);
         } else {
+          // else we have only must value to store
           argumentsLists = [value];
         }
+        // lests print the arguments !
         for (const argumentsList of argumentsLists) {
           // loop in arguments to concatenate it
           for (const argument of argumentsList) {
@@ -92,6 +101,7 @@ export class HttpRequestService {
             args += argument;
             isFirstArg = false;
           }
+          // in case we have should the first arg and the ; has to be seted up
           isFirstArg = true;
           isConcatenateShould = true;
         }
