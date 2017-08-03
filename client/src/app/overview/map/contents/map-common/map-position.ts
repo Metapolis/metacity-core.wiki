@@ -73,5 +73,10 @@ export class MapPosition {
     }
   }
 
+  public toSerializedString(): string {
+    return "[[" + this.topLeft.latitude + "|" + this.topLeft.longitude + "]|["
+      + this.bottomRight.latitude + "|" + this.bottomRight.longitude + "]]";
+  }
+
 }
 ;

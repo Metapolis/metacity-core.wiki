@@ -28,7 +28,7 @@ export class AccidentMapContent implements MapContentInterface {
   private icon: MapPointIcon = new MapPointIcon(this.conf.mapConf.ICON_SIZE, this.conf.mapConf.ICON_OFFSET, this.conf.mapConf.ICON_URL);
   private markersOnMap: L.MarkerClusterGroup = L.markerClusterGroup({ chunkedLoading: true });
   private dataLocalyStored: AccidentSummary[] = [];
-  private areaAlreadyLoaded: MapPosition;
+  private alreadyLoadedArea: MapPosition;
   private map: L.Map;
   // private weatherFiltersMap: string[];
   // private collisionMap: string[];
@@ -93,69 +93,71 @@ export class AccidentMapContent implements MapContentInterface {
     const mustParams: Map<string, string[]> = new Map<string, string[]>();
     mustParams.set("limit", [limit.toString()]);
     mustParams.set("offset", [offset.toString()]);
-    mustParams.set("area", [
-      "[[" + area.topLeft.latitude + "|" + area.topLeft.longitude + "]|["
-      + area.bottomRight.latitude + "|" + area.bottomRight.longitude + "]]"
-    ]);
+    mustParams.set("area", [area.toSerializedString()]);
 
-    const request: RequestForm =
-      new RequestForm("traffics/accidents", mustParams);
-
-    return request;
+    return new RequestForm("traffics/accidents", mustParams);
   }
 
+  /**
+   * get the needed data for the current map position and push it on the map
+   */
   private getMapContentAndDraw(): void {
+    // save as here the current position of the map
     const here: MapPosition = this.getMapPosition();
-    if (typeof (this.areaAlreadyLoaded) === "undefined") {
-      this.areaAlreadyLoaded = here;
+    // if first time then it become the already loaded and load the data of course
+    if (typeof (this.alreadyLoadedArea) === "undefined") {
+      this.alreadyLoadedArea = here;
       this.getMapSquareAndDraw(here);
       return;
     }
-    if (here.isIn(this.areaAlreadyLoaded)) {
+    // if we already have loaded the data then do nothing
+    if (here.isIn(this.alreadyLoadedArea)) {
       return;
     } else {
-      this.areaAlreadyLoaded.getMissingAreas(here).forEach((item, index, array) => {
-        this.areaAlreadyLoaded.extendWith(item);
+      // if some part are missing we get it and load the data for each of them
+      this.alreadyLoadedArea.getMissingAreas(here).forEach((item, index, array) => {
+        this.alreadyLoadedArea.extendWith(item);
         this.getMapSquareAndDraw(item);
       });
       return;
     }
   }
 
-  private getMapSquareAndDraw(area: MapPosition, limit: number = 1, offset: number = 0) {
-    this.httpRequestService.getRequestData(this.forgeRequest(limit, offset, area))
+  /**
+   * For one square we request the data to the server and load it to the map and local storage.
+   * @param {MapPosition} area The sqare we want to download
+   * @param {number}      limit [Optional] Max number of data you want to download
+   * @param {number}      offset [Optional] From where do you want to start to get the data
+   * @return {Promise<void>} to allow the browser to launch several requests at the same time.
+   */
+  private getMapSquareAndDraw(area: MapPosition, limit: number = this.conf.mapConf.SUB_REQUEST_LIMIT, offset: number = 0): Promise<void> {
+    return Promise.resolve(this.httpRequestService.getRequestData(this.forgeRequest(limit, offset, area))
       .then((answer: string) => {
         const elasticLimit: number = this.conf.mapConf.ELASTIC_LIMIT;
-        const subRequestLimit = this.conf.mapConf.SUB_REQUEST_LIMIT;
+        const subRequestLimit: number = this.conf.mapConf.SUB_REQUEST_LIMIT;
         const response = JSON.parse(answer);
         const result = response["results"] as AccidentSummary[];
-        // If we have enough capacity to process the data, we do it
-        if ((response["total"] < subRequestLimit || (limit > 1 && limit <= subRequestLimit)) || offset > 0) {
-          // check if we already have data or then request it again
-          if (limit > 1) {
-            this.drawMarkerCluster(result);
-            this.dataLocalyStored = this.dataLocalyStored.concat(result);
-          } else {
-            this.getMapSquareAndDraw(area, subRequestLimit, offset);
-          }
-        } else
-          // If we need several request but still bellow the limit of the server we launch them
-          if (response["total"] < elasticLimit) {
-            while (response["total"] > 0) {
-              this.getMapSquareAndDraw(area, subRequestLimit, offset);
+        // If we have enough capacity to process the data or we are aleady requesting data, we process it
+        if (response["total"] < elasticLimit) {
+          this.drawMarkerCluster(result);
+          this.dataLocalyStored = this.dataLocalyStored.concat(result);
+          // If it is the first request, check if others are needed and do it
+          if (offset === 0) {
+            while (response["total"] > subRequestLimit) {
               offset = offset + subRequestLimit;
+              this.getMapSquareAndDraw(area, subRequestLimit, offset);
               response["total"] -= subRequestLimit;
             }
-            // If we need something over the server capacity we split our area in four and to it all over again
-          } else {
-            area.splitFour().forEach((item, index, array) => {
-              this.getMapSquareAndDraw(item);
-            });
           }
-
+          // If we need something over the server capacity we split our area in four and to it all over again
+        } else {
+          for (const item of area.splitFour()) {
+            this.getMapSquareAndDraw(item);
+          }
+        }
       })
       // TODO: check though a server or method if any error in answer : this.checkAnswer(answer)
-      .catch((err: any) => { alert("Data not available ==> " + err); });
+      .catch((err: any) => { alert("Data not available ==> " + err); }));
   }
 
   private async drawMarkerCluster(mapContent: AccidentSummary[]): Promise<void> {
