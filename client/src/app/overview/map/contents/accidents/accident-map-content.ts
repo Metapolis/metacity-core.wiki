@@ -125,10 +125,10 @@ export class AccidentMapContent implements MapContentInterface {
 
   /**
    * For one square we request the data to the server and load it to the map and local storage.
-   * @param {MapPosition} area The sqare we want to download
-   * @param {number}      limit [Optional] Max number of data you want to download
+   * @param {MapPosition} area   The sqare we want to download
+   * @param {number}      limit  [Optional] Max number of data you want to download
    * @param {number}      offset [Optional] From where do you want to start to get the data
-   * @return {Promise<void>} to allow the browser to launch several requests at the same time.
+   * @return {Promise<void>}     to allow the browser to launch several requests at the same time.
    */
   private getMapSquareAndDraw(area: MapPosition, limit: number = this.conf.mapConf.SUB_REQUEST_LIMIT, offset: number = 0): Promise<void> {
     return Promise.resolve(this.httpRequestService.getRequestData(this.forgeRequest(limit, offset, area))
@@ -139,7 +139,7 @@ export class AccidentMapContent implements MapContentInterface {
         const result = response["results"] as AccidentSummary[];
         // If we have enough capacity to process the data or we are aleady requesting data, we process it
         if (response["total"] < elasticLimit) {
-          this.drawMarkerCluster(result);
+          // this.drawMarkerCluster(result);
           this.dataLocalyStored = this.dataLocalyStored.concat(result);
           // If it is the first request, check if others are needed and do it
           if (offset === 0) {
@@ -160,12 +160,18 @@ export class AccidentMapContent implements MapContentInterface {
       .catch((err: any) => { alert("Data not available ==> " + err); }));
   }
 
+  /**
+   * Litteraly draw the point on the map with some check like the filters
+   * @param  {AccidentSummary[]} mapContent list of accident to be drawn
+   * @return {Promise<void>}                async wait because of the translation wich need to be sync
+   */
   private async drawMarkerCluster(mapContent: AccidentSummary[]): Promise<void> {
+    // set the point list
     const points: L.Marker[] = [];
     for (const item of mapContent) {
       if (this.filterCompliant(item)) {
-        const lat_lon = [item.location.latitude, item.location.longitude] as L.LatLngExpression;
-        const point = L.marker(lat_lon, this.icon);
+        const lat_lon: L.LatLngExpression = L.latLng(item.location.latitude, item.location.longitude);
+        const point: L.Marker = L.marker(lat_lon, this.icon);
         point.bindPopup(await this.getPopUpContent(item));
         points.push(point);
       }
