@@ -13,6 +13,7 @@ import { MapPosition } from "../map-common/map-position";
 import { Coordinate } from "../map-common/coordinate";
 import { MapPointIcon } from "../map-common/map-point-icon";
 import { TranslateService } from "@ngx-translate/core";
+import { Injectable } from "@angular/core";
 
 /**
  * Print a map with all the accidents
@@ -21,9 +22,6 @@ import { TranslateService } from "@ngx-translate/core";
  * @param  {ConfigurationService} privateconf               All the configuration for the server
  */
 export class AccidentMapContent implements MapContentInterface {
-  private httpRequestService: HttpRequestService;
-  private translate: TranslateService;
-  private conf: ConfigurationService;
   private weatherFilters: AtmosphericCondition[] = [];
   private icon: MapPointIcon = new MapPointIcon(this.conf.mapConf.ICON_SIZE, this.conf.mapConf.ICON_OFFSET, this.conf.mapConf.ICON_URL);
   private markersOnMap: L.MarkerClusterGroup = L.markerClusterGroup({ chunkedLoading: true });
@@ -33,11 +31,7 @@ export class AccidentMapContent implements MapContentInterface {
   // private weatherFiltersMap: string[];
   // private collisionMap: string[];
 
-  constructor(httpRequestService: HttpRequestService, translate: TranslateService, conf: ConfigurationService) {
-    this.httpRequestService = httpRequestService;
-    this.translate = translate;
-    this.conf = conf;
-  }
+  constructor(private httpRequestService: HttpRequestService, private translate: TranslateService, private conf: ConfigurationService) { }
 
   /**
    * overide - see MapContentInterface
@@ -93,8 +87,7 @@ export class AccidentMapContent implements MapContentInterface {
     const mustParams: Map<string, string[]> = new Map<string, string[]>();
     mustParams.set("limit", [limit.toString()]);
     mustParams.set("offset", [offset.toString()]);
-    mustParams.set("area", [area.toSerializedString()]);
-
+    mustParams.set("areas", [area.toSerializedString()]);
     return new RequestForm("traffics/accidents", mustParams);
   }
 
@@ -106,7 +99,9 @@ export class AccidentMapContent implements MapContentInterface {
     const here: MapPosition = this.getMapPosition();
     // if first time then it become the already loaded and load the data of course
     if (typeof (this.alreadyLoadedArea) === "undefined") {
+      // Draw the data
       this.alreadyLoadedArea = here;
+      // and save it
       this.getMapSquareAndDraw(here);
       return;
     }
@@ -138,8 +133,8 @@ export class AccidentMapContent implements MapContentInterface {
         const response = JSON.parse(answer);
         const result = response["results"] as AccidentSummary[];
         // If we have enough capacity to process the data or we are aleady requesting data, we process it
-        if (response["total"] < elasticLimit) {
-          // this.drawMarkerCluster(result);
+        if (response["total"] <= elasticLimit) {
+          this.drawMarkerCluster(result);
           this.dataLocalyStored = this.dataLocalyStored.concat(result);
           // If it is the first request, check if others are needed and do it
           if (offset === 0) {

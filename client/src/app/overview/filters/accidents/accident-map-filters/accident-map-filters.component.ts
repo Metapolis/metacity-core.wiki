@@ -24,14 +24,16 @@ export class AccidentMapFiltersComponent implements OnInit {
   //   { value: "bus", id: 2 }
   //
   // ];
-  //
-  // private multipleValuesModel = [
-  //   { value: "voiture", id: 0 },
-  //   { value: "vélo", id: 1 },
-  //   { value: "bus", id: 2 }
-  // ];
+
+  // Not needed yet but still visible in html so we have to let it as it is
+  private multipleValuesModel = [
+    { value: "voiture", id: 0 },
+    { value: "vélo", id: 1 },
+    { value: "bus", id: 2 }
+  ];
 
   private weatherFiltersList: WeatherFiltersElement[];
+  private atmosphericConditionEnum: typeof AtmosphericCondition = AtmosphericCondition;
 
   constructor(private mapcontentservice: MapContentService, private locationService: LocationService) { }
 
@@ -86,11 +88,12 @@ export class AccidentMapFiltersComponent implements OnInit {
    */
   public setWeatherFilterOnMap(): void {
     const list: AtmosphericCondition[] = [];
-    for (const element in this.weatherFiltersList) {
-      if (this.weatherFiltersList[element].value) {
-        list.push(this.weatherFiltersList[element].code);
+    for (const element of this.weatherFiltersList) {
+      if (element.value) {
+        list.push(element.code);
       }
     }
+    console.log(list);
     this.mapcontentservice.accidentMapControl.setWeatherFilter(list);
   }
 
