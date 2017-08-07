@@ -174,6 +174,11 @@ export class AccidentMapContent implements MapContentInterface {
     this.markersOnMap.addLayers(points);
   }
 
+  /**
+   * Get the content to be show when we clik on a map point
+   * @param  {AccidentSummary} point The point which will be improved
+   * @return {Promise<string>}       return a promise string du to the await of the translation
+   */
   private async getPopUpContent(point: AccidentSummary): Promise<string> {
     const weather: string = await this.translate.get("common.enum.accident.atmospheric-condition."
       + point.climatology.atmosphericCondition).first().toPromise();
@@ -186,7 +191,13 @@ export class AccidentMapContent implements MapContentInterface {
       "<b>type de collision</b>: " + collision;
   }
 
+  /**
+   * Return true or false if the current point is compliant with the setted-up filters
+   * @param  {AccidentSummary} item The point we are currently checking
+   * @return {boolean}              true for compliant/false otherwise
+   */
   private filterCompliant(item: AccidentSummary): boolean {
+    // We have only on check so far.
     return this.weatherFilters.indexOf(AtmosphericCondition[item.climatology.atmosphericCondition]) >= 0;
   }
 }
