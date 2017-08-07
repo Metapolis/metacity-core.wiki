@@ -28,7 +28,7 @@ export class MapComponent {
   };
 
   constructor(private mapcontentservice: MapContentService, private locationService: LocationService) {
-    // we should think about having an observable to load map content much sooner
+    // TODO: we should think about having an observable to load map content much sooner
     // this.getMapContent();
   }
 
