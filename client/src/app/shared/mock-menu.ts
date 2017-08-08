@@ -6,10 +6,10 @@ export const NAVLINKS: Link[] = [
   // { src: "developpeurs", text: "Développeurs" },
   // { src: "contact", text: "Contact" },
   // { src: "mon-compte", text: "Mon Compte" },
-  {src: "accidents/analyse", text: "Accident/analyse"},
-  {src: "accidents/carte", text: "Accident/carte"},
-  {src: "accidents", text: "Accidents"},
-  {src: "elections", text: "Elections"},
-  {src: "register", text: "Inscription"},
-  {src: "connexion", text: "Connexion"},
-  ];
+  new Link("accidents/analyse", "Accident/analyse"),
+  new Link("accidents/carte", "Accident/carte"),
+  new Link("accidents", "Accidents"),
+  new Link("elections", "Elections"),
+  new Link("register", "Inscription"),
+  new Link("connexion", "Connexion"),
+];

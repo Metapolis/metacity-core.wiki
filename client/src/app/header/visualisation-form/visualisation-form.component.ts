@@ -9,7 +9,7 @@ import { Link } from "../../common/link";
   styleUrls: ["../header.component.scss"],
 })
 export class VisualisationFormComponent {
-  private searchLink: Link = { src: "catalog", text: "app.visualisation-form.searchLink.text" };
+  private searchLink: Link = new Link("catalog", "app.visualisation-form.searchLink.text");
 
   constructor(private translate: TranslateService) {
   }

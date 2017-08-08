@@ -10,8 +10,8 @@ export const OFFLINENAVLINKS: Link[] = [
   // {src: "/overview/accidents/carte", text: "Accident/carte"},
   // {src: "/overview/elections/analyse", text: "Election/analyse"},
   // {src: "/overview/elections/carte", text: "Election/carte"},
-  {src: "accidents", text: "Accidents"},
-  {src: "elections", text: "Elections"},
-  {src: "register", text: "Inscription"},
-  {src: "connexion", text: "Connexion"},
+  new Link("accidents", "Accidents"),
+  new Link("elections", "Elections"),
+  new Link("register", "Inscription"),
+  new Link("connexion", "Connexion"),
 ];

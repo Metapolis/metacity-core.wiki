@@ -1,11 +1,19 @@
+import { AtmosphericCondition } from "../../../../common/enum/accident/atmospheric-condition";
+
+/**
+ * Class to store informations about filters with html information, enum info and status
+ * @param  {number}               htmlCode the code to be place on the html page
+ * @param  {AtmosphericCondition} code     the enum value
+ * @param  {boolean}              value    the status of the filter true : activate, false not
+ */
 export class WeatherFiltersElement {
-  public name: string;
-  public code: number;
+  public htmlCode: number;
+  public code: AtmosphericCondition;
   public value: boolean;
 
-  constructor (name: string, code: number, value: boolean) {
-      this.name = name;
-      this.code = code;
-      this.value = value;
+  constructor(htmlCode: number, code: AtmosphericCondition, value: boolean) {
+    this.htmlCode = htmlCode;
+    this.code = code;
+    this.value = value;
   }
 }

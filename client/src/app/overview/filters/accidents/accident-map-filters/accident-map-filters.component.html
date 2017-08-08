@@ -18,8 +18,8 @@
             <fieldset class="demo-fieldset">
               <div layout="row" layout-wrap flex>
                 <div *ngFor="let filter of weatherFiltersList" flex-xs flex="50">
-                  <md-checkbox #curbox value="{{filter.code}}" (change)="check(curbox)" [checked]="true" aria-label="Select All" ng-checked="isChecked()" md-indeterminate="isIndeterminate()" ng-click="toggleAll()">
-                    <span ng-if="isChecked()">{{"common.enum.accident.atmospheric-condition." + filter.name | translate}}</span>
+                  <md-checkbox #curbox value="{{(filter.htmlCode)}}" (change)="check(curbox)" [checked]="true" aria-label="Select All" ng-checked="isChecked()" md-indeterminate="isIndeterminate()" ng-click="toggleAll()">
+                    <span ng-if="isChecked()">{{"common.enum.accident.atmospheric-condition." + atmosphericConditionEnum[filter.code] | translate}}</span>
                   </md-checkbox>
                 </div>
               </div>

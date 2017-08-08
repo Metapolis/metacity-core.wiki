@@ -1,3 +1,8 @@
+/**
+ * store a point on a map
+ * @param  {number} latitude  obvious
+ * @param  {number} longitude obvious
+ */
 export class Coordinate {
   public latitude: number;
   public longitude: number;
@@ -7,18 +12,38 @@ export class Coordinate {
     this.longitude = longitude;
   }
 
+  /**
+   * take another point and answer if we are north of this point or not
+   * @param  {Coordinate} reference the other point
+   * @return {boolean}              True we are north of the other point, false otherwise event if equal
+   */
   public isNorthOf(reference: Coordinate): boolean {
     return this.latitude > reference.latitude;
   }
 
+  /**
+   * take another point and answer if we are east of this point or not
+   * @param  {Coordinate} reference the other point
+   * @return {boolean}              True we are east of the other point, false otherwise event if equal
+   */
   public isEastOf(reference: Coordinate): boolean {
     return this.longitude > reference.longitude;
   }
 
+  /**
+   * are we in the north weast zone of the other point ?
+   * @param  {Coordinate} reference the other point
+   * @return {boolean}              Yes if we are or we are at the same level false elsewise
+   */
   public isNorthWestOf(reference: Coordinate): boolean {
     return this.latitude >= reference.latitude && this.longitude <= reference.longitude;
   }
 
+  /**
+   * max latitude of two points
+   * @param  {Coordinate} reference the other poiunt
+   * @return {number}               the latitude
+   */
   public getMaxLattitude(reference: Coordinate): number {
     if (reference.latitude > this.latitude) {
       return reference.latitude;
@@ -27,6 +52,11 @@ export class Coordinate {
     }
   }
 
+  /**
+   * min latitude between two point
+   * @param  {Coordinate} reference the other point
+   * @return {number}               the latitude
+   */
   public getMinLattitude(reference: Coordinate): number {
     if (reference.latitude > this.latitude) {
       return this.latitude;

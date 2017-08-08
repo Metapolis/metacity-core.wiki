@@ -58,13 +58,11 @@ describe("get data from server", () => {
     const serverAdress: string = "https://metacity.xyz";
     this.httpRequestService.setServerPort(serverPort);
     this.httpRequestService.setServerAddress(serverAdress);
-    const mockUrlValue: RequestForm = {
-      path: "trafics/accidents",
-      params: [
-        { key: "login", value: "roberto" },
-        { key: "password", value: "shut" }
-      ]
-    };
+    const mustParams: Map<string, string[]> = new Map<string, string[]>();
+    mustParams.set("login", ["roberto"]);
+    mustParams.set("password", ["shut"]);
+    const mockUrlValue: RequestForm =
+      new RequestForm("trafics/accidents", mustParams);
     this.mockUrlValue = mockUrlValue;
   });
 
@@ -84,8 +82,24 @@ describe("get data from server", () => {
     tick();
     expect(result).toEqual(mockRespond);
   }));
-  it("Give key/values retrive URL with simple data", () => {
+  it("Give key/values only with must params retrive URL with simple data", () => {
     expect(this.httpRequestService.forgeURL(this.mockUrlValue)).toBe("/api/trafics/accidents?login=roberto&password=shut");
+  });
+  it("Give key with multiple values retrive the right URL", () => {
+    this.mockUrlValue.mustParams.set("multiple", ["A", "B", "C"]);
+    const url: string = this.httpRequestService.forgeURL(this.mockUrlValue);
+    expect(url).toBe("/api/trafics/accidents?login=roberto&password=shut&multiple=A,B,C");
+  });
+  it("Give should parameters retrive the right URL", () => {
+    this.mockUrlValue.shouldParams.set("should", ["A", "B", "C"]);
+    const url: string = this.httpRequestService.forgeURL(this.mockUrlValue);
+    expect(url).toBe("/api/trafics/accidents?login=roberto&password=shut&should=;A,B,C");
+  });
+  it("A parameter has must and should arguments retrive the right URL", () => {
+    this.mockUrlValue.mustParams.set("mustAndShould", ["A", "B", "C"]);
+    this.mockUrlValue.shouldParams.set("mustAndShould", ["D", "E", "F"]);
+    const url: string = this.httpRequestService.forgeURL(this.mockUrlValue);
+    expect(url).toBe("/api/trafics/accidents?login=roberto&password=shut&mustAndShould=A,B,C;D,E,F");
   });
   it("Request get data return the data", fakeAsync(() => {
     let result: string;
@@ -100,11 +114,9 @@ describe("get data from server", () => {
   it("Server not 2xx raise exeption with bad response from server", fakeAsync(() => {
     let error: string;
     this.httpRequestService.getRequestData(this.mockUrlValue)
-      .catch((err: string) => {
-        error = err;
-      });
+      .catch((err: any) => error = err);
     this.lastConnection.mockRespond(new Response(new ResponseOptions({
-      status: 1000,
+      status: 404,
       statusText: "Too Bad"
     })));
     tick();

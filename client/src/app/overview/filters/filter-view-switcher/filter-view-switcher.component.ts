@@ -1,5 +1,5 @@
 import { Component, Input } from "@angular/core";
-import { LinkInterface } from "../../../common/link";
+import { LinkInterface } from "../../../common/link-interface";
 
 @Component({
   selector: "app-filter-view-switcher",

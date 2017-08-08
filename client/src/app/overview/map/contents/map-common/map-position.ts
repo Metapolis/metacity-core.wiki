@@ -1,5 +1,10 @@
 import { Coordinate } from "./coordinate";
 
+/**
+ * Manage a set of coordinate to describe a map area
+ * @param  {Coordinate} topLeft     top left of the area (also north west)
+ * @param  {Coordinate} bottomRight bottom right of the area (also south east)
+ */
 export class MapPosition {
   public topLeft: Coordinate;
   public bottomRight: Coordinate;
@@ -9,9 +14,13 @@ export class MapPosition {
     this.bottomRight = bottomRight;
   }
 
+  /**
+   * Split the area in four part and get it back in a list
+   * @return {MapPosition[]} list of map position with the four part as top left, to right, bottom left, bottom right
+   */
   public splitFour(): MapPosition[] {
-    const midLattitude: number = this.divide(this.topLeft.latitude, this.bottomRight.latitude);
-    const midLongitude: number = this.divide(this.bottomRight.longitude, this.topLeft.longitude);
+    const midLattitude: number = this.average(this.topLeft.latitude, this.bottomRight.latitude);
+    const midLongitude: number = this.average(this.bottomRight.longitude, this.topLeft.longitude);
     const center: Coordinate = new Coordinate(midLattitude, midLongitude);
     return [
       new MapPosition(this.topLeft, center),
@@ -23,15 +32,31 @@ export class MapPosition {
     ];
   }
 
-  private divide(low: number, high: number): number {
-    const two: number = 2;
-    return low + (high - low) / two;
+  /**
+   * Average give the middle point of two point on a ligne, verry usefull to split our areas
+   * @param  {number} first  the first position
+   * @param  {number} second the second position
+   * @return {number}        the middle point or average
+   */
+  private average(first: number, second: number): number {
+    const two: number = 2; // you, crazy linter :-)
+    return (second + first) / two;
   }
 
+  /**
+   * Is the area set in parameter in or out our current area ?
+   * @param  {MapPosition} reference the area to be compared whith
+   * @return {boolean}               result is true or false
+   */
   public isIn(reference: MapPosition): boolean {
     return reference.topLeft.isNorthWestOf(this.topLeft) && this.bottomRight.isNorthWestOf(reference.bottomRight);
   }
 
+  /**
+   * retrurn all the areas which are outside our area
+   * @param  {MapPosition}   target the area which should be bigger than ours
+   * @return {MapPosition[]}        list of areas which are supposed to be returned
+   */
   public getMissingAreas(target: MapPosition): MapPosition[] {
     const result: MapPosition[] = [];
     let newTopLeft: Coordinate;
@@ -64,13 +89,26 @@ export class MapPosition {
     return result;
   }
 
-  public extendWith(newArea: MapPosition) {
+  /**
+   * Enlarge your area
+   * @param {MapPosition} newArea the area to be added
+   */
+  public extendWith(newArea: MapPosition): void {
     if (newArea.topLeft.isNorthWestOf(this.topLeft) && this.topLeft.isNorthWestOf(newArea.bottomRight)) {
       this.topLeft = newArea.topLeft;
     }
     if (this.bottomRight.isNorthWestOf(newArea.bottomRight) && newArea.topLeft.isNorthWestOf(this.bottomRight)) {
       this.bottomRight = newArea.bottomRight;
     }
+  }
+
+  /**
+   * In case an URL for this area is needed you can get it here as the API doc request
+   * @return {string} the string as requested in API
+   */
+  public toSerializedString(): string {
+    return "[[" + this.topLeft.latitude + "|" + this.topLeft.longitude + "]|["
+      + this.bottomRight.latitude + "|" + this.bottomRight.longitude + "]]";
   }
 
 }

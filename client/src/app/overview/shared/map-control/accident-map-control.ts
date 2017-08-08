@@ -1,26 +1,25 @@
 import { AccidentMapContent } from "../../map/contents/accidents/accident-map-content";
+import { AtmosphericCondition } from "../../../common/enum/accident/atmospheric-condition";
 
+/**
+ * Take a map and control it. It's the API for the filter mainly
+ * @param  {AccidentMapContent} accidentMap The map on which we apply the control
+ */
 export class AccidentMapControl {
   private accidentMap: AccidentMapContent;
-  private weatherFilters: number[];
+  private weatherFilters: AtmosphericCondition[];
 
   constructor(accidentMap: AccidentMapContent) {
     this.accidentMap = accidentMap;
   }
 
-  public setWeatherFilter(weatherFilters: number[]) {
+  /**
+   * Take the new weather filters as input and redraw the map acordingly
+   * @param {AtmosphericCondition[]} weatherFilters list only the filter which should be activated
+   */
+  public setWeatherFilter(weatherFilters: AtmosphericCondition[]): void {
     this.weatherFilters = weatherFilters;
     this.accidentMap.setWeatherFilters(this.weatherFilters);
     this.accidentMap.reDraw();
-  }
-
-  public getWeatherFiltersList() {
-    const list: number[] = [];
-    for (const element in this.weatherFilters) {
-      if (this.weatherFilters[element]["value"]) {
-        list.push(<number>this.weatherFilters[element]["code"]);
-      }
-    }
-    return list;
   }
 }

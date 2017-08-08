@@ -11,15 +11,8 @@ export class AccidentViewSwitcherComponent {
 
   constructor() {
     this.links = [
-      {
-        src: "../carte",
-        text: "app.accident-view-switcher.map"
-      },
-      {
-        src: "../analyse",
-        text: "app.accident-view-switcher.analysis"
-      }
-    ];
+      new Link("../carte", "app.accident-view-switcher.map"),
+      new Link("../analyse", "app.accident-view-switcher.analysis")];
   }
 
 }

@@ -45,17 +45,24 @@
   },
   "lint": [{
       "project": "src/tsconfig.app.json",
-      "exclude": "**/node_modules/**/*"
+      "exclude": [
+        "**/node_modules/**/*",
+        "**/*.spec.ts"
+      ]
     },
     {
       "project": "src/tsconfig.spec.json",
-      "exclude": "**/node_modules/**/*"
-
+      "exclude": [
+        "**/node_modules/**/*",
+        "**/*.spec.ts"
+      ]
     },
     {
       "project": "e2e/tsconfig.e2e.json",
-      "exclude": "**/node_modules/**/*"
-
+      "exclude": [
+        "**/node_modules/**/*",
+        "**/*.spec.ts"
+      ]
     }
   ],
   "test": {
