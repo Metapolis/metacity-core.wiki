@@ -7,20 +7,10 @@ export class TweetsDataGetter {
   constructor(private httpRequestService: HttpRequestService) { }
 
   private getRequest(limit: number): RequestForm {
-    const request: RequestForm = {
-      path: "/api/tweets/",
-      params: [
-        {
-          key: "limit",
-          value: limit.toString()
-        },
-        {
-          key: "offset",
-          value: "0"
-        }
-      ]
-    };
-    return request;
+    const mustParams: Map<string, string[]> = new Map<string, string[]>();
+    mustParams.set("limit", [limit.toString()]);
+    mustParams.set("offset", ["0"]);
+    return new RequestForm("/api/tweets/", mustParams);
   }
 
   public getRawData(): Promise<TweetModel[]> {

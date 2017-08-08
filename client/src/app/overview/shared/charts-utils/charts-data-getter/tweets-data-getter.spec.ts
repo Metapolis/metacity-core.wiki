@@ -7,7 +7,6 @@ import * as TypeMoq from "typemoq";
 
 import { TweetsDataGetter } from "./tweets-data-getter";
 import { ConfigurationService } from "../../../../shared/configuration.service";
-import { MockHttpRequestService } from "../../../../shared/mock-http-request-service.spec";
 import { HttpRequestService } from "../../../../shared/http-request.service";
 import { RequestForm } from "../../../../common/request-form";
 import { TweetModel } from "../../../common/tweets/tweet-model";
@@ -48,47 +47,29 @@ describe("Chart data getter for Tweets", () => {
       "pseudo":"Contributor","text":"RT @CaptainIncoming: Pendant ce temps là dans la belle ville de Bordeaux, France... #BGF #tbm #Bordeaux #Transformers  @SO_Bordeaux @Geek_F…"}]
   }`;
 
-  const mockRequestLimit5: RequestForm = {
-    path: "/api/tweets/",
-    params: [
-      {
-        key: "limit",
-        value: "5"
-      },
-      {
-        key: "offset",
-        value: "0"
-      }
-    ]
-  };
+  let mustParams: Map<string, string[]> = new Map<string, string[]>();
 
-  const mockRequestLimit1: RequestForm = {
-    path: "/api/tweets/",
-    params: [
-      {
-        key: "limit",
-        value: "1"
-      },
-      {
-        key: "offset",
-        value: "0"
-      }
-    ]
-  };
+  mustParams.set("limit", ["5"]);
+  mustParams.set("offset", ["0"]);
+  const mockRequestLimit5: RequestForm = new RequestForm("/api/tweets/", mustParams);
 
-  const mockBadRequestLimit5: RequestForm = {
-    path: "/api/tweets/mlkj",
-    params: [
-      {
-        key: "limit",
-        value: "5"
-      },
-      {
-        key: "offset",
-        value: "0"
-      }
-    ]
-  };
+  mustParams = new Map<string, string[]>();
+
+  mustParams.set("limit", ["1"]);
+  mustParams.set("offset", ["0"]);
+  const mockRequestLimit1: RequestForm = new RequestForm("/api/tweets/", mustParams);
+  console.log(mockRequestLimit1);
+
+  mustParams = new Map<string, string[]>();
+
+  mustParams.set("limit", ["8"]);
+  mustParams.set("offset", ["0"]);
+  const mockBadRequestLimit5: RequestForm = new RequestForm("/api/tweets/mlkj", mustParams);
+
+  const proutparam: Map<string, string[]> = new Map<string, string[]>();
+  proutparam.set("limit", ["1"]);
+  proutparam.set("offset", ["0"]);
+  const mockRequestLimitprout1: RequestForm = new RequestForm("/api/tweets/", proutparam);
 
   const HttpServiseMoq: TypeMoq.IMock<HttpRequestService> = TypeMoq.Mock.ofType<HttpRequestService>();
   beforeEach(() => {
@@ -97,7 +78,12 @@ describe("Chart data getter for Tweets", () => {
 
   it("Get raw data request two time, one with limit 1 one with limit to the total result when the answer is small", fakeAsync(() => {
     HttpServiseMoq
-      .setup((me) => me.getRequestData(TypeMoq.It.isValue(mockRequestLimit1)))
+      .setup((me) => me.getRequestData(TypeMoq.It.is((instance: RequestForm) => {
+        let ret = instance.path === mockRequestLimit1.path;
+        ret = ret && instance.mustParams.get("limit")[0] === mockRequestLimit1.mustParams.get("limit")[0];
+        ret = ret && instance.mustParams.get("offset")[0] === mockRequestLimit1.mustParams.get("offset")[0];
+        return ret;
+      })))
       .returns(() => Promise.resolve(mockResponseLimit1));
 
     HttpServiseMoq
