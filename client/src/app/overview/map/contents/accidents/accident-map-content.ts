@@ -24,7 +24,12 @@ import { Injectable } from "@angular/core";
 export class AccidentMapContent implements MapContentInterface {
   private weatherFilters: AtmosphericCondition[] = [];
   private icon: MapPointIcon = new MapPointIcon(this.conf.mapConf.ICON_SIZE, this.conf.mapConf.ICON_OFFSET, this.conf.mapConf.ICON_URL);
-  private markersOnMap: L.MarkerClusterGroup = L.markerClusterGroup({ chunkedLoading: true });
+  private markersOnMap: L.MarkerClusterGroup = L.markerClusterGroup({
+    chunkedLoading: true,
+    // iconCreateFunction: (cluster): any => {
+    //   return L.divIcon({ html: "<b>" + cluster.getChildCount() + "</b>", className: "mycluster", iconSize: L.point(40, 40) });
+    // }
+  });
   private dataLocalyStored: AccidentSummary[] = [];
   private alreadyLoadedArea: MapPosition;
   private map: L.Map;
