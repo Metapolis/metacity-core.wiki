@@ -78,12 +78,7 @@ describe("Chart data getter for Tweets", () => {
 
   it("Get raw data request two time, one with limit 1 one with limit to the total result when the answer is small", fakeAsync(() => {
     HttpServiseMoq
-      .setup((me) => me.getRequestData(TypeMoq.It.is((instance: RequestForm) => {
-        let ret = instance.path === mockRequestLimit1.path;
-        ret = ret && instance.mustParams.get("limit")[0] === mockRequestLimit1.mustParams.get("limit")[0];
-        ret = ret && instance.mustParams.get("offset")[0] === mockRequestLimit1.mustParams.get("offset")[0];
-        return ret;
-      })))
+      .setup((me) => me.getRequestData(TypeMoq.It.isValue(mockRequestLimit1)))
       .returns(() => Promise.resolve(mockResponseLimit1));
 
     HttpServiseMoq
