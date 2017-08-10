@@ -108,18 +108,12 @@ export class AccidentMapContent implements MapContentInterface {
       this.alreadyLoadedArea = here;
       // and save it
       this.getMapSquareAndDraw(here);
-      return;
-    }
-    // if we already have loaded the data then do nothing
-    if (here.isIn(this.alreadyLoadedArea)) {
-      return;
-    } else {
+    } else if (!here.isIn(this.alreadyLoadedArea)) {
       // if some part are missing we get it and load the data for each of them
       this.alreadyLoadedArea.getMissingAreas(here).forEach((item, index, array) => {
         this.alreadyLoadedArea.extendWith(item);
         this.getMapSquareAndDraw(item);
       });
-      return;
     }
   }
 
