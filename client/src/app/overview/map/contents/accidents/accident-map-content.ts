@@ -25,21 +25,16 @@ export class AccidentMapContent implements MapContentInterface {
   private weatherFilters: AtmosphericCondition[] = [];
   private icon: MapPointIcon = new MapPointIcon(this.conf.mapConf.ICON_SIZE, this.conf.mapConf.ICON_OFFSET, this.conf.mapConf.ICON_URL);
   private markersOnMap: L.MarkerClusterGroup = L.markerClusterGroup({
-    chunkedLoading: true,
-    // iconCreateFunction: (cluster): any => {
-    //   return L.divIcon({ html: "<b>" + cluster.getChildCount() + "</b>", className: "mycluster", iconSize: L.point(40, 40) });
-    // }
+    chunkedLoading: true
   });
   private dataLocalyStored: AccidentSummary[] = [];
   private alreadyLoadedArea: MapPosition;
   private map: L.Map;
-  // private weatherFiltersMap: string[];
-  // private collisionMap: string[];
 
   constructor(private httpRequestService: HttpRequestService, private translate: TranslateService, private conf: ConfigurationService) { }
 
   /**
-   * overide - see MapContentInterface
+   * override - see MapContentInterface
    * @param {L.Map} map The map we will edit
    */
   public onMapReady(map: L.Map): void {
@@ -108,8 +103,8 @@ export class AccidentMapContent implements MapContentInterface {
       this.alreadyLoadedArea = here;
       // and save it
       this.getMapSquareAndDraw(here);
-    } else if (!here.isIn(this.alreadyLoadedArea)) {
       // if some part are missing we get it and load the data for each of them
+    } else if (!here.isIn(this.alreadyLoadedArea)) {
       this.alreadyLoadedArea.getMissingAreas(here).forEach((item, index, array) => {
         this.alreadyLoadedArea.extendWith(item);
         this.getMapSquareAndDraw(item);
