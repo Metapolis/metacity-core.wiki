@@ -3,7 +3,7 @@ import { TestBed } from "@angular/core/testing";
 import { Link } from "./link";
 
 describe("test img", () => {
-  it("create a new image, data are accecible", () => {
+  it("create a new image, data are accessible", () => {
     const src: string = "link";
     const text: string = "text";
     const test: Link = new Link(src, text);
