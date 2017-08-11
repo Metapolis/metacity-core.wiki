@@ -169,24 +169,26 @@ export class AccidentMapContent implements MapContentInterface {
   }
 
   /**
-   * Get the content to be show when we clik on a map point
+   * Get the content to be show when we click on a map point
    * @param  {AccidentSummary} point The point which will be improved
-   * @return {Promise<string>}       return a promise string du to the await of the translation
+   * @return {Promise<string>}       return a promise string due to the await of the translation
    */
   private async getPopUpContent(point: AccidentSummary): Promise<string> {
     const weather: string = await this.translate.get("common.enum.accident.atmospheric-condition."
       + point.climatology.atmosphericCondition).first().toPromise();
     const collision: string = await this.translate.get("common.enum.accident.collision-type."
       + point.collisionType).first().toPromise();
+    const weatherField: string = await this.translate.get("overview.map-popup.weather").first().toPromise();
+    const collisionField: string = await this.translate.get("overview.map-popup.collision-type").first().toPromise();
     return "<h6>" + point.location.address + "</h6>" +
       "<hr>" +
-      "<b>meteo</b>: " + weather +
+      "<b>" + weatherField + "</b>: " + weather +
       "<br>" +
-      "<b>type de collision</b>: " + collision;
+      "<b>" + collisionField + "</b>: " + collision;
   }
 
   /**
-   * Return true or false if the current point is compliant with the setted-up filters
+   * Return true or false if the current point is compliant with the already set-up filters
    * @param  {AccidentSummary} item The point we are currently checking
    * @return {boolean}              true for compliant/false otherwise
    */
