@@ -114,7 +114,7 @@ export class AccidentMapContent implements MapContentInterface {
 
   /**
    * For one square we request the data to the server and load it to the map and local storage.
-   * @param {MapPosition} area   The sqare we want to download
+   * @param {MapPosition} area   The square we want to download
    * @param {number}      limit  [Optional] Max number of data you want to download
    * @param {number}      offset [Optional] From where do you want to start to get the data
    * @return {Promise<void>}     to allow the browser to launch several requests at the same time.
