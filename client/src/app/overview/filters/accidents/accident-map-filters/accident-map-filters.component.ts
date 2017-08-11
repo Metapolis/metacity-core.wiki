@@ -18,14 +18,9 @@ import { WeatherFiltersElement } from "./weather-filters-element";
  * @param  {LocationService}   privatelocationService   Dependency injection. See services
  */
 export class AccidentMapFiltersComponent implements OnInit {
-  // private vehicules = [
-  //   { value: "voiture", id: 0 },
-  //   { value: "vélo", id: 1 },
-  //   { value: "bus", id: 2 }
-  //
-  // ];
 
   // Not needed yet but still visible in html so we have to let it as it is
+  // TODO: deal with vehicles when we have the data in API.
   private multipleValuesModel = [
     { value: "voiture", id: 0 },
     { value: "vélo", id: 1 },
@@ -55,7 +50,7 @@ export class AccidentMapFiltersComponent implements OnInit {
   }
 
   /**
-   * Change one element in the filter liste
+   * Change one element in the filter list
    * @param {number}  code  html id of the filter
    * @param {boolean} value value of the filter
    */
@@ -68,7 +63,7 @@ export class AccidentMapFiltersComponent implements OnInit {
   }
 
   /**
-   * place all filter available in atompheric condition enum to true
+   * place all filters available in atompheric condition enum to true
    */
   public resetWeatherFilter(): void {
     this.weatherFiltersList = [];
