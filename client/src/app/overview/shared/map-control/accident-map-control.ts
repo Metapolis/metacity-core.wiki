@@ -14,7 +14,7 @@ export class AccidentMapControl {
   }
 
   /**
-   * Take the new weather filters as input and redraw the map acordingly
+   * Take the new weather filters as input and redraw the map accordingly
    * @param {AtmosphericCondition[]} weatherFilters list only the filter which should be activated
    */
   public setWeatherFilter(weatherFilters: AtmosphericCondition[]): void {
