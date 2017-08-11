@@ -77,7 +77,7 @@ export class HttpRequestService {
         if (requestForm.shouldParams.has(key) && !isShould) {
           // then remove this parameter for the while
           availablesParameters--;
-          // store the liste of parameter to be printed
+          // store the list of parameter to be printed
           argumentsLists = [value, requestForm.shouldParams.get(key)];
           // remove the parameter of the should to not print it again later on.
           requestForm.shouldParams.delete(key);
@@ -85,15 +85,15 @@ export class HttpRequestService {
           // else we have only must value to store
           argumentsLists = [value];
         }
-        // lests print the arguments !
+        // let's print the arguments !
         for (const argumentsList of argumentsLists) {
           // loop in arguments to concatenate it
           for (const argument of argumentsList) {
-            // no coma for the first argument of course
+            // no comma for the first argument of course
             if (!isFirstArg) {
               args += ",";
             } else {
-              // Case it is should parameters then add the ";"
+              // in case it is should parameters then add the ";"
               if (isShould || isConcatenateShould) {
                 args += ";";
               }
@@ -101,7 +101,7 @@ export class HttpRequestService {
             args += argument;
             isFirstArg = false;
           }
-          // in case we have should the first arg and the ; has to be seted up
+          // in case we have should as the first arg, the ";" has to be seted up
           isFirstArg = true;
           isConcatenateShould = true;
         }
