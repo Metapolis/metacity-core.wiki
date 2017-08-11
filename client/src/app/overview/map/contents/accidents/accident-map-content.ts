@@ -130,7 +130,7 @@ export class AccidentMapContent implements MapContentInterface {
         const elasticLimit: number = this.conf.mapConf.ELASTIC_LIMIT;
         const subRequestLimit: number = this.conf.mapConf.SUB_REQUEST_LIMIT;
         const response = JSON.parse(answer);
-        const result = response["results"] as AccidentSummary[];
+        const result: AccidentSummary[] = response["results"] as AccidentSummary[];
         // If we have enough capacity to process the data or we are aleady requesting data, we process it
         if (response["total"] <= elasticLimit) {
           this.drawMarkerCluster(result);
