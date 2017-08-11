@@ -33,7 +33,7 @@ export class MapPosition {
   }
 
   /**
-   * Average give the middle point of two point on a ligne, verry usefull to split our areas
+   * Average give the middle point of two points on a line, very usefull to split our areas
    * @param  {number} first  the first position
    * @param  {number} second the second position
    * @return {number}        the middle point or average
@@ -45,11 +45,11 @@ export class MapPosition {
 
   /**
    * Is the area set in parameter in or out our current area ?
-   * @param  {MapPosition} reference the area to be compared whith
-   * @return {boolean}               result is true or false
+   * @param  {MapPosition} referentialMap the area to be compared whith
+   * @return {boolean}                    result is true or false
    */
-  public isIn(reference: MapPosition): boolean {
-    return reference.topLeft.isNorthWestOf(this.topLeft) && this.bottomRight.isNorthWestOf(reference.bottomRight);
+  public isIn(referentialMap: MapPosition): boolean {
+    return referentialMap.topLeft.isNorthWestOf(this.topLeft) && this.bottomRight.isNorthWestOf(referentialMap.bottomRight);
   }
 
   /**
@@ -61,26 +61,26 @@ export class MapPosition {
     const result: MapPosition[] = [];
     let newTopLeft: Coordinate;
     let newBottowRight: Coordinate;
-    // We will add new sqare from north to south and then from west to east
-    // is the new sqare begining over our area ?
+    // We will add new square from north to south and then from west to east
+    // is the new square begining over our area ?
     if (target.topLeft.isNorthOf(this.topLeft)) {
       newTopLeft = new Coordinate(target.topLeft.latitude, this.topLeft.longitude);
       newBottowRight = new Coordinate(this.topLeft.latitude, this.bottomRight.longitude);
       result.push(new MapPosition(newTopLeft, newBottowRight));
     }
-    // is the new sqare ending bellow our area ?
+    // is the new square ending bellow our area ?
     if (this.bottomRight.isNorthOf(target.bottomRight)) {
       newTopLeft = new Coordinate(this.bottomRight.latitude, this.topLeft.longitude);
       newBottowRight = new Coordinate(target.bottomRight.latitude, this.bottomRight.longitude);
       result.push(new MapPosition(newTopLeft, newBottowRight));
     }
-    // is the new sqare left our area ?
+    // is the new square left our area ?
     if (this.topLeft.isEastOf(target.topLeft)) {
       newTopLeft = new Coordinate(this.topLeft.getMaxLattitude(target.topLeft), target.topLeft.longitude);
       newBottowRight = new Coordinate(this.bottomRight.getMinLattitude(target.bottomRight), this.topLeft.longitude);
       result.push(new MapPosition(newTopLeft, newBottowRight));
     }
-    // is the new sqare right of our area ?
+    // is the new square right of our area ?
     if (target.bottomRight.isEastOf(this.bottomRight)) {
       newTopLeft = new Coordinate(this.topLeft.getMaxLattitude(target.topLeft), this.bottomRight.longitude);
       newBottowRight = new Coordinate(this.bottomRight.getMinLattitude(target.bottomRight), target.bottomRight.longitude);

@@ -41,7 +41,7 @@ export class Coordinate {
 
   /**
    * max latitude of two points
-   * @param  {Coordinate} reference the other poiunt
+   * @param  {Coordinate} reference the other point
    * @return {number}               the latitude
    */
   public getMaxLattitude(reference: Coordinate): number {
