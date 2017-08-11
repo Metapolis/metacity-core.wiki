@@ -1,7 +1,7 @@
 import { AtmosphericCondition } from "../../../../common/enum/accident/atmospheric-condition";
 
 /**
- * Class to store informations about filters with html information, enum info and status
+ * Class to store information about filters with html information, enum info and status
  * @param  {number}               htmlCode the code to be place on the html page
  * @param  {AtmosphericCondition} code     the enum value
  * @param  {boolean}              value    the status of the filter true : activate, false not
