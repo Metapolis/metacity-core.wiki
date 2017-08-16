@@ -1,5 +1,4 @@
-import { Component } from "@angular/core";
-
+import { Component, ViewEncapsulation } from "@angular/core";
 import "leaflet.markercluster";
 
 import { MapContentService } from "../shared/map-content.service";
@@ -10,6 +9,7 @@ import { LocationService } from "../../shared/location.service";
   selector: "app-map",
   templateUrl: "./map.component.html",
   styleUrls: ["./map.component.scss"],
+  encapsulation: ViewEncapsulation.None // with this option we have the original css. it works so far but sould be improved
 })
 export class MapComponent {
 
@@ -29,8 +29,7 @@ export class MapComponent {
   };
 
   constructor(private mapcontentservice: MapContentService, private locationService: LocationService) {
-    // we should think about having an observable to load map content much sooner
-    // this.getMapContent();
+    // TODO: we should think about having an observable to load map content much sooner
   }
 
   private async onMapReady(map: L.Map) {

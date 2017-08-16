@@ -9,21 +9,21 @@ import { Link } from "../../common/link";
 })
 export class Container2Component {
   private thematiqueslinks1: Link[] = [
-    {src: "#", text: "Accessibilité"},
-    {src: "#", text: "Urbanisme"},
-    {src: "#", text: "Territoire"},
-    {src: "#", text: "Citoyenneté"},
-    {src: "#", text: "Économie"},
-    {src: "#", text: "Éducation & Jeunesse"},
+    new Link("#", "Accessibilité"),
+    new Link("#", "Urbanisme"),
+    new Link("#", "Territoire"),
+    new Link("#", "Citoyenneté"),
+    new Link("#", "Économie"),
+    new Link("#", "Éducation & Jeunesse"),
   ];
   private thematiqueslinks2: Link[] = [
-    {src: "#", text: "Environnement"},
-    {src: "#", text: "Sports & Loisirs"},
-    {src: "#", text: "Santé"},
-    {src: "#", text: "Sécurité"},
-    {src: "#", text: "Mobilité"},
-    {src: "#", text: "Culture & Tourisme"},
+    new Link("#", "Environnement"),
+    new Link("#", "Sports & Loisirs"),
+    new Link("#", "Santé"),
+    new Link("#", "Sécurité"),
+    new Link("#", "Mobilité"),
+    new Link("#", "Culture & Tourisme"),
   ];
-  constructor(private assets: AssetService) {}
+  constructor(private assets: AssetService) { }
 
 }

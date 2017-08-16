@@ -1,5 +1,9 @@
-import { Link } from "./../../common/link";
+import { Link } from "../../common/link";
 
+/**
+ * Only use for tests
+ * @type {Link[]}
+ */
 export const ONLINENAVLINKS: Link[] = [
   // { src: "sources-et-applications", text: "Sources et Applications" },
   // { src: "nos-services", text: "Nos services" },
@@ -10,8 +14,8 @@ export const ONLINENAVLINKS: Link[] = [
   // {src: "/overview/accidents/carte", text: "Accident/carte"},
   // { src: "/overview/elections/analyse", text: "Election/analyse" },
   // {src: "/overview/elections/carte", text: "Election/carte"},
-  {src: "accidents", text: "Accidents"},
+  new Link("accidents", "Accidents"),
   // {src: "elections", text: "Elections"},
-  {src: "tweets", text: "Tweets"},
-  {src: "disconnexion", text: "Déconnexion"},
+  new Link("tweets", "Tweets"),
+  new Link("disconnexion", "Déconnexion"),
 ];

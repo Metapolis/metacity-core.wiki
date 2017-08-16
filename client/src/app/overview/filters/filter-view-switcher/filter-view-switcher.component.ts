@@ -1,21 +1,19 @@
 import { Component, Input } from "@angular/core";
-import { LinkInterface } from "../../../common/link";
+import { Link } from "../../../common/link";
 
+/**
+ * Represents a default switcher button
+ */
 @Component({
   selector: "app-filter-view-switcher",
   templateUrl: "./filter-view-switcher.component.html",
-  styleUrls: ["./filter-view-switcher.component.scss", "../generique-filters.component.scss"]
+  styleUrls: ["../generique-filters.component.scss"]
 })
 export class FilterViewSwitcherComponent {
 
+  /**
+   * List of link on button
+   */
   @Input()
-  public links: LinkInterface[];
-
-  constructor() {
-    this.links = [{
-      src: "#",
-      text: ""
-    }];
-  }
-
+  public links: Link[];
 }

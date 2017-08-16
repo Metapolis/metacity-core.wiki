@@ -3,6 +3,7 @@ import { TranslateService } from "@ngx-translate/core";
 
 import { LocationService } from "../../../../shared/location.service";
 
+// TODO Comments !
 @Component({
   selector: "overview-accident-chart-filters",
   templateUrl: "./accident-chart-filters.component.html",
