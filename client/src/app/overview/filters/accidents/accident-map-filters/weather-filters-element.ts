@@ -2,7 +2,6 @@ import { AtmosphericCondition } from "../../../../common/enum/accident/atmospher
 
 /**
  * Class to store information about filters with html information, enum info and status
-
  */
 export class WeatherFiltersElement {
 
