@@ -18,6 +18,7 @@
     "clean:client": "rm -rf dist/client client/dist",
     "clean": "npm run clean:server && npm run clean:client",
     "start": "NODE_ENV=debug node ./dist/server/src/bootstrap",
+    "start:prod": "NODE_ENV=prod node ./dist/server/src/bootstrap",
     "grunt": "grunt",
     "watch:server": "mocha-typescript-watch"
   },
@@ -33,7 +34,6 @@
     "express": "4.15.2",
     "express-jwt": "^5.3.0",
     "express-winston": "^2.4.0",
-    "fsevents": "1.1.2",
     "has-color": "0.1.7",
     "http-status-codes": "1.1.6",
     "inversify": "3.3.0",
