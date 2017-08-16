@@ -17,20 +17,57 @@ import { Injectable } from "@angular/core";
 
 /**
  * Print a map with all the accidents
- * @param  {HttpRequestService}   privatehttpRequestService HttpRequest service needed to request the data
- * @param  {TranslateService}     privatetranslate          Translation service
- * @param  {ConfigurationService} privateconf               All the configuration for the server
  */
 export class AccidentMapContent implements MapContentInterface {
+
+  /**
+   * List of weather filters
+   *
+   * @type {Array}
+   */
   private weatherFilters: AtmosphericCondition[] = [];
+
+  /**
+   * Accident map point icon
+   * @type {MapPointIcon}
+   */
   private icon: MapPointIcon = new MapPointIcon(this.conf.mapConf.ICON_SIZE, this.conf.mapConf.ICON_OFFSET, this.conf.mapConf.ICON_URL);
+
+  /**
+   * Liflet configuration for marker
+   *
+   * @type {L.MarkerClusterGroup}
+   */
   private markersOnMap: L.MarkerClusterGroup = L.markerClusterGroup({
     chunkedLoading: true
   });
-  private dataLocalyStored: AccidentSummary[] = [];
+
+  /**
+   *  List of cached accident summary
+   *  Use to optimize performance, avoid useless call
+   *
+   * @type {Array}
+   */
+  private dataLocallyStored: AccidentSummary[] = [];
+
+  /**
+   * Already loaded area use to determine the localization of loaded data
+   */
   private alreadyLoadedArea: MapPosition;
+
+  /**
+   * Global liflet map
+   */
   private map: L.Map;
 
+  /**
+   * Constructor
+   * /!\ Services injected by angular core
+   *
+   * @param  {HttpRequestService}   httpRequestService HttpRequest service needed to request the data
+   * @param  {TranslateService}     translate          Translation service
+   * @param  {ConfigurationService} conf               All the configuration for the server
+   */
   constructor(private httpRequestService: HttpRequestService, private translate: TranslateService, private conf: ConfigurationService) { }
 
   /**
@@ -54,7 +91,7 @@ export class AccidentMapContent implements MapContentInterface {
    */
   public reDraw(): void {
     this.markersOnMap.clearLayers();
-    this.drawMarkerCluster(this.dataLocalyStored);
+    this.drawMarkerCluster(this.dataLocallyStored);
   }
 
   /**
@@ -129,7 +166,7 @@ export class AccidentMapContent implements MapContentInterface {
         // If we have enough capacity to process the data or we are aleady requesting data, we process it
         if (response["total"] <= elasticLimit) {
           this.drawMarkerCluster(result);
-          this.dataLocalyStored = this.dataLocalyStored.concat(result);
+          this.dataLocallyStored = this.dataLocallyStored.concat(result);
           // If it is the first request, check if others are needed and do it
           if (offset === 0) {
             while (response["total"] > subRequestLimit) {

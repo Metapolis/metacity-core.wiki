@@ -17,6 +17,6 @@ describe("AssetService", () => {
 
   it("should return logo of current Location", inject([AssetService, LocationService], (service: AssetService, location: LocationService) => {
     location.setCurrentLocationKey("LA_ROCHELLE");
-    expect(service.locationLogo()).toEqual( new Image("../assets/img/logo_" + "la_rochelle" + ".png", "logo de " + "la_rochelle"));
+    expect(service.getLocationLogo()).toEqual(new Image("../assets/img/logo_" + "la_rochelle" + ".png", "logo de " + "la_rochelle"));
   }));
 });

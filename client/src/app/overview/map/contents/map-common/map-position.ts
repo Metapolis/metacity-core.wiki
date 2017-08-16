@@ -2,13 +2,25 @@ import { Coordinate } from "./coordinate";
 
 /**
  * Manage a set of coordinate to describe a map area
- * @param  {Coordinate} topLeft     top left of the area (also north west)
- * @param  {Coordinate} bottomRight bottom right of the area (also south east)
  */
 export class MapPosition {
+
+  /**
+   * Map top left coordinate
+   */
   public topLeft: Coordinate;
+
+  /**
+   * Map bottom right coordinate
+   */
   public bottomRight: Coordinate;
 
+  /**
+   * Constructor
+   *
+   * @param  {Coordinate} topLeft     top left of the area (also north west)
+   * @param  {Coordinate} bottomRight bottom right of the area (also south east)
+   */
   constructor(topLeft: Coordinate, bottomRight: Coordinate) {
     this.topLeft = topLeft;
     this.bottomRight = bottomRight;

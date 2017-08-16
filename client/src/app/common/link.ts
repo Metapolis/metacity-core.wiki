@@ -2,7 +2,15 @@
  * Store link data
  */
 export class Link {
+
+  /**
+   * Link's source (URL)
+   */
   public src: string;
+
+  /**
+   * Text front of the link
+   */
   public text: string;
 
   /**

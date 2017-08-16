@@ -5,6 +5,9 @@ import { AssetService } from "../../../shared/asset.service";
 import { Link } from "../../../common/link";
 import { Image } from "../../../common/image";
 
+/**
+ * Represents menu of generic component
+ */
 @Component({
   selector: "overview-generic-nav-panel",
   templateUrl: "generic-nav-panel.component.html",
@@ -12,6 +15,7 @@ import { Image } from "../../../common/image";
 })
 export class GenericNavPanelComponent {
 
+  // TODO No object declaration here !
   private visuallinks: Array<{ link: Link, img: Image }> = [
     {
       link: new Link("/404", "overview.generic-nav-panel.dashboard"),
@@ -31,5 +35,11 @@ export class GenericNavPanelComponent {
     },
   ];
 
+  /**
+   * Constructor
+   * /!\ Injection by angular core (private declaration)
+   *
+   * @param assets Injected assets service
+   */
   constructor(private assets: AssetService) { }
 }

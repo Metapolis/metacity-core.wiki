@@ -2,7 +2,15 @@
  * Describe an image with link and alternative text
  */
 export class Image {
+
+  /**
+   * Image's source (path)
+   */
   public src: string;
+
+  /**
+   * Image's alternative text
+   */
   public alt: string;
 
 /**

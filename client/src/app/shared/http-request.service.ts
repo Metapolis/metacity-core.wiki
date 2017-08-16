@@ -5,6 +5,9 @@ import "rxjs/add/operator/toPromise";
 
 import { RequestForm } from "../common/request-form";
 
+/**
+ * TODO To be commented
+ */
 @Injectable()
 export class HttpRequestService {
   private serverAddress: string;

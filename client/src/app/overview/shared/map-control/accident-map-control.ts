@@ -3,12 +3,24 @@ import { AtmosphericCondition } from "../../../common/enum/accident/atmospheric-
 
 /**
  * Take a map and control it. It's the API for the filter mainly
- * @param  {AccidentMapContent} accidentMap The map on which we apply the control
  */
 export class AccidentMapControl {
+
+  /**
+   * Reference on map controlled
+   */
   private accidentMap: AccidentMapContent;
+
+  /**
+   * Map weather filters
+   */
   private weatherFilters: AtmosphericCondition[];
 
+  /**
+   * Constructor
+   *
+   * @param  {AccidentMapContent} accidentMap The map on which we apply the control
+   */
   constructor(accidentMap: AccidentMapContent) {
     this.accidentMap = accidentMap;
   }
