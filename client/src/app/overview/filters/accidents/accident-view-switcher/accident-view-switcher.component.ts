@@ -1,26 +1,27 @@
 import { Component } from "@angular/core";
-import { LinkInterface } from "../../../../common/link";
+import { Link } from "../../../../common/link";
 
+/**
+ * Represents a switcher button on accident overview
+ */
 @Component({
   selector: "app-accident-view-switcher",
   templateUrl: "./accident-view-switcher.component.html",
-  styleUrls: ["./accident-view-switcher.component.scss"]
 })
 export class AccidentViewSwitcherComponent {
 
-  private links: LinkInterface[];
+  /**
+   * List of link for buttons
+   */
+  private links: Link[];
 
+  /**
+   * Default constructor
+   */
   constructor() {
     this.links = [
-      {
-        src: "/overview/accidents/carte",
-        text: "app.accident-view-switcher.map"
-      },
-      {
-        src: "/overview/accidents/analyse",
-        text: "app.accident-view-switcher.analysis"
-      }
-    ];
+      new Link("../carte", "app.accident-view-switcher.map"),
+      new Link("../analyse", "app.accident-view-switcher.analysis")];
   }
 
 }

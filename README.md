@@ -76,7 +76,7 @@ Compiler le projet :
 
 Possibilité de faire une compilation légère avec seulement les fichiers client :
 
-    npm run build:light:client
+    npm run build:client
 
 #### Lancer le serveur
 

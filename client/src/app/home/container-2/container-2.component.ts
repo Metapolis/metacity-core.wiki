@@ -11,21 +11,21 @@ import { Link } from "../../common/link";
 })
 export class Container2Component {
   private thematicsLinks1: Link[] = [
-    {src: "/", text: "home.container-2.category.accessibility"},
-    {src: "/", text: "home.container-2.category.town-planning"},
-    {src: "/", text: "home.container-2.category.territory"},
-    {src: "/", text: "home.container-2.category.citizenship"},
-    {src: "/", text: "home.container-2.category.economy"},
-    {src: "/", text: "home.container-2.category.education-young"},
+    new Link("/", "home.container-2.category.accessibility"),
+    new Link("/", "home.container-2.category.town-planning"),
+    new Link("/", "home.container-2.category.territory"),
+    new Link("/", "home.container-2.category.citizenship"),
+    new Link("/", "home.container-2.category.economy"),
+    new Link("/", "home.container-2.category.education-young"),
   ];
-private thematicsLinks2: Link[] = [
-    {src: "/", text: "home.container-2.category.environment"},
-    {src: "/", text: "home.container-2.category.sports-leisure"},
-    {src: "/", text: "home.container-2.category.health"},
-    {src: "/", text: "home.container-2.category.security"},
-    {src: "/", text: "home.container-2.category.mobility"},
-    {src: "/", text: "home.container-2.category.culture-tourism"},
+  private thematicsLinks2: Link[] = [
+    new Link("/", "home.container-2.category.environment"),
+    new Link("/", "home.container-2.category.sports-leisure"),
+    new Link("/", "home.container-2.category.health"),
+    new Link("/", "home.container-2.category.security"),
+    new Link("/", "home.container-2.category.mobility"),
+    new Link("/", "home.container-2.category.culture-tourism"),
   ];
-  constructor(private assets: AssetService, private translate: TranslateService) {}
+  constructor(private assets: AssetService, private translate: TranslateService) { }
 
 }

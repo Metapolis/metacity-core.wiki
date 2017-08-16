@@ -8,9 +8,9 @@ import { Link } from "../common/link";
 })
 export class FooterComponent {
   private footerlinks: Link[] = [
-    { src: "contact", text: "Contact" },
-    { src: "faq", text: "FAQ" },
-    { src: "cgu", text: "CGU" },
-    { src: "mentions-legales", text: "Mentions legales" }
+    new Link("contact", "Contact"),
+    new Link("faq", "FAQ"),
+    new Link("cgu", "CGU"),
+    new Link("mentions-legales", "Mentions legales"),
   ];
 }
