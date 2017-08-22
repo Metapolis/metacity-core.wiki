@@ -1,5 +1,9 @@
 import { Link } from "./../../common/link";
 
+/**
+ * Only use for tests
+ * @type {Link[]}
+ */
 export const OFFLINENAVLINKS: Link[] = [
   // { src: "sources-et-applications", text: "Sources et Applications" },
   // { src: "nos-services", text: "Nos services" },

@@ -17,29 +17,61 @@ import { Injectable } from "@angular/core";
 
 /**
  * Print a map with all the accidents
- * @param  {HttpRequestService}   privatehttpRequestService HttpRequest service needed to request the data
- * @param  {TranslateService}     privatetranslate          Translation service
- * @param  {ConfigurationService} privateconf               All the configuration for the server
  */
 export class AccidentMapContent implements MapContentInterface {
-  private weatherFilters: AtmosphericCondition[] = [];
-  private icon: MapPointIcon = new MapPointIcon(this.conf.mapConf.ICON_SIZE, this.conf.mapConf.ICON_OFFSET, this.conf.mapConf.ICON_URL);
-  private markersOnMap: L.MarkerClusterGroup = L.markerClusterGroup({
-    chunkedLoading: true,
-    // iconCreateFunction: (cluster): any => {
-    //   return L.divIcon({ html: "<b>" + cluster.getChildCount() + "</b>", className: "mycluster", iconSize: L.point(40, 40) });
-    // }
-  });
-  private dataLocalyStored: AccidentSummary[] = [];
-  private alreadyLoadedArea: MapPosition;
-  private map: L.Map;
-  // private weatherFiltersMap: string[];
-  // private collisionMap: string[];
 
+  /**
+   * List of weather filters
+   *
+   * @type {Array}
+   */
+  private weatherFilters: AtmosphericCondition[] = [];
+
+  /**
+   * Accident map point icon
+   * @type {MapPointIcon}
+   */
+  private icon: MapPointIcon = new MapPointIcon(this.conf.mapConf.ICON_SIZE, this.conf.mapConf.ICON_OFFSET, this.conf.mapConf.ICON_URL);
+
+  /**
+   * Liflet configuration for marker
+   *
+   * @type {L.MarkerClusterGroup}
+   */
+  private markersOnMap: L.MarkerClusterGroup = L.markerClusterGroup({
+    chunkedLoading: true
+  });
+
+  /**
+   *  List of cached accident summary
+   *  Use to optimize performance, avoid useless call
+   *
+   * @type {Array}
+   */
+  private dataLocallyStored: AccidentSummary[] = [];
+
+  /**
+   * Already loaded area use to determine the localization of loaded data
+   */
+  private alreadyLoadedArea: MapPosition;
+
+  /**
+   * Global liflet map
+   */
+  private map: L.Map;
+
+  /**
+   * Constructor
+   * /!\ Services injected by angular core
+   *
+   * @param  {HttpRequestService}   httpRequestService HttpRequest service needed to request the data
+   * @param  {TranslateService}     translate          Translation service
+   * @param  {ConfigurationService} conf               All the configuration for the server
+   */
   constructor(private httpRequestService: HttpRequestService, private translate: TranslateService, private conf: ConfigurationService) { }
 
   /**
-   * overide - see MapContentInterface
+   * override - see MapContentInterface
    * @param {L.Map} map The map we will edit
    */
   public onMapReady(map: L.Map): void {
@@ -59,7 +91,7 @@ export class AccidentMapContent implements MapContentInterface {
    */
   public reDraw(): void {
     this.markersOnMap.clearLayers();
-    this.drawMarkerCluster(this.dataLocalyStored);
+    this.drawMarkerCluster(this.dataLocallyStored);
   }
 
   /**
@@ -108,24 +140,18 @@ export class AccidentMapContent implements MapContentInterface {
       this.alreadyLoadedArea = here;
       // and save it
       this.getMapSquareAndDraw(here);
-      return;
-    }
-    // if we already have loaded the data then do nothing
-    if (here.isIn(this.alreadyLoadedArea)) {
-      return;
-    } else {
       // if some part are missing we get it and load the data for each of them
+    } else if (!here.isIn(this.alreadyLoadedArea)) {
       this.alreadyLoadedArea.getMissingAreas(here).forEach((item, index, array) => {
         this.alreadyLoadedArea.extendWith(item);
         this.getMapSquareAndDraw(item);
       });
-      return;
     }
   }
 
   /**
    * For one square we request the data to the server and load it to the map and local storage.
-   * @param {MapPosition} area   The sqare we want to download
+   * @param {MapPosition} area   The square we want to download
    * @param {number}      limit  [Optional] Max number of data you want to download
    * @param {number}      offset [Optional] From where do you want to start to get the data
    * @return {Promise<void>}     to allow the browser to launch several requests at the same time.
@@ -136,11 +162,11 @@ export class AccidentMapContent implements MapContentInterface {
         const elasticLimit: number = this.conf.mapConf.ELASTIC_LIMIT;
         const subRequestLimit: number = this.conf.mapConf.SUB_REQUEST_LIMIT;
         const response = JSON.parse(answer);
-        const result = response["results"] as AccidentSummary[];
+        const result: AccidentSummary[] = response["results"] as AccidentSummary[];
         // If we have enough capacity to process the data or we are aleady requesting data, we process it
         if (response["total"] <= elasticLimit) {
           this.drawMarkerCluster(result);
-          this.dataLocalyStored = this.dataLocalyStored.concat(result);
+          this.dataLocallyStored = this.dataLocallyStored.concat(result);
           // If it is the first request, check if others are needed and do it
           if (offset === 0) {
             while (response["total"] > subRequestLimit) {
@@ -180,24 +206,26 @@ export class AccidentMapContent implements MapContentInterface {
   }
 
   /**
-   * Get the content to be show when we clik on a map point
+   * Get the content to be show when we click on a map point
    * @param  {AccidentSummary} point The point which will be improved
-   * @return {Promise<string>}       return a promise string du to the await of the translation
+   * @return {Promise<string>}       return a promise string due to the await of the translation
    */
   private async getPopUpContent(point: AccidentSummary): Promise<string> {
     const weather: string = await this.translate.get("common.enum.accident.atmospheric-condition."
       + point.climatology.atmosphericCondition).first().toPromise();
     const collision: string = await this.translate.get("common.enum.accident.collision-type."
       + point.collisionType).first().toPromise();
+    const weatherField: string = await this.translate.get("overview.map-popup.weather").first().toPromise();
+    const collisionField: string = await this.translate.get("overview.map-popup.collision-type").first().toPromise();
     return "<h6>" + point.location.address + "</h6>" +
       "<hr>" +
-      "<b>meteo</b>: " + weather +
+      "<b>" + weatherField + "</b>: " + weather +
       "<br>" +
-      "<b>type de collision</b>: " + collision;
+      "<b>" + collisionField + "</b>: " + collision;
   }
 
   /**
-   * Return true or false if the current point is compliant with the setted-up filters
+   * Return true or false if the current point is compliant with the already set-up filters
    * @param  {AccidentSummary} item The point we are currently checking
    * @return {boolean}              true for compliant/false otherwise
    */

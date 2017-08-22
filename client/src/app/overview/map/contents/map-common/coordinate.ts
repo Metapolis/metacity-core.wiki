@@ -1,12 +1,24 @@
 /**
  * store a point on a map
- * @param  {number} latitude  obvious
- * @param  {number} longitude obvious
  */
 export class Coordinate {
+
+  /**
+   * Coordinate's latitude
+   */
   public latitude: number;
+
+  /**
+   * Coordinate's longitude
+   */
   public longitude: number;
 
+  /**
+   * Constructor
+   *
+   * @param  {number} latitude  coordinate's latitude
+   * @param  {number} longitude coordinate's longitude
+   */
   constructor(latitude: number, longitude: number ) {
     this.latitude = latitude;
     this.longitude = longitude;
@@ -41,7 +53,7 @@ export class Coordinate {
 
   /**
    * max latitude of two points
-   * @param  {Coordinate} reference the other poiunt
+   * @param  {Coordinate} reference the other point
    * @return {number}               the latitude
    */
   public getMaxLattitude(reference: Coordinate): number {

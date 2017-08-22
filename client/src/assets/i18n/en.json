@@ -135,6 +135,10 @@
       "map": "Map",
       "home": "Home",
       "logout": "Logout"
+    },
+    "map-popup": {
+      "weather": "weather",
+      "collision-type": "collision type"
     }
   }
 }

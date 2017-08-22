@@ -1,13 +1,13 @@
 import { TestBed } from "@angular/core/testing";
 
-import { Img } from "./img";
+import { Image } from "./image";
 
-describe("test img", () => {
-  it("create a new image, data are accecible", () => {
+describe("test image", () => {
+  it("create a new image, data are accessible", () => {
     const src: string = "link";
     const alt: string = "text";
-    const test: Img = new Img(src, alt);
-    
+    const test: Image = new Image(src, alt);
+
     expect(test.src).toBe(src);
     expect(test.alt).toBe(alt);
   });

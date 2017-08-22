@@ -2,7 +2,7 @@ import { TestBed, inject } from "@angular/core/testing";
 
 import { AssetService } from "./asset.service";
 import { LocationService } from "./location.service";
-import { Img } from "../common/img";
+import { Image } from "../common/image";
 
 describe("AssetService", () => {
   beforeEach(() => {
@@ -17,6 +17,6 @@ describe("AssetService", () => {
 
   it("should return logo of current Location", inject([AssetService, LocationService], (service: AssetService, location: LocationService) => {
     location.setCurrentLocationKey("LA_ROCHELLE");
-    expect(service.locationLogo()).toEqual( new Img("../assets/img/logo_" + "la_rochelle" + ".png", "logo de " + "la_rochelle"));
+    expect(service.getLocationLogo()).toEqual(new Image("../assets/img/logo_" + "la_rochelle" + ".png", "logo de " + "la_rochelle"));
   }));
 });

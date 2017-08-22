@@ -31,7 +31,7 @@ describe("test request form", () => {
     expect(request.shouldParams).toBe(shouldParams);
   });
 
-  it("try access to should param if not given return empty map", () => {
+  it("try access to should param, if absent return empty map", () => {
     const request: RequestForm = new RequestForm(path, mustParams);
 
     expect(JSON.stringify(request.shouldParams)).toBe(JSON.stringify(new Map<string, string[]>()));

@@ -30,7 +30,6 @@ export class MapComponent {
 
   constructor(private mapcontentservice: MapContentService, private locationService: LocationService) {
     // TODO: we should think about having an observable to load map content much sooner
-    // this.getMapContent();
   }
 
   private async onMapReady(map: L.Map) {
