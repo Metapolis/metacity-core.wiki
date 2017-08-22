@@ -108,7 +108,7 @@ export class HttpRequestService {
           isFirstArg = true;
           isConcatenateShould = true;
         }
-        url += key + "=" + args;
+
         isFirstParameter = false;
       }
       // after must we set should

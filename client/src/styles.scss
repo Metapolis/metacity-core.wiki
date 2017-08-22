@@ -1,6 +1,6 @@
 /* Load Bootstrap variables */
-// TODO: correct bug in the import bellow
-// @import "../node_modules/bootstrap/scss/_variables.scss";
+@import "../node_modules/bootstrap/scss/_functions.scss";
+@import "../node_modules/bootstrap/scss/_variables.scss";
 /* Font */
 @import "./src/assets/fonts/fonts.scss";
 @import "variables";

@@ -40,8 +40,8 @@ import { AssetService } from "./shared/asset.service";
 import { HttpRequestService } from "./shared/http-request.service";
 import { ConfigurationService } from "./shared/configuration.service";
 // AoT requires an exported function for factories
-export function HttpLoaderFactory(http: Http) {
-    return new TranslateHttpLoader(http);
+export function HttpLoaderFactory(httpClient: HttpClient) {
+    return new TranslateHttpLoader(httpClient);
 }
 
 @NgModule({
