@@ -3,8 +3,8 @@ import { NgModule } from "@angular/core";
 import { BsDropdownModule } from "ngx-bootstrap/dropdown";
 import { BrowserModule } from "@angular/platform-browser";
 import { FormsModule } from "@angular/forms";
-import { HttpClient, HTTP_INTERCEPTORS } from "@angular/common/http";
-import { HttpModule, Http } from "@angular/http";
+import { HttpClient, HttpClientModule, HTTP_INTERCEPTORS } from "@angular/common/http";
+import { HttpModule } from "@angular/http";
 import { TranslateModule, TranslateLoader } from "@ngx-translate/core";
 import { TranslateHttpLoader } from "@ngx-translate/http-loader";
 
@@ -54,12 +54,12 @@ export function HttpLoaderFactory(httpClient: HttpClient) {
     HeaderModule,
     CatalogModule,
     OverviewModule,
-    HttpModule,
+    HttpClientModule,
     TranslateModule.forRoot({
       loader: {
         provide: TranslateLoader,
         useFactory: HttpLoaderFactory,
-        deps: [ Http ]
+        deps: [ HttpClient ]
       }
     })
   ],
