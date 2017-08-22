@@ -14,6 +14,7 @@ import { Coordinate } from "../map-common/coordinate";
 import { MapPointIcon } from "../map-common/map-point-icon";
 import { TranslateService } from "@ngx-translate/core";
 import { Injectable } from "@angular/core";
+import { Observable } from "rxjs/Rx";
 
 /**
  * Print a map with all the accidents
