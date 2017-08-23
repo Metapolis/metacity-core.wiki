@@ -4,7 +4,7 @@
 /*BOOTSTRAP*/
 @import "../node_modules/bootstrap/scss/functions";
 @import "../node_modules/bootstrap/scss/variables";
-@import "./_variables.scss";
+@import "./variables";
 /**/
 @import "../node_modules/bootstrap/scss/bootstrap";
 @import "../node_modules/leaflet/dist/leaflet";
@@ -33,10 +33,16 @@
 *[class*="-primary"] {
   background-color: $primary-color !important;
   border-color: $primary-color !important;
+  &:focus {
+    box-shadow: 0 0 0 3px rgba($primary-color, 0.25) !important;
+  }
 }
 *[class*="-secondary"] {
   background-color: $secondary-color !important;
   border-color: $secondary-color !important;
+  &:focus {
+    box-shadow: 0 0 0 3px rgba($secondary-color, 0.25) !important;
+  }
 }
 .bg-white {
   background-color: $white;

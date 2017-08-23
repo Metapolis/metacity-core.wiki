@@ -59,19 +59,8 @@
     font-size: 7px;
     width: 107px;
     background-color: $white;
-    color: $secondary-color;
-    border-color: $secondary-color;
     border-radius: 25px;
   }
-
-  button:hover {
-    background-color: $secondary-color;
-    border-color: $secondary-color;
-  }
-}
-
-.twitter-color {
-  color: #01b5f0;
 }
 
 .block_jdd_row {
@@ -82,34 +71,6 @@
 
     &:nth-child(3n) {
       background-color: #AFD3DF !important;
-    }
-  }
-}
-
-.block_jdd_row_tweet {
-  .block_jdd {
-    justify-content: center !important;
-    position: relative !important;
-    display: flex !important;
-
-    .text-center {
-      font-size: -webkit-xxx-large !important;
-    }
-
-    &:nth-child(1) {
-      background-color: #9faeba !important;
-    }
-
-    &:nth-child(2) {
-      background-color: #f5b2b6 !important;
-    }
-
-    &:nth-child(3) {
-      background-color: #9dbec4 !important;
-    }
-
-    &:nth-child(4) {
-      background-color: #a5b7bb !important;
     }
   }
 }

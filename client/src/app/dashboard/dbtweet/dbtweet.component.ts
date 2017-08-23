@@ -7,13 +7,13 @@ import { MOCK_TWEET_DATASET } from "../shared/mock-dashboard-datasets/mock-tweet
 @Component({
   selector: "app-dbtweet",
   templateUrl: "./dbtweet.component.html",
-  styleUrls: ["./dbtweet.component.scss", "../dashboard.component.scss"]
+  styleUrls: ["./dbtweet.component.scss"]
 })
 export class DbtweetComponent {
 
-  private datasets;
-  private theme;
-  private card: Card;
+  public datasets;
+  public theme;
+  public card: Card;
 
   constructor() {
     this.datasets = MOCK_TWEET_DATASET;
