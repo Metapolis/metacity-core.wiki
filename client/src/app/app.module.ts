@@ -3,6 +3,7 @@ import { NgModule } from "@angular/core";
 import { BsDropdownModule } from "ngx-bootstrap/dropdown";
 import { BrowserModule } from "@angular/platform-browser";
 import { FormsModule } from "@angular/forms";
+import { HttpClient, HTTP_INTERCEPTORS } from "@angular/common/http";
 import { HttpModule, Http } from "@angular/http";
 import { TranslateModule, TranslateLoader } from "@ngx-translate/core";
 import { TranslateHttpLoader } from "@ngx-translate/http-loader";
@@ -30,6 +31,8 @@ import { WordcloudCardContainerComponent } from "./dashboard/shared/wordcloud-ca
 import { SourceCardContainerComponent } from "./dashboard/shared/source-card-container/source-card-container.component";
 
 // Services
+import { InterceptorService } from "./shared/interceptor.service";
+import { AuthenticationService } from "./shared/authentication.service";
 import { MenuService } from "./shared/menu.service";
 import { ConnexionService } from "./shared/connexion.service";
 import { LocationService } from "./shared/location.service";
@@ -77,6 +80,12 @@ export function HttpLoaderFactory(http: Http) {
     SourceCardContainerComponent,
   ],
   providers: [
+    {
+      provide: HTTP_INTERCEPTORS,
+      useClass: InterceptorService,
+      multi: true,
+    },
+    AuthenticationService,
     MenuService,
     ConnexionService,
     LocationService,
