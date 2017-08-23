@@ -32,8 +32,6 @@ const routes: Routes = [
   // { path: "mon-compte", component: NotFound404Component },
   // { path: "accidents/analyse", component: PieOverviewComponent },
   // { path: "accidents/carte", component: MapOverviewComponent },
-  // Redirect unknow to 404 if no match
-  // { path: "**", redirectTo: "/404" }, // Not working so far
   {path: "404", component: NotFound404Component},
 ];
 
