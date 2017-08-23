@@ -13,8 +13,9 @@ import { TweetModel } from "../../../common/tweets/tweet-model";
 
 describe("Chart data getter for Tweets", () => {
   let tweetDataGetter: TweetsDataGetter;
+  let configurationService: ConfigurationService;
 
-  const mockResponseLimit1: string = `{"total":5,"results":
+  const mockResponseLimit1Total5: string = `{"total":5,"results":
   [
     {"id":"858509015580342968","type":"RT","category":"UNOFFICIAL","createdAt":"2017-05-29T17:24:35Z","feeling":0.81,"hashtags":["BGF","tbm","Bordeaux","Transformers"],
       "tags":[],"mentions":
@@ -47,6 +48,35 @@ describe("Chart data getter for Tweets", () => {
       "pseudo":"Contributor","text":"RT @CaptainIncoming: Pendant ce temps là dans la belle ville de Bordeaux, France... #BGF #tbm #Bordeaux #Transformers  @SO_Bordeaux @Geek_F…"}]
   }`;
 
+  const mockRequestLimit3Total5: string = `{"total":5,"results":
+  [
+    {"id":"858509015580342968","type":"RT","category":"UNOFFICIAL","createdAt":"2017-05-29T17:24:35Z","feeling":0.81,"hashtags":["BGF","tbm","Bordeaux","Transformers"],
+      "tags":[],"mentions":
+      ["CaptainIncoming","SO_Bordeaux"],
+      "pseudo":"Contributor","text":"RT @CaptainIncoming: Pendant ce temps là dans la belle ville de Bordeaux, France... #BGF #tbm #Bordeaux #Transformers  @SO_Bordeaux @Geek_F…"},
+    {"id":"090796233730522968","type":"RT","category":"UNOFFICIAL","createdAt":"2017-05-29T16:12:52Z","feeling":0.01,"hashtags":["BGF","tbm","Bordeaux","Transformers"],
+      "tags":[],"mentions":
+      ["CaptainIncoming","SO_Bordeaux"],
+      "pseudo":"Contributor","text":"RT @CaptainIncoming: Pendant ce temps là dans la belle ville de Bordeaux, France... #BGF #tbm #Bordeaux #Transformers  @SO_Bordeaux @Geek_F…"},
+    {"id":"710410527750281968","type":"RT","category":"UNOFFICIAL","createdAt":"2017-05-29T13:22:05Z",
+      "feeling":0.66,"hashtags":["BGF","tbm","Bordeaux","Transformers"],
+      "tags":[],"mentions":
+      ["CaptainIncoming","SO_Bordeaux"],
+      "pseudo":"Contributor","text":"RT @CaptainIncoming: Pendant ce temps là dans la belle ville de Bordeaux, France... #BGF #tbm #Bordeaux #Transformers  @SO_Bordeaux @Geek_F…"}]
+    }`;
+
+  const mockResponseLimit2Offset3Total5: string = `{"total":5,"results":
+    [
+        {"id":"861531489144198868","type":"RT","category":"UNOFFICIAL","createdAt":"2017-05-28T18:07:17Z","feeling":0.29,"hashtags":["BGF","tbm","Bordeaux","Transformers"],
+      "tags":[],"mentions":
+        ["CaptainIncoming","SO_Bordeaux"],
+        "pseudo":"Contributor","text":"RT @CaptainIncoming: Pendant ce temps là dans la belle ville de Bordeaux, France... #BGF #tbm #Bordeaux #Transformers  @SO_Bordeaux @Geek_F…"},
+        {"id":"609971122802098868","type":"RT","category":"UNOFFICIAL","createdAt":"2017-05-28T18:02:23Z","feeling":0.15,"hashtags":["BGF","tbm","Bordeaux","Transformers"],
+      "tags":[],"mentions":
+        ["CaptainIncoming","SO_Bordeaux"],
+        "pseudo":"Contributor","text":"RT @CaptainIncoming: Pendant ce temps là dans la belle ville de Bordeaux, France... #BGF #tbm #Bordeaux #Transformers  @SO_Bordeaux @Geek_F…"}]
+    }`;
+
   let mustParams: Map<string, string[]> = new Map<string, string[]>();
 
   mustParams.set("limit", ["5"]);
@@ -58,7 +88,6 @@ describe("Chart data getter for Tweets", () => {
   mustParams.set("limit", ["1"]);
   mustParams.set("offset", ["0"]);
   const mockRequestLimit1: RequestForm = new RequestForm("/api/tweets/", mustParams);
-  console.log(mockRequestLimit1);
 
   mustParams = new Map<string, string[]>();
 
@@ -66,26 +95,32 @@ describe("Chart data getter for Tweets", () => {
   mustParams.set("offset", ["0"]);
   const mockBadRequestLimit5: RequestForm = new RequestForm("/api/tweets/mlkj", mustParams);
 
-  const proutparam: Map<string, string[]> = new Map<string, string[]>();
-  proutparam.set("limit", ["1"]);
-  proutparam.set("offset", ["0"]);
-  const mockRequestLimitprout1: RequestForm = new RequestForm("/api/tweets/", proutparam);
+  mustParams = new Map<string, string[]>();
+  mustParams.set("limit", ["3"]);
+  mustParams.set("offset", ["0"]);
+  const mockRequestLimit3: RequestForm = new RequestForm("/api/tweets/", mustParams);
+
+  mustParams = new Map<string, string[]>();
+  mustParams.set("limit", ["2"]);
+  mustParams.set("offset", ["3"]);
+  const mockRequestLimit2Offset3: RequestForm = new RequestForm("/api/tweets/", mustParams);
 
   const HttpServiseMoq: TypeMoq.IMock<HttpRequestService> = TypeMoq.Mock.ofType<HttpRequestService>();
   beforeEach(() => {
     HttpServiseMoq.reset();
+    configurationService = new ConfigurationService();
   });
 
-  it("Get raw data request two time, one with limit 1 one with limit to the total result when the answer is small", fakeAsync(() => {
+  it("getRawData request two time, one with limit 1 one with limit to the total result when the answer is small", fakeAsync(() => {
     HttpServiseMoq
       .setup((me) => me.getRequestData(TypeMoq.It.isValue(mockRequestLimit1)))
-      .returns(() => Promise.resolve(mockResponseLimit1));
+      .returns(() => Promise.resolve(mockResponseLimit1Total5));
 
     HttpServiseMoq
       .setup((me) => me.getRequestData(TypeMoq.It.isValue(mockRequestLimit5)))
       .returns(() => Promise.resolve(mockResponseLimit5));
 
-    tweetDataGetter = new TweetsDataGetter(HttpServiseMoq.object);
+    tweetDataGetter = new TweetsDataGetter(HttpServiseMoq.object, configurationService);
     tweetDataGetter.getRawData();
     tick();
     HttpServiseMoq.verify(
@@ -98,15 +133,35 @@ describe("Chart data getter for Tweets", () => {
     );
   }));
 
-  it("Get raw data get the right data as tweet-model list", fakeAsync(() => {
+  it("getRawData get the right data as tweet-model list when the answer is small", fakeAsync(() => {
     let returned: TweetModel[];
     HttpServiseMoq
       .setup((me) => me.getRequestData(TypeMoq.It.isValue(mockRequestLimit1)))
-      .returns(() => Promise.resolve(mockResponseLimit1));
+      .returns(() => Promise.resolve(mockResponseLimit1Total5));
     HttpServiseMoq
       .setup((me) => me.getRequestData(TypeMoq.It.isValue(mockRequestLimit5)))
       .returns(() => Promise.resolve(mockResponseLimit5));
-    tweetDataGetter = new TweetsDataGetter(HttpServiseMoq.object);
+    tweetDataGetter = new TweetsDataGetter(HttpServiseMoq.object, configurationService);
+    tweetDataGetter.getRawData()
+      .then((answer: TweetModel[]) => returned = answer);
+    tick();
+    const expected = JSON.parse(mockResponseLimit5)["results"] as TweetModel[];
+    expect(JSON.stringify(returned) === JSON.stringify(expected)).toBe(true);
+  }));
+
+  it("getRawData get the right data as tweet-model list when the answer is greater as my page limit", fakeAsync(() => {
+    let returned: TweetModel[];
+    configurationService.chartConf.SUB_REQUEST_LIMIT = 3;
+    HttpServiseMoq
+      .setup((me) => me.getRequestData(TypeMoq.It.isValue(mockRequestLimit1)))
+      .returns(() => Promise.resolve(mockResponseLimit1Total5));
+    HttpServiseMoq
+      .setup((me) => me.getRequestData(TypeMoq.It.isValue(mockRequestLimit3)))
+      .returns(() => Promise.resolve(mockRequestLimit3Total5));
+    HttpServiseMoq
+      .setup((me) => me.getRequestData(TypeMoq.It.isValue(mockRequestLimit2Offset3)))
+      .returns(() => Promise.resolve(mockResponseLimit2Offset3Total5));
+    tweetDataGetter = new TweetsDataGetter(HttpServiseMoq.object, configurationService);
     tweetDataGetter.getRawData()
       .then((answer: TweetModel[]) => returned = answer);
     tick();
