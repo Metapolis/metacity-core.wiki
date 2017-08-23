@@ -22,7 +22,7 @@
 
   &:hover {
     .button_dataviz_icon {
-      background-color: $brand-primary;
+      background-color: $secondary-color;
       transition: background-color 700ms linear;
 
       img {
@@ -65,7 +65,7 @@
 
   a:hover {
     font-style: none;
-    color: $brand-primary;
+    color: $secondary-color;
   }
 }
 

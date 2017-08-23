@@ -10,7 +10,7 @@ import { WeatherFiltersElement } from "./weather-filters-element";
 @Component({
   selector: "overview-accident-map-filters",
   templateUrl: "./accident-map-filters.component.html",
-  styleUrls: ["../../generique-filters.component.scss"]
+  styleUrls: ["../../generic-filters.component.scss"]
 })
 /**
  * Filter panel to select which accident has to be printed on the map

@@ -3,7 +3,7 @@ import { Component } from "@angular/core";
 @Component({
   selector: "overview-election-chart-filters",
   templateUrl: "./election-chart-filters.component.html",
-  styleUrls: ["../../generique-filters.component.scss"]
+  styleUrls: ["../../generic-filters.component.scss"]
 })
 export class ElectionChartFiltersComponent {
 

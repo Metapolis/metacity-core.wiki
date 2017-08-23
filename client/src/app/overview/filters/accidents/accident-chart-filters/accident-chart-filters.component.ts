@@ -7,7 +7,7 @@ import { LocationService } from "../../../../shared/location.service";
 @Component({
   selector: "overview-accident-chart-filters",
   templateUrl: "./accident-chart-filters.component.html",
-  styleUrls: ["../../generique-filters.component.scss"]
+  styleUrls: ["../../generic-filters.component.scss"]
 })
 export class AccidentChartFiltersComponent {
 

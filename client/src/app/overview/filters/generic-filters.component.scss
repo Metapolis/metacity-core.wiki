@@ -37,7 +37,7 @@
 
     a:hover {
       font-style: none;
-      color: $brand-primary;
+      color: $secondary-color;
     }
   }
 
@@ -54,7 +54,7 @@
 
 
   .title {
-    background-color: $brand-primary;
+    background-color: $secondary-color;
     color: $white;
     font-weight: 500;
     height: 150px;
@@ -89,13 +89,13 @@
       box-shadow: 0 2px 5px 0 rgba(0, 0, 0, 0.26);
 
       &:hover {
-        background-color: $brand-primary;
+        background-color: $secondary-color;
         transition: background-color 700ms linear;
         color: $white;
       }
 
       &:active {
-        background-color: $brand-primary;
+        background-color: $secondary-color;
         color: $white;
         box-shadow: 0 8px 17px 0 rgba(0, 0, 0, 0.2);
         transition-delay: 0s;

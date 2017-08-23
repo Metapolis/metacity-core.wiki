@@ -7,7 +7,7 @@ import { LocationService } from "../../../../shared/location.service";
 @Component({
   selector: "overview-election-map-filters",
   templateUrl: "./election-map-filters.component.html",
-  styleUrls: ["./election-map-filters.component.html", "../../generique-filters.component.scss"]
+  styleUrls: ["./election-map-filters.component.html", "../../generic-filters.component.scss"]
 })
 export class ElectionMapFiltersComponent {
 

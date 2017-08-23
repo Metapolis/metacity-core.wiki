@@ -58,16 +58,16 @@
         font-size: 7px;
         width: 107px;
     background-color: $white;
-    color: $brand-primary;
-    border-color:$brand-primary ;
+    color: $secondary-color;
+    border-color:$secondary-color ;
     border-radius: 25px;
 
 
   }
   button:hover{
 
-    background-color: $brand-primary;
-    border-color: $brand-primary;
+    background-color: $secondary-color;
+    border-color: $secondary-color;
   }
 }
 
@@ -127,7 +127,7 @@ margin-bottom: 1.5em;
     width: 30px;
   }
   .block_jdd {
-    background-color: $brand-primary;
+    background-color: $secondary-color;
     width: 200px;
     height: 200px;
     display: inline-block;
@@ -156,8 +156,8 @@ margin-bottom: 1.5em;
 }
 
 .definitions  {
-  .card-block   {
-  background-color: $brand-primary;
+  .card-body   {
+  background-color: $secondary-color;
   color : $white;
   text-align: center;
   }
