@@ -1,7 +1,7 @@
-<div class="title align-middle">Les résultats à la présidentielle à La Rochelle</div>
+<div class="title align-middle">{{ "overview.election-chart-filters.title" | translate }} {{ locationService.getCurrentLocationName() }}</div>
 <app-election-view-switcher></app-election-view-switcher>
 <div class="choice choice-content d-flex flex-column">
-  <button *ngFor="let button of buttonListElections" type="button" class="btn btn-primary btn-xs">
-    {{button.button}}
+  <button *ngFor="let button of buttonListElections" type="button" class="btn btn-xs">
+    {{ button.button | translate }}
   </button>
 </div>

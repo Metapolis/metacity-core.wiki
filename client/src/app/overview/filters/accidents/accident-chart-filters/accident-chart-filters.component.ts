@@ -11,14 +11,14 @@ import { LocationService } from "../../../../shared/location.service";
 })
 export class AccidentChartFiltersComponent {
 
-  private buttonList: Array<{button: string}> = [
-    {button: "Nombre de bléssés"},
-    {button: "Évolution des accidents"},
-    {button: "Luminosité lors des accidents"},
-    {button: "Catégories de véhicules accidentés"},
-    {button: "Météo lors des accidents"},
-    {button: "Âge des victimes"},
+  public buttonList: Array<{button: string}> = [
+    {button: "overview.accident-chart-filters.charts.casualities"},
+    {button: "overview.accident-chart-filters.charts.progression"},
+    {button: "overview.accident-chart-filters.charts.luminosity"},
+    {button: "overview.accident-chart-filters.charts.vehicle-type"},
+    {button: "overview.accident-chart-filters.charts.weather-condition"},
+    {button: "overview.accident-chart-filters.charts.victims-age"},
   ];
 
-  constructor(private locationService: LocationService, private translate: TranslateService) { }
+  constructor(public locationService: LocationService, private translate: TranslateService) { }
 }

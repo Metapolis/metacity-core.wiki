@@ -122,10 +122,27 @@
   },
   "overview": {
     "accident-chart-filters": {
-      "title": "Traffic and accidents at "
+      "title": "Traffic and accidents at ",
+      "charts": {
+        "casualities":       "Nombre de bléssés",
+        "progression":       "Évolution des accidents",
+        "luminosity":        "Luminosité lors des accidents",
+        "vehicle-type":      "Catégories de véhicules accidentés",
+        "weather-condition": "Météo lors des accidents",
+        "victims-age":       "Âge des victimes"
+      }
     },
     "accident-map-filters": {
       "title": "Traffic and accidents at "
+    },
+    "election-chart-filters": {
+      "title": "Élections Présidentielles à ",
+      "charts": {
+        "1-2012": "1er tour 2012",
+        "2-2012": "2nd tour 2012",
+        "1-2017": "1er tour 2017",
+        "2-2017": "2nd tour 2017"
+      }
     },
     "generic-nav-panel": {
       "title": "Data Visualisations",

@@ -1,4 +1,7 @@
 import { Component } from "@angular/core";
+import { TranslateService } from "@ngx-translate/core";
+
+import { LocationService } from "../../../../shared/location.service";
 
 @Component({
   selector: "overview-election-chart-filters",
@@ -7,10 +10,12 @@ import { Component } from "@angular/core";
 })
 export class ElectionChartFiltersComponent {
 
-  private buttonListElections: Array<{button: string}> = [
-    {button: "Résultats du 1er tour 2012"},
-    {button: "Résultats du 2ème tour 2012"},
-    {button: "Résultats du 1er tour 2017"},
-    {button: "Résultats du 2ème tour 2017"},
+  public buttonListElections: Array<{button: string}> = [
+    {button: "overview.election-chart-filters.1-2012"},
+    {button: "overview.election-chart-filters.2-2012"},
+    {button: "overview.election-chart-filters.1-2017"},
+    {button: "overview.election-chart-filters.2-2017"},
   ];
+
+  constructor(public locationService: LocationService, private translate: TranslateService) { }
 }
