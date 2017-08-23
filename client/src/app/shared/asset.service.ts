@@ -39,11 +39,11 @@ export class AssetService {
   public thematicsGraph: Image = new Image("../assets/img/thematiquesimg.jpg", "metacity logo");
 
   /**
-   * Victim
+   * Luminosity during accidents (preview)
    *
    * @type {Image}
    */
-  public victimsGraph: Image = new Image("../assets/img/victimsGraph.png", "victimsGraph");
+  public luminosityGraph: Image = new Image("../assets/img/luminosityGraph.png", "luminosityGraph");
 
   /**
    * Word cloud
