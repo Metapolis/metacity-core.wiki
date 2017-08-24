@@ -1,0 +1,14 @@
+export class TimePeriod {
+  private firstDate: Date;
+  private lastDate: Date;
+
+  constructor(first: Date, last: Date) {
+    this.firstDate = first;
+    this.lastDate = last;
+  }
+
+  public getDuration(): number {
+    return this.lastDate.getTime() - this.firstDate.getTime();
+  };
+
+}
