@@ -30,6 +30,10 @@
       "analysis": "Analysis",
       "map": "Map"
     },
+    "election-view-switcher": {
+      "analysis": "Analysis",
+      "map": "Map"
+    },
     "dbaccident": {
       "map": {
         "title": "Map",
@@ -136,6 +140,15 @@
       "title": "Traffic and accidents at "
     },
     "election-chart-filters": {
+      "title": "Presidential election results at ",
+      "charts": {
+        "1-2012": "2012 First Round",
+        "2-2012": "2012 Second Round",
+        "1-2017": "2017 First Round",
+        "2-2017": "2017 Second Round"
+      }
+    },
+    "election-map-filters": {
       "title": "Presidential election results at ",
       "charts": {
         "1-2012": "2012 First Round",

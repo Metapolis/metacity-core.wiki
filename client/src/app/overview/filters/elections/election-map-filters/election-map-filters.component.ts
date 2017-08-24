@@ -1,4 +1,5 @@
 import { Component } from "@angular/core";
+import { TranslateService } from "@ngx-translate/core";
 import "hammerjs";
 
 import { MapContentService } from "../../../shared/map-content.service";
@@ -14,13 +15,13 @@ export class ElectionMapFiltersComponent {
   private current_election_layer;
 
   private buttonListElections: Array<{ label: string, value: string }> = [
-    {label: "Résultats du 1er tour 2012", value: "election-2012/1"},
-    {label: "Résultats du 2nd tour 2012", value: "election-2012/2"},
-    {label: "Résultats du 1er tour 2017", value: "election-2017/1"},
-    {label: "Résultats du 2nd tour 2017", value: "election-2017/2"},
+    {label: "overview.election-map-filters.charts.1-2012", value: "election-2012/1"},
+    {label: "overview.election-map-filters.charts.2-2012", value: "election-2012/2"},
+    {label: "overview.election-map-filters.charts.1-2017", value: "election-2017/1"},
+    {label: "overview.election-map-filters.charts.2-2017", value: "election-2017/2"},
   ];
 
-  constructor(private mapcontentservice: MapContentService, private locationService: LocationService) { }
+  constructor(private mapcontentservice: MapContentService, private locationService: LocationService, private translate: TranslateService) { }
 
   public goTo(selected: string) {
     if (selected !== this.current_election_layer) {

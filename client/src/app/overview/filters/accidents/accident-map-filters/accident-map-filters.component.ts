@@ -27,8 +27,8 @@ export class AccidentMapFiltersComponent implements OnInit {
     { value: "bus", id: 2 }
   ];
 
-  private weatherFiltersList: WeatherFiltersElement[];
-  private atmosphericConditionEnum: typeof AtmosphericCondition = AtmosphericCondition;
+  public weatherFiltersList: WeatherFiltersElement[];
+  public atmosphericConditionEnum: typeof AtmosphericCondition = AtmosphericCondition;
 
   constructor(private mapcontentservice: MapContentService, private locationService: LocationService) { }
 
@@ -44,7 +44,7 @@ export class AccidentMapFiltersComponent implements OnInit {
    * Called when a filter is toggled on the web interface. Set the new value and send it to the map
    * @param  {HTMLInputElement} currentlyToggledFilter new value of the filer and filter id.
    */
-  private check(currentlyToggledFilter: HTMLInputElement): void {
+  public check(currentlyToggledFilter: HTMLInputElement): void {
     this.setOneWeatherFilter(Number(currentlyToggledFilter.value), currentlyToggledFilter.checked);
     this.setWeatherFilterOnMap();
   }

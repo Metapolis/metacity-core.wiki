@@ -10,11 +10,11 @@ import { LocationService } from "../../../../shared/location.service";
 })
 export class ElectionChartFiltersComponent {
 
-  public buttonListElections: Array<{button: string}> = [
-    {button: "overview.election-chart-filters.1-2012"},
-    {button: "overview.election-chart-filters.2-2012"},
-    {button: "overview.election-chart-filters.1-2017"},
-    {button: "overview.election-chart-filters.2-2017"},
+  public buttonListElections: Array<{ label: string }> = [
+    {label: "overview.election-chart-filters.charts.1-2012"},
+    {label: "overview.election-chart-filters.charts.2-2012"},
+    {label: "overview.election-chart-filters.charts.1-2017"},
+    {label: "overview.election-chart-filters.charts.2-2017"},
   ];
 
   constructor(public locationService: LocationService, private translate: TranslateService) { }

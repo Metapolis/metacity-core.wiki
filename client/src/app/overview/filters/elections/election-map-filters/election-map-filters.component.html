@@ -1,12 +1,12 @@
-<div class="title align-middle">Les résultats à la présidentielle à {{ locationService.getCurrentLocationName() }}</div>
+<div class="title align-middle">{{ "overview.election-chart-filters.title" | translate }} {{ locationService.getCurrentLocationName() }}</div>
 <app-election-view-switcher></app-election-view-switcher>
 <div class="choice choice-content">
   <div class="btn-group btn-block d-flex flex-column" data-toggle="buttons">
-    <label *ngFor="let button of buttonListElections" class="btn btn-primary btn-xs btn-block">
+    <label *ngFor="let button of buttonListElections" class="btn btn-xs btn-block">
       <input  type="radio" name="option"
               value="{{button.value}}"
               (click)="goTo(button.value)">
-      {{button.label}}
+      {{ button.label | translate }}
     </label>
   </div>
 </div>

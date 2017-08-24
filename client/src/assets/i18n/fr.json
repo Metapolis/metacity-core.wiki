@@ -27,8 +27,12 @@
   },
   "app": {
     "accident-view-switcher": {
-      "analysis": "Analysis",
-      "map": "Map"
+      "analysis": "Analyse",
+      "map": "carte"
+    },
+    "election-view-switcher": {
+      "analysis": "Analyse",
+      "map": "carte"
     },
     "dbaccident": {
       "map": {
@@ -136,6 +140,15 @@
       "title": "Traffic and accidents at "
     },
     "election-chart-filters": {
+      "title": "Élections Présidentielles à ",
+      "charts": {
+        "1-2012": "1er tour 2012",
+        "2-2012": "2nd tour 2012",
+        "1-2017": "1er tour 2017",
+        "2-2017": "2nd tour 2017"
+      }
+    },
+    "election-map-filters": {
       "title": "Élections Présidentielles à ",
       "charts": {
         "1-2012": "1er tour 2012",

@@ -2,31 +2,14 @@
   <div class="title align-middle">{{ "overview.accident-map-filters.title" | translate }} {{ locationService.getCurrentLocationName() }}</div>
   <app-accident-view-switcher></app-accident-view-switcher>
   <div class="choice choice-content d-flex flex-column">
-    <p *ngIf="multipleValuesModel.length">
-      <span>Vous avez séléctionné :
-      </span>
-      <span *ngFor="let option of multipleValuesModel">
-        {{ option.value }},
-      </span>
-    </p>
-
-    <md-slider ng-model="myValue" min="5" max="500" step="5"></md-slider>
-    <div ng-controller="AppCtrl" class="md-padding demo">
-      <div layout="row" layout-wrap>
-        <div flex="100" layout="column">
-          <div>
-            <fieldset class="demo-fieldset">
-              <div layout="row" layout-wrap flex>
-                <div *ngFor="let filter of weatherFiltersList" flex-xs flex="50">
-                  <md-checkbox #curbox value="{{(filter.htmlCode)}}" (change)="check(curbox)" [checked]="true" aria-label="Select All" ng-checked="isChecked()" md-indeterminate="isIndeterminate()" ng-click="toggleAll()">
-                    <span ng-if="isChecked()">{{"common.enum.accident.atmospheric-condition." + atmosphericConditionEnum[filter.code] | translate}}</span>
-                  </md-checkbox>
-                </div>
-              </div>
-            </fieldset>
-          </div>
+    <fieldset>
+      <div layout="row" layout-wrap flex>
+        <div *ngFor="let filter of weatherFiltersList" flex-xs flex="50">
+          <md-checkbox #curbox value="{{(filter.htmlCode)}}" (change)="check(curbox)" [checked]="true" aria-label="Select All" ng-checked="isChecked()" md-indeterminate="isIndeterminate()" ng-click="toggleAll()">
+            <span ng-if="isChecked()">{{"common.enum.accident.atmospheric-condition." + atmosphericConditionEnum[filter.code] | translate}}</span>
+          </md-checkbox>
         </div>
       </div>
-    </div>
+    </fieldset>
   </div>
 </div>
