@@ -20,8 +20,8 @@ export class LocationService {
   constructor() {
     this.locations = new Map<string, Location>();
     this.addLocation("LA_ROCHELLE", LA_ROCHELLE);
-    this.addLocation("BORDEAUX", BORDEAUX);
-    // this.setCurrentLocationKey("LA_ROCHELLE");
+    // this.addLocation("BORDEAUX", BORDEAUX);
+    this.setCurrentLocationKey("LA_ROCHELLE");
     this.setCurrentLocationKey("BORDEAUX");
   }
 
