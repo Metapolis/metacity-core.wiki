@@ -38,7 +38,9 @@ const overviewRoutes: Routes = [
 ];
 
 @NgModule({
-  imports: [RouterModule.forChild(overviewRoutes)],
-  exports: [RouterModule]
+  imports: [
+    RouterModule.forChild(overviewRoutes),
+  ],
+  exports: [ RouterModule ]
 })
 export class OverviewRoutingModule { }

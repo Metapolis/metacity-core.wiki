@@ -1,65 +1,40 @@
 {
-  "common": {
-    "enum": {
-      "accident": {
-        "atmospheric-condition": {
-          "NORMAL": "Normal",
-          "LIGHT_RAIN": "Light rain",
-          "HEAVY_RAIN": "Heavy rain",
-          "SNOW_OR_HAIL": "Snow or hail",
-          "FOG_OR_SMOG": "For or Smog",
-          "STRONG_WIND": "String wind",
-          "DAZZLING_WEATHER": "Dazzling weather",
-          "CLOUDY_WEATHER": "Cloudy weather",
-          "OTHERS": "Other"
-        },
-        "collision-type": {
-          "TWO_CARS_FRONTAL": "Two cars frontal",
-          "TWO_CARS_BACKSIDE": "Two cars Backside",
-          "TWO_CARS_ON_SIDE": "Two cars on side",
-          "THREE_AND_MORE_IN_CHAIN": "Three cars and more in chain",
-          "THREE_AND_MORE_MULTIPLE_COLLISION": "Three and more multiple collision",
-          "OTHERS": "Other",
-          "WITHOUT_COLLISION": "Without collision"
-        }
-      }
-    }
+  "ROUTES": {
+    "accidents": "accidents",
+    "elections": "elections",
+    "home": "home",
+    "tweets": "tweets"
   },
   "app": {
     "accident-view-switcher": {
       "analysis": "Analysis",
       "map": "Map"
     },
-    "election-view-switcher": {
-      "analysis": "Analysis",
-      "map": "Map"
-    },
     "dbaccident": {
-      "map": {
-        "title": "Map",
-        "link": {
-          "text": "Map interraction"
-        }
-      },
       "footer": {
+        "": "",
         "contact": "Contact",
         "faq": "FAQ",
-        "terms": "Terms of Use",
-        "": ""
+        "terms": "Terms of Use"
       },
       "graph": {
-        "title": "Analysis",
         "link": {
           "text": "Display all analysis"
-        }
+        },
+        "title": "Analysis"
+      },
+      "map": {
+        "link": {
+          "text": "Map interraction"
+        },
+        "title": "Map"
       },
       "mock": {
-        "title": "CULTURAL EVENTS CALENDAR",
-        "content": "Last updated: 2 days ago <br>1120 downloads <br>Culture"
+        "content": "Last updated: 2 days ago <br>1120 downloads <br>Culture",
+        "title": "CULTURAL EVENTS CALENDAR"
       }
     },
     "dbtweet": {
-      "title": "Tweets",
       "link": {
         "text": "Display all tweets"
       },
@@ -68,7 +43,12 @@
         "content-2": "Retweets total",
         "content-3": "Tweets in the last 24h",
         "content-4": "Tweets in the last hour"
-      }
+      },
+      "title": "Tweets"
+    },
+    "election-view-switcher": {
+      "analysis": "Analysis",
+      "map": "Map"
     },
     "used-data": {
       "title": "Used datasets"
@@ -85,90 +65,116 @@
       "title": "Keywords"
     }
   },
+  "common": {
+    "enum": {
+      "accident": {
+        "atmospheric-condition": {
+          "CLOUDY_WEATHER": "Cloudy weather",
+          "DAZZLING_WEATHER": "Dazzling weather",
+          "FOG_OR_SMOG": "For or Smog",
+          "HEAVY_RAIN": "Heavy rain",
+          "LIGHT_RAIN": "Light rain",
+          "NORMAL": "Normal",
+          "OTHERS": "Other",
+          "SNOW_OR_HAIL": "Snow or hail",
+          "STRONG_WIND": "String wind"
+        },
+        "collision-type": {
+          "OTHERS": "Other",
+          "THREE_AND_MORE_IN_CHAIN": "Three cars and more in chain",
+          "THREE_AND_MORE_MULTIPLE_COLLISION": "Three and more multiple collision",
+          "TWO_CARS_BACKSIDE": "Two cars Backside",
+          "TWO_CARS_FRONTAL": "Two cars frontal",
+          "TWO_CARS_ON_SIDE": "Two cars on side",
+          "WITHOUT_COLLISION": "Without collision"
+        }
+      }
+    }
+  },
   "home": {
     "container-1": {
-      "title": "Platform « Data Smart City »",
       "heading": "Dashboard",
+      "nota": "[Collaborative platform]",
       "text": "Metacity is a multi-domain data hub to help you on data analysis, visualisations and supervision of urban networks and services. A platform for all: citizens, politicians and developers. Metacity is a smart city enabled platform that ease the good work beetween the different actors. Let the citizen be at the core of smart cities initiatives.",
-      "nota": "[Collaborative platform]"
+      "title": "Platform « Data Smart City »"
     },
     "container-2": {
-      "title": "Category",
       "category": {
         "accessibility": "Accessibility",
-        "town-planning": "Town planning",
-        "territory": "Territory",
         "citizenship": "Citizenship",
+        "culture-tourism": "Culture & Tourism",
         "economy": "Economy",
         "education-young": "Education & Young people",
         "environment": "Environment",
-        "sports-leisure": "Sports & Leisure time",
         "health": "Health",
-        "security": "Security",
         "mobility": "Mobility",
-        "culture-tourism": "Culture & Tourism"
-      }
+        "security": "Security",
+        "sports-leisure": "Sports & Leisure time",
+        "territory": "Territory",
+        "town-planning": "Town planning"
+      },
+      "title": "Category"
     },
     "container-3": {
-      "open-source": {
-        "title": "OPEN SOURCE",
-        "content": "MetaCity is an open-source « smart » data manager for territories. It contributes in the emergence of a user community constituted of cities, their citizen and private companies. MetaCity acts as a trust middleman that improve transparancy between peers."
-      },
       "innovative": {
-        "title": "INNOVATIVE",
-        "content": "The multiple datasets used by MetaCity provide clear informations that enable smart innovation to occurs on a city scale. Work towards open standards and possible reuse of data help create new innovative services for the city."
+        "content": "The multiple datasets used by MetaCity provide clear informations that enable smart innovation to occurs on a city scale. Work towards open standards and possible reuse of data help create new innovative services for the city.",
+        "title": "INNOVATIVE"
+      },
+      "open-source": {
+        "content": "MetaCity is an open-source « smart » data manager for territories. It contributes in the emergence of a user community constituted of cities, their citizen and private companies. MetaCity acts as a trust middleman that improve transparancy between peers.",
+        "title": "OPEN SOURCE"
       },
       "scalable": {
-        "title": "SCALABLE",
-        "content": "The platform is scalable and answer to the ever lasting growing datasets production made by cities, local authorities and politicians."
+        "content": "The platform is scalable and answer to the ever lasting growing datasets production made by cities, local authorities and politicians.",
+        "title": "SCALABLE"
       }
     }
   },
   "overview": {
     "accident-chart-filters": {
-      "title": "Traffic and accidents at ",
       "charts": {
-        "casualities":       "Number of casualities",
-        "progression":       "Accidents progression",
-        "luminosity":        "Luminosity",
-        "vehicle-type":      "Type of vehicle",
-        "weather-condition": "Weather during accidents",
-        "victims-age":       "Age of victims"
-      }
+        "casualities": "Number of casualities",
+        "luminosity": "Luminosity",
+        "progression": "Accidents progression",
+        "vehicle-type": "Type of vehicle",
+        "victims-age": "Age of victims",
+        "weather-condition": "Weather during accidents"
+      },
+      "title": "Traffic and accidents at "
     },
     "accident-map-filters": {
       "title": "Traffic and accidents at "
     },
     "election-chart-filters": {
-      "title": "Presidential election results at ",
       "charts": {
         "1-2012": "2012 First Round",
-        "2-2012": "2012 Second Round",
         "1-2017": "2017 First Round",
+        "2-2012": "2012 Second Round",
         "2-2017": "2017 Second Round"
-      }
+      },
+      "title": "Presidential election results at "
     },
     "election-map-filters": {
-      "title": "Presidential election results at ",
       "charts": {
         "1-2012": "2012 First Round",
-        "2-2012": "2012 Second Round",
         "1-2017": "2017 First Round",
+        "2-2012": "2012 Second Round",
         "2-2017": "2017 Second Round"
-      }
+      },
+      "title": "Presidential election results at "
     },
     "generic-nav-panel": {
-      "title": "Data Visualisations",
       "dashboard": "Dashboard",
-      "integrate": "Integrate",
-      "search": "Search",
-      "map": "Map",
       "home": "Home",
-      "logout": "Logout"
+      "integrate": "Integrate",
+      "logout": "Logout",
+      "map": "Map",
+      "search": "Search",
+      "title": "Data Visualisations"
     },
     "map-popup": {
-      "weather": "weather",
-      "collision-type": "collision type"
+      "collision-type": "collision type",
+      "weather": "weather"
     }
   }
 }
