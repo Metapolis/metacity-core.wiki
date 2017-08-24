@@ -8,7 +8,7 @@ export class TimePeriod {
   }
 
   public getDuration(): number {
-    return this.lastDate.getTime() - this.firstDate.getTime();
+    return Math.abs(this.lastDate.getTime() - this.firstDate.getTime());
   };
 
 }
