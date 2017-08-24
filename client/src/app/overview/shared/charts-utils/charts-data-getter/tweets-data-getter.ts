@@ -23,13 +23,11 @@ export class TweetsDataGetter {
   public getRawData(): Promise<TweetModel[]> {
     // This request will ask for the number of results and then download it
     return Promise.resolve(this.httpRequestService.getRequestData(this.getRequest(1))
-      .then((answer) => {
-        const discover = JSON.parse(answer); // Parse the answer from the server into a JSON
-        let totalLeft = <number>discover["total"]; // Get total result available for this request
-        let offset: number = 0;
+      .then((answerCountRequest: string) => {
+        let totalLeft = <number>JSON.parse(answerCountRequest)["total"]; // Get total result available for this request
+        const limitList: number[] = [];
 
         const requestDone = new Subject<number>(); // communication pipe to see if the number request done match the total requests expected
-        let countRequest: number = 0; // Count finished requests
         let toBeReturned: TweetModel[] = [];
         const totalRequest: number = Math.ceil(totalLeft / this.configurationService.chartConf.SUB_REQUEST_LIMIT); // Count the number of request needed to gather the data
         /**
@@ -42,23 +40,29 @@ export class TweetsDataGetter {
           .first() // Take the first and only result (see filter)
           .toPromise(); // transform it into a promise
 
-        // split into several limited request and proced data
+        // store the differents limit needed for the requests
         while (totalLeft > this.configurationService.chartConf.SUB_REQUEST_LIMIT) {
-          this.httpRequestService.getRequestData(this.getRequest(this.configurationService.chartConf.SUB_REQUEST_LIMIT, offset))
-            .then((answer1) => {
-              const result = JSON.parse(answer1);
-              toBeReturned = toBeReturned.concat(result["results"] as TweetModel[]);
-              requestDone.next(++countRequest);
-            });
-          offset += this.configurationService.chartConf.SUB_REQUEST_LIMIT;
+          limitList.push(this.configurationService.chartConf.SUB_REQUEST_LIMIT);
           totalLeft -= this.configurationService.chartConf.SUB_REQUEST_LIMIT;
         }
-        this.httpRequestService.getRequestData(this.getRequest(totalLeft, offset))
-          .then((answer1) => {
-            const result = JSON.parse(answer1);
-            toBeReturned = toBeReturned.concat(result["results"] as TweetModel[]);
-            requestDone.next(++countRequest);
-          });
+        limitList.push(totalLeft);
+
+        let countRequest: number = 0; // Count finished requests
+        let offset: number = 0;
+        // take all the limit and send the request with it
+        for (const limit of limitList) {
+          // launch request
+          this.httpRequestService.getRequestData(this.getRequest(limit, offset))
+            .then((answerDataRequest) => {
+              // transform the result part of the answer into TweetModel
+              toBeReturned = toBeReturned.concat(JSON.parse(answerDataRequest)["results"] as TweetModel[]);
+              // Inform that this request ended
+              requestDone.next(++countRequest);
+            });
+          offset = limit; // Update offset for next iteration
+        }
+
+        // wait for the signal to come before return the data
         return finalSignal
           .then((signal) => toBeReturned);
 
