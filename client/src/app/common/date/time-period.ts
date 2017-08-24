@@ -3,8 +3,13 @@ export class TimePeriod {
   private lastDate: Date;
 
   constructor(first: Date, last: Date) {
-    this.firstDate = first;
-    this.lastDate = last;
+    if (first.getTime() > last.getTime()) {
+      this.firstDate = last;
+      this.lastDate = first;
+    } else {
+      this.firstDate = first;
+      this.lastDate = last;
+    }
   }
 
   public getDuration(): number {

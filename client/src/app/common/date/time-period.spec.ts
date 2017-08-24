@@ -23,8 +23,11 @@ describe("Test time-period", () => {
   });
 
   it(".toUrlString give the date as described in metacity API with a | between", () => {
-    const timePeriod= new TimePeriod(first, last);
+    const timePeriod = new TimePeriod(first, last);
     const expected: string = first.toISOString() + "|" + last.toISOString();
+    const timePeriodInverted = new TimePeriod(last, first);
     expect(timePeriod.toUrlString()).toBe(expected);
+    expect(timePeriodInverted.toUrlString()).toBe(expected);
   });
+
 });
