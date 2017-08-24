@@ -10,5 +10,7 @@ export class TimePeriod {
   public getDuration(): number {
     return Math.abs(this.lastDate.getTime() - this.firstDate.getTime());
   };
-
+  public toUrlString(): string {
+    return this.firstDate.toISOString() + "|" + this.lastDate.toISOString();
+  }
 }

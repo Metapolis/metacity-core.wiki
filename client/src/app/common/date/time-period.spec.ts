@@ -15,11 +15,16 @@ describe("Test time-period", () => {
     const expected: number = last.getTime() - first.getTime();
     expect(timePeriod.getDuration()).toBe(expected);
   });
+
   it(".getDuration give an absolute value even with dates swaped", () => {
     const timePeriod = new TimePeriod(last, first);
     const expected: number = last.getTime() - first.getTime();
     expect(timePeriod.getDuration()).toBe(expected);
-  }
+  });
 
-  )
+  it(".toUrlString give the date as described in metacity API with a | between", () => {
+    const timePeriod= new TimePeriod(first, last);
+    const expected: string = first.toISOString() + "|" + last.toISOString();
+    expect(timePeriod.toUrlString()).toBe(expected);
+  });
 });
