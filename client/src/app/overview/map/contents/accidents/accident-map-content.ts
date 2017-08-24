@@ -213,11 +213,11 @@ export class AccidentMapContent implements MapContentInterface {
    */
   private async getPopUpContent(point: AccidentSummary): Promise<string> {
     const weather: string = await this.translate.get("common.enum.accident.atmospheric-condition."
-      + point.climatology.atmosphericCondition).first().toPromise();
+      + point.climatology.atmosphericCondition).toPromise();
     const collision: string = await this.translate.get("common.enum.accident.collision-type."
-      + point.collisionType).first().toPromise();
-    const weatherField: string = await this.translate.get("overview.map-popup.weather").first().toPromise();
-    const collisionField: string = await this.translate.get("overview.map-popup.collision-type").first().toPromise();
+      + point.collisionType).toPromise();
+    const weatherField: string = await this.translate.get("overview.map-popup.weather").toPromise();
+    const collisionField: string = await this.translate.get("overview.map-popup.collision-type").toPromise();
     return "<h6>" + point.location.address + "</h6>" +
       "<hr>" +
       "<b>" + weatherField + "</b>: " + weather +
