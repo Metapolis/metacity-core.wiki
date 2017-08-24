@@ -15,7 +15,7 @@ export const ONLINENAVLINKS: Link[] = [
   // { src: "/overview/elections/analyse", text: "Election/analyse" },
   // {src: "/overview/elections/carte", text: "Election/carte"},
   new Link("accidents", "Accidents"),
-  // {src: "elections", text: "Elections"},
+  new Link("elections", "Elections"),
   new Link("tweets", "Tweets"),
   new Link("disconnexion", "Déconnexion"),
 ];

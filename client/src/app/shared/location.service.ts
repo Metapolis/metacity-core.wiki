@@ -21,8 +21,8 @@ export class LocationService {
     this.locations = new Map<string, Location>();
     this.addLocation("LA_ROCHELLE", LA_ROCHELLE);
     this.addLocation("BORDEAUX", BORDEAUX);
-    // this.setCurrentLocationKey("LA_ROCHELLE");
-    this.setCurrentLocationKey("BORDEAUX");
+    this.setCurrentLocationKey("LA_ROCHELLE");
+    // this.setCurrentLocationKey("BORDEAUX");
   }
 
   public getLocations(): Map<string, Location> {
