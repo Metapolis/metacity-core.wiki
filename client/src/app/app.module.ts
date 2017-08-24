@@ -31,10 +31,7 @@ import { WordcloudCardContainerComponent } from "./dashboard/shared/wordcloud-ca
 import { SourceCardContainerComponent } from "./dashboard/shared/source-card-container/source-card-container.component";
 
 // Services
-import { InterceptorService } from "./shared/interceptor.service";
-import { AuthenticationService } from "./shared/authentication.service";
 import { MenuService } from "./shared/menu.service";
-import { ConnexionService } from "./shared/connexion.service";
 import { LocationService } from "./shared/location.service";
 import { AssetService } from "./shared/asset.service";
 import { HttpRequestService } from "./shared/http-request.service";
@@ -80,14 +77,7 @@ export function HttpLoaderFactory(httpClient: HttpClient) {
     SourceCardContainerComponent,
   ],
   providers: [
-    {
-      provide: HTTP_INTERCEPTORS,
-      useClass: InterceptorService,
-      multi: true,
-    },
-    AuthenticationService,
     MenuService,
-    ConnexionService,
     LocationService,
     AssetService,
     HttpRequestService,
