@@ -22,16 +22,10 @@ const routes: Routes = [
   {path: "accidents", component: DbaccidentComponent},
   {path: "elections", component: DbelectionComponent},
   {path: "register", component: RegisterComponent},
-  {path: "connexion", component: LoginComponent},
+  {path: "login", component: LoginComponent},
   {path: "faq", component: NotFound404Component},
   {path: "cgu", component: NotFound404Component},
-  {path: "mentions-legales", component: NotFound404Component},
-  // { path: "sources-et-applications", component: NotFound404Component },
-  // { path: "nos-services", component: NotFound404Component },
-  // { path: "developpeurs", component: NotFound404Component },
-  // { path: "mon-compte", component: NotFound404Component },
-  // { path: "accidents/analyse", component: PieOverviewComponent },
-  // { path: "accidents/carte", component: MapOverviewComponent },
+  {path: "terms-of-use", component: NotFound404Component},
   {path: "404", component: NotFound404Component},
 ];
 
