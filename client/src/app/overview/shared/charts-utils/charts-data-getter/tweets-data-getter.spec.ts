@@ -207,16 +207,6 @@ describe("Chart data getter for Tweets", () => {
     const expected = JSON.parse(mockResponseLimit5)["results"] as TweetModel[];
     expect(JSON.stringify(returned) === JSON.stringify(expected)).toBe(true);
   }));
-  // it("getRawData get the right data as tweet-model list when the answer is greater than elasticsearch limit", fakeAsync(() => {
-  //   let returned: TweetModel[];
-  //   configurationService.chartConf.ELASTIC_LIMIT = 3;
-  //   configurationService.chartConf.SUB_REQUEST_LIMIT = 2;
-  //   HttpServiseMoq
-  //     .setup((me) => me.getRequestData(TypeMoq.It.isValue(mockRequestLimit1)))
-  //     .returns(() => Promise.resolve(mockResponseLimit1Total5));
-  //     HttpServiseMoq
-
-  //  }));
 
   it("getRawData filters the tweet list by most recent date", fakeAsync(() => {
     let returned: TweetModel[];
@@ -233,4 +223,17 @@ describe("Chart data getter for Tweets", () => {
     const expected = JSON.parse(mockResponseLimit3TimeFiltered)["results"] as TweetModel[];
     expect(JSON.stringify(returned) === JSON.stringify(expected)).toBe(true);
   }));
+  //
+  // it("getRawData get the right data as tweet-model list when the answer is greater than elasticsearch limit", fakeAsync(() => {
+  //   let returned: TweetModel[];
+  //   configurationService.chartConf.ELASTIC_LIMIT = 3;
+  //   configurationService.chartConf.SUB_REQUEST_LIMIT = 2;
+  //   HttpServiseMoq
+  //     .setup((me) => me.getRequestData(TypeMoq.It.isValue(mockRequestLimit1)))
+  //     .returns(() => Promise.resolve(mockResponseLimit1Total5));
+  //   HttpServiseMoq
+  //     .setup((me) => me.getRequestData(TypeMoq.It.isValue(mockRequestLimit3)))
+  //     .returns(() => Promise.resolve(mockResponseLimit3Total5));
+  //
+  // }));
 });

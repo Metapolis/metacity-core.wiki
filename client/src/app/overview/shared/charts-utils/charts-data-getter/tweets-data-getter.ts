@@ -29,9 +29,7 @@ export class TweetsDataGetter {
     // This request will ask for the number of results and then download it
     return Promise.resolve(this.httpRequestService.getRequestData(this.getRequest(1, 0, timePeriod))
       .then((answerCountRequest: string) => {
-        console.log(answerCountRequest);
         let totalLeft = <number>JSON.parse(answerCountRequest)["total"]; // Get total result available for this request
-        console.log("miaou");
         const limitList: number[] = [];
 
         const requestDone = new Subject<number>(); // communication pipe to see if the number request done match the total requests expected
