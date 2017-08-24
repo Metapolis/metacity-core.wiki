@@ -81,9 +81,8 @@ describe("Chart data getter for Tweets", () => {
         {"id":"858509015580342968","type":"RT","category":"UNOFFICIAL","createdAt":"2017-05-29T17:24:35Z","feeling":0.81,"hashtags":["BGF","tbm","Bordeaux","Transformers"],
           "tags":[],"mentions":
           ["CaptainIncoming","SO_Bordeaux"],
-          "pseudo":"Contributor","text":"RT @CaptainIncoming: Pendant ce temps là dans la belle ville de Bordeaux, France... #BGF #tbm #Bordeaux #Transformers  @SO_Bordeaux @Geek_F…"},
-        ]
-        }`;
+          "pseudo":"Contributor","text":"RT @CaptainIncoming: Pendant ce temps là dans la belle ville de Bordeaux, France... #BGF #tbm #Bordeaux #Transformers  @SO_Bordeaux @Geek_F…"}
+        ]}`;
 
   const mockResponseLimit3TimeFiltered: string = `{"total":3,"results":
     [
