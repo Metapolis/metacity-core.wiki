@@ -25,7 +25,7 @@ export class TweetsDataGetter {
    * @return {Promise<TweetModel[]>} A list of tweet model
    */
   public getRawData(timePeriod?: TimePeriod): Promise<TweetModel[]> {
-
+    console.log("===================================");
     // This request will ask for the number of results and then download it
     return Promise.resolve(this.httpRequestService.getRequestData(this.getRequest(1, 0, timePeriod))
       .then((answerCountRequest: string) => {
@@ -44,7 +44,14 @@ export class TweetsDataGetter {
           .filter((next) => next === totalRequest) // will return only the case when all the requests are done
           .first() // Take the first and only result (see filter)
           .toPromise(); // transform it into a promise
-
+        if (totalLeft > this.configurationService.chartConf.ELASTIC_LIMIT) {
+          console.log("++++++++++++++++++++++++++++++++++++++++++++");
+          for (const splitedPeriod of timePeriod.splitPeriod()) {
+            console.log(splitedPeriod.toUrlString());
+            this.getRawData(splitedPeriod);
+          }
+          return;
+        }
         // store the differents limit needed for the requests
         while (totalLeft > this.configurationService.chartConf.SUB_REQUEST_LIMIT) {
           limitList.push(this.configurationService.chartConf.SUB_REQUEST_LIMIT);
@@ -56,6 +63,8 @@ export class TweetsDataGetter {
         let offset: number = 0;
         // take all the limit and send the request with it
         for (const limit of limitList) {
+          // console.log(limit + "   " + offset + "   " + timePeriod.toUrlString());
+          // console.log(this.getRequest(limit, offset, timePeriod));
           // launch request
           this.httpRequestService.getRequestData(this.getRequest(limit, offset, timePeriod))
             .then((answerDataRequest) => {

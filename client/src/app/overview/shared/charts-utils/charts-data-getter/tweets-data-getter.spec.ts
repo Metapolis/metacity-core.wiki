@@ -15,74 +15,74 @@ describe("Chart data getter for Tweets", () => {
   // mockResponse declaration
 
   const mockResponseLimit1Total5: string = `{"total":5,"results":
-  [
-    {"id":"858509015580342968","type":"RT","category":"UNOFFICIAL","createdAt":"2017-05-29T17:24:35Z","feeling":0.81,"hashtags":["BGF","tbm","Bordeaux","Transformers"],
-      "tags":[],"mentions":
-      ["CaptainIncoming","SO_Bordeaux"],
-      "pseudo":"Contributor","text":"RT @CaptainIncoming: Pendant ce temps là dans la belle ville de Bordeaux, France... #BGF #tbm #Bordeaux #Transformers  @SO_Bordeaux @Geek_F…"}
-  ]}`;
+    [
+      {"id":"858509015580342968","type":"RT","category":"UNOFFICIAL","createdAt":"2017-05-29T17:24:35Z","feeling":0.81,"hashtags":["BGF","tbm","Bordeaux","Transformers"],
+        "tags":[],"mentions":
+        ["CaptainIncoming","SO_Bordeaux"],
+        "pseudo":"Contributor","text":"RT @CaptainIncoming: Pendant ce temps là dans la belle ville de Bordeaux, France... #BGF #tbm #Bordeaux #Transformers  @SO_Bordeaux @Geek_F…"}
+    ]}`;
 
-  const mockResponseLimit5: string = `{"total":5,"results":
-  [
-    {"id":"858509015580342968","type":"RT","category":"UNOFFICIAL","createdAt":"2017-05-29T17:24:35Z","feeling":0.81,"hashtags":["BGF","tbm","Bordeaux","Transformers"],
-      "tags":[],"mentions":
-      ["CaptainIncoming","SO_Bordeaux"],
-      "pseudo":"Contributor","text":"RT @CaptainIncoming: Pendant ce temps là dans la belle ville de Bordeaux, France... #BGF #tbm #Bordeaux #Transformers  @SO_Bordeaux @Geek_F…"},
-    {"id":"090796233730522968","type":"RT","category":"UNOFFICIAL","createdAt":"2017-05-29T16:12:52Z","feeling":0.01,"hashtags":["BGF","tbm","Bordeaux","Transformers"],
-      "tags":[],"mentions":
-      ["CaptainIncoming","SO_Bordeaux"],
-      "pseudo":"Contributor","text":"RT @CaptainIncoming: Pendant ce temps là dans la belle ville de Bordeaux, France... #BGF #tbm #Bordeaux #Transformers  @SO_Bordeaux @Geek_F…"},
-    {"id":"710410527750281968","type":"RT","category":"UNOFFICIAL","createdAt":"2017-05-29T13:22:05Z",
-      "feeling":0.66,"hashtags":["BGF","tbm","Bordeaux","Transformers"],
-      "tags":[],"mentions":
-      ["CaptainIncoming","SO_Bordeaux"],
-      "pseudo":"Contributor","text":"RT @CaptainIncoming: Pendant ce temps là dans la belle ville de Bordeaux, France... #BGF #tbm #Bordeaux #Transformers  @SO_Bordeaux @Geek_F…"},
+  const mockResponseTotal5: string = `{"total":5,"results":
+    [
+      {"id":"858509015580342968","type":"RT","category":"UNOFFICIAL","createdAt":"2017-05-29T17:24:35Z","feeling":0.81,"hashtags":["BGF","tbm","Bordeaux","Transformers"],
+        "tags":[],"mentions":
+        ["CaptainIncoming","SO_Bordeaux"],
+        "pseudo":"Contributor","text":"RT @CaptainIncoming: Pendant ce temps là dans la belle ville de Bordeaux, France... #BGF #tbm #Bordeaux #Transformers  @SO_Bordeaux @Geek_F…"},
+      {"id":"090796233730522968","type":"RT","category":"UNOFFICIAL","createdAt":"2017-05-29T16:12:52Z","feeling":0.01,"hashtags":["BGF","tbm","Bordeaux","Transformers"],
+        "tags":[],"mentions":
+        ["CaptainIncoming","SO_Bordeaux"],
+        "pseudo":"Contributor","text":"RT @CaptainIncoming: Pendant ce temps là dans la belle ville de Bordeaux, France... #BGF #tbm #Bordeaux #Transformers  @SO_Bordeaux @Geek_F…"},
+      {"id":"710410527750281968","type":"RT","category":"UNOFFICIAL","createdAt":"2017-05-29T13:22:05Z",
+        "feeling":0.66,"hashtags":["BGF","tbm","Bordeaux","Transformers"],
+        "tags":[],"mentions":
+        ["CaptainIncoming","SO_Bordeaux"],
+        "pseudo":"Contributor","text":"RT @CaptainIncoming: Pendant ce temps là dans la belle ville de Bordeaux, France... #BGF #tbm #Bordeaux #Transformers  @SO_Bordeaux @Geek_F…"},
       {"id":"861531489144198868","type":"RT","category":"UNOFFICIAL","createdAt":"2017-05-28T18:07:17Z","feeling":0.29,"hashtags":["BGF","tbm","Bordeaux","Transformers"],
-    "tags":[],"mentions":
-      ["CaptainIncoming","SO_Bordeaux"],
-      "pseudo":"Contributor","text":"RT @CaptainIncoming: Pendant ce temps là dans la belle ville de Bordeaux, France... #BGF #tbm #Bordeaux #Transformers  @SO_Bordeaux @Geek_F…"},
+        "tags":[],"mentions":
+        ["CaptainIncoming","SO_Bordeaux"],
+        "pseudo":"Contributor","text":"RT @CaptainIncoming: Pendant ce temps là dans la belle ville de Bordeaux, France... #BGF #tbm #Bordeaux #Transformers  @SO_Bordeaux @Geek_F…"},
       {"id":"609971122802098868","type":"RT","category":"UNOFFICIAL","createdAt":"2017-05-28T18:02:23Z","feeling":0.15,"hashtags":["BGF","tbm","Bordeaux","Transformers"],
-    "tags":[],"mentions":
-      ["CaptainIncoming","SO_Bordeaux"],
-      "pseudo":"Contributor","text":"RT @CaptainIncoming: Pendant ce temps là dans la belle ville de Bordeaux, France... #BGF #tbm #Bordeaux #Transformers  @SO_Bordeaux @Geek_F…"}]
-  }`;
+        "tags":[],"mentions":
+        ["CaptainIncoming","SO_Bordeaux"],
+        "pseudo":"Contributor","text":"RT @CaptainIncoming: Pendant ce temps là dans la belle ville de Bordeaux, France... #BGF #tbm #Bordeaux #Transformers  @SO_Bordeaux @Geek_F…"}
+    ]}`;
 
   const mockResponseLimit3Total5: string = `{"total":5,"results":
-  [
-    {"id":"858509015580342968","type":"RT","category":"UNOFFICIAL","createdAt":"2017-05-29T17:24:35Z","feeling":0.81,"hashtags":["BGF","tbm","Bordeaux","Transformers"],
-      "tags":[],"mentions":
-      ["CaptainIncoming","SO_Bordeaux"],
-      "pseudo":"Contributor","text":"RT @CaptainIncoming: Pendant ce temps là dans la belle ville de Bordeaux, France... #BGF #tbm #Bordeaux #Transformers  @SO_Bordeaux @Geek_F…"},
-    {"id":"090796233730522968","type":"RT","category":"UNOFFICIAL","createdAt":"2017-05-29T16:12:52Z","feeling":0.01,"hashtags":["BGF","tbm","Bordeaux","Transformers"],
-      "tags":[],"mentions":
-      ["CaptainIncoming","SO_Bordeaux"],
-      "pseudo":"Contributor","text":"RT @CaptainIncoming: Pendant ce temps là dans la belle ville de Bordeaux, France... #BGF #tbm #Bordeaux #Transformers  @SO_Bordeaux @Geek_F…"},
-    {"id":"710410527750281968","type":"RT","category":"UNOFFICIAL","createdAt":"2017-05-29T13:22:05Z",
-      "feeling":0.66,"hashtags":["BGF","tbm","Bordeaux","Transformers"],
-      "tags":[],"mentions":
-      ["CaptainIncoming","SO_Bordeaux"],
-      "pseudo":"Contributor","text":"RT @CaptainIncoming: Pendant ce temps là dans la belle ville de Bordeaux, France... #BGF #tbm #Bordeaux #Transformers  @SO_Bordeaux @Geek_F…"}]
-    }`;
+    [
+      {"id":"858509015580342968","type":"RT","category":"UNOFFICIAL","createdAt":"2017-05-29T17:24:35Z","feeling":0.81,"hashtags":["BGF","tbm","Bordeaux","Transformers"],
+        "tags":[],"mentions":
+        ["CaptainIncoming","SO_Bordeaux"],
+        "pseudo":"Contributor","text":"RT @CaptainIncoming: Pendant ce temps là dans la belle ville de Bordeaux, France... #BGF #tbm #Bordeaux #Transformers  @SO_Bordeaux @Geek_F…"},
+      {"id":"090796233730522968","type":"RT","category":"UNOFFICIAL","createdAt":"2017-05-29T16:12:52Z","feeling":0.01,"hashtags":["BGF","tbm","Bordeaux","Transformers"],
+        "tags":[],"mentions":
+        ["CaptainIncoming","SO_Bordeaux"],
+        "pseudo":"Contributor","text":"RT @CaptainIncoming: Pendant ce temps là dans la belle ville de Bordeaux, France... #BGF #tbm #Bordeaux #Transformers  @SO_Bordeaux @Geek_F…"},
+      {"id":"710410527750281968","type":"RT","category":"UNOFFICIAL","createdAt":"2017-05-29T13:22:05Z",
+        "feeling":0.66,"hashtags":["BGF","tbm","Bordeaux","Transformers"],
+        "tags":[],"mentions":
+        ["CaptainIncoming","SO_Bordeaux"],
+        "pseudo":"Contributor","text":"RT @CaptainIncoming: Pendant ce temps là dans la belle ville de Bordeaux, France... #BGF #tbm #Bordeaux #Transformers  @SO_Bordeaux @Geek_F…"}
+    ]}`;
 
   const mockResponseLimit2Offset3Total5: string = `{"total":5,"results":
     [
-        {"id":"861531489144198868","type":"RT","category":"UNOFFICIAL","createdAt":"2017-05-28T18:07:17Z","feeling":0.29,"hashtags":["BGF","tbm","Bordeaux","Transformers"],
-      "tags":[],"mentions":
+      {"id":"861531489144198868","type":"RT","category":"UNOFFICIAL","createdAt":"2017-05-28T18:07:17Z","feeling":0.29,"hashtags":["BGF","tbm","Bordeaux","Transformers"],
+        "tags":[],"mentions":
         ["CaptainIncoming","SO_Bordeaux"],
         "pseudo":"Contributor","text":"RT @CaptainIncoming: Pendant ce temps là dans la belle ville de Bordeaux, France... #BGF #tbm #Bordeaux #Transformers  @SO_Bordeaux @Geek_F…"},
-        {"id":"609971122802098868","type":"RT","category":"UNOFFICIAL","createdAt":"2017-05-28T18:02:23Z","feeling":0.15,"hashtags":["BGF","tbm","Bordeaux","Transformers"],
-      "tags":[],"mentions":
+      {"id":"609971122802098868","type":"RT","category":"UNOFFICIAL","createdAt":"2017-05-28T18:02:23Z","feeling":0.15,"hashtags":["BGF","tbm","Bordeaux","Transformers"],
+        "tags":[],"mentions":
         ["CaptainIncoming","SO_Bordeaux"],
-        "pseudo":"Contributor","text":"RT @CaptainIncoming: Pendant ce temps là dans la belle ville de Bordeaux, France... #BGF #tbm #Bordeaux #Transformers  @SO_Bordeaux @Geek_F…"}]
-    }`;
+        "pseudo":"Contributor","text":"RT @CaptainIncoming: Pendant ce temps là dans la belle ville de Bordeaux, France... #BGF #tbm #Bordeaux #Transformers  @SO_Bordeaux @Geek_F…"}
+    ]}`;
 
   const mockResponseLimit1TimeFilteredTo3: string = `{"total":3,"results":
-      [
-        {"id":"858509015580342968","type":"RT","category":"UNOFFICIAL","createdAt":"2017-05-29T17:24:35Z","feeling":0.81,"hashtags":["BGF","tbm","Bordeaux","Transformers"],
-          "tags":[],"mentions":
-          ["CaptainIncoming","SO_Bordeaux"],
-          "pseudo":"Contributor","text":"RT @CaptainIncoming: Pendant ce temps là dans la belle ville de Bordeaux, France... #BGF #tbm #Bordeaux #Transformers  @SO_Bordeaux @Geek_F…"}
-        ]}`;
+    [
+      {"id":"858509015580342968","type":"RT","category":"UNOFFICIAL","createdAt":"2017-05-29T17:24:35Z","feeling":0.81,"hashtags":["BGF","tbm","Bordeaux","Transformers"],
+        "tags":[],"mentions":
+        ["CaptainIncoming","SO_Bordeaux"],
+        "pseudo":"Contributor","text":"RT @CaptainIncoming: Pendant ce temps là dans la belle ville de Bordeaux, France... #BGF #tbm #Bordeaux #Transformers  @SO_Bordeaux @Geek_F…"}
+    ]}`;
 
   const mockResponseLimit3TimeFilteredTo3: string = `{"total":3,"results":
     [
@@ -98,30 +98,30 @@ describe("Chart data getter for Tweets", () => {
         "feeling":0.66,"hashtags":["BGF","tbm","Bordeaux","Transformers"],
         "tags":[],"mentions":
         ["CaptainIncoming","SO_Bordeaux"],
-        "pseudo":"Contributor","text":"RT @CaptainIncoming: Pendant ce temps là dans la belle ville de Bordeaux, France... #BGF #tbm #Bordeaux #Transformers  @SO_Bordeaux @Geek_F…"}]
-      }`;
+        "pseudo":"Contributor","text":"RT @CaptainIncoming: Pendant ce temps là dans la belle ville de Bordeaux, France... #BGF #tbm #Bordeaux #Transformers  @SO_Bordeaux @Geek_F…"}
+    ]}`;
 
   const mockResponseLimit1TimeFilteredTo2: string = `{"total":2,"results":
-  [
+    [
       {"id":"861531489144198868","type":"RT","category":"UNOFFICIAL","createdAt":"2017-05-28T18:07:17Z","feeling":0.29,"hashtags":["BGF","tbm","Bordeaux","Transformers"],
-    "tags":[],"mentions":
-      ["CaptainIncoming","SO_Bordeaux"],
-      "pseudo":"Contributor","text":"RT @CaptainIncoming: Pendant ce temps là dans la belle ville de Bordeaux, France... #BGF #tbm #Bordeaux #Transformers  @SO_Bordeaux @Geek_F…"},
-  ]}`;
+        "tags":[],"mentions":
+        ["CaptainIncoming","SO_Bordeaux"],
+        "pseudo":"Contributor","text":"RT @CaptainIncoming: Pendant ce temps là dans la belle ville de Bordeaux, France... #BGF #tbm #Bordeaux #Transformers  @SO_Bordeaux @Geek_F…"}
+    ]}`;
 
   const mockResponseLimit2TimeFilteredTo2: string = `{"total":2,"results":
-  [
+    [
       {"id":"861531489144198868","type":"RT","category":"UNOFFICIAL","createdAt":"2017-05-28T18:07:17Z","feeling":0.29,"hashtags":["BGF","tbm","Bordeaux","Transformers"],
-    "tags":[],"mentions":
-      ["CaptainIncoming","SO_Bordeaux"],
-      "pseudo":"Contributor","text":"RT @CaptainIncoming: Pendant ce temps là dans la belle ville de Bordeaux, France... #BGF #tbm #Bordeaux #Transformers  @SO_Bordeaux @Geek_F…"},
+        "tags":[],"mentions":
+        ["CaptainIncoming","SO_Bordeaux"],
+        "pseudo":"Contributor","text":"RT @CaptainIncoming: Pendant ce temps là dans la belle ville de Bordeaux, France... #BGF #tbm #Bordeaux #Transformers  @SO_Bordeaux @Geek_F…"},
       {"id":"609971122802098868","type":"RT","category":"UNOFFICIAL","createdAt":"2017-05-28T18:02:23Z","feeling":0.15,"hashtags":["BGF","tbm","Bordeaux","Transformers"],
-    "tags":[],"mentions":
-      ["CaptainIncoming","SO_Bordeaux"],
-      "pseudo":"Contributor","text":"RT @CaptainIncoming: Pendant ce temps là dans la belle ville de Bordeaux, France... #BGF #tbm #Bordeaux #Transformers  @SO_Bordeaux @Geek_F…"}]
-  }`;
+        "tags":[],"mentions":
+        ["CaptainIncoming","SO_Bordeaux"],
+        "pseudo":"Contributor","text":"RT @CaptainIncoming: Pendant ce temps là dans la belle ville de Bordeaux, France... #BGF #tbm #Bordeaux #Transformers  @SO_Bordeaux @Geek_F…"}
+    ]}`;
 
-  const mockResponseLimit2TimeFilteredTo3: string = `{"total":2,"results":
+  const mockResponseLimit2TimeFilteredTo3: string = `{"total":5,"results":
     [
       {"id":"858509015580342968","type":"RT","category":"UNOFFICIAL","createdAt":"2017-05-29T17:24:35Z","feeling":0.81,"hashtags":["BGF","tbm","Bordeaux","Transformers"],
         "tags":[],"mentions":
@@ -130,17 +130,17 @@ describe("Chart data getter for Tweets", () => {
       {"id":"090796233730522968","type":"RT","category":"UNOFFICIAL","createdAt":"2017-05-29T16:12:52Z","feeling":0.01,"hashtags":["BGF","tbm","Bordeaux","Transformers"],
         "tags":[],"mentions":
         ["CaptainIncoming","SO_Bordeaux"],
-        "pseudo":"Contributor","text":"RT @CaptainIncoming: Pendant ce temps là dans la belle ville de Bordeaux, France... #BGF #tbm #Bordeaux #Transformers  @SO_Bordeaux @Geek_F…"},
-      }`;
+        "pseudo":"Contributor","text":"RT @CaptainIncoming: Pendant ce temps là dans la belle ville de Bordeaux, France... #BGF #tbm #Bordeaux #Transformers  @SO_Bordeaux @Geek_F…"}
+    ]}`;
 
-  const mockResponseLimit1Offset2TimeFilteredTo3: string = `{"total":1,"results":
+  const mockResponseLimit1Offset2TimeFilteredTo3: string = `{"total":3,"results":
     [
       {"id":"710410527750281968","type":"RT","category":"UNOFFICIAL","createdAt":"2017-05-29T13:22:05Z",
         "feeling":0.66,"hashtags":["BGF","tbm","Bordeaux","Transformers"],
         "tags":[],"mentions":
         ["CaptainIncoming","SO_Bordeaux"],
-        "pseudo":"Contributor","text":"RT @CaptainIncoming: Pendant ce temps là dans la belle ville de Bordeaux, France... #BGF #tbm #Bordeaux #Transformers  @SO_Bordeaux @Geek_F…"}]
-      }`;
+        "pseudo":"Contributor","text":"RT @CaptainIncoming: Pendant ce temps là dans la belle ville de Bordeaux, France... #BGF #tbm #Bordeaux #Transformers  @SO_Bordeaux @Geek_F…"}
+    ]}`;
 
   // mockRequest declaration
 
@@ -196,13 +196,13 @@ describe("Chart data getter for Tweets", () => {
   mustParams = new Map<string, string[]>();
   mustParams.set("limit", ["1"]);
   mustParams.set("offset", ["0"]);
-  mustParams.set("dates", [timePeriodFilter5.toUrlString()]);
+  mustParams.set("dates", [timePeriodFilter2.toUrlString()]);
   const mockRequestLimit1TimeFilteredTo2: RequestForm = new RequestForm("/api/tweets/", mustParams);
 
   mustParams = new Map<string, string[]>();
   mustParams.set("limit", ["2"]);
   mustParams.set("offset", ["0"]);
-  mustParams.set("dates", [timePeriodFilter5.toUrlString()]);
+  mustParams.set("dates", [timePeriodFilter2.toUrlString()]);
   const mockRequestLimit2TimeFilteredTo2: RequestForm = new RequestForm("/api/tweets/", mustParams);
 
   const timePeriodFilter3bis: TimePeriod = new TimePeriod(new Date("2017-05-29T05:43:29.000Z"), new Date("2017-05-29T17:24:35Z"));
@@ -237,7 +237,7 @@ describe("Chart data getter for Tweets", () => {
 
     HttpServiseMoq
       .setup((me) => me.getRequestData(TypeMoq.It.isValue(mockRequestLimit5)))
-      .returns(() => Promise.resolve(mockResponseLimit5));
+      .returns(() => Promise.resolve(mockResponseTotal5));
 
     tweetDataGetter = new TweetsDataGetter(HttpServiseMoq.object, configurationService);
     tweetDataGetter.getRawData();
@@ -259,12 +259,12 @@ describe("Chart data getter for Tweets", () => {
       .returns(() => Promise.resolve(mockResponseLimit1Total5));
     HttpServiseMoq
       .setup((me) => me.getRequestData(TypeMoq.It.isValue(mockRequestLimit5)))
-      .returns(() => Promise.resolve(mockResponseLimit5));
+      .returns(() => Promise.resolve(mockResponseTotal5));
     tweetDataGetter = new TweetsDataGetter(HttpServiseMoq.object, configurationService);
     tweetDataGetter.getRawData()
       .then((answer: TweetModel[]) => returned = answer);
     tick();
-    const expected = JSON.parse(mockResponseLimit5)["results"] as TweetModel[];
+    const expected = JSON.parse(mockResponseTotal5)["results"] as TweetModel[];
     expect(JSON.stringify(returned) === JSON.stringify(expected)).toBe(true);
   }));
 
@@ -284,7 +284,7 @@ describe("Chart data getter for Tweets", () => {
     tweetDataGetter.getRawData()
       .then((answer: TweetModel[]) => returned = answer);
     tick();
-    const expected = JSON.parse(mockResponseLimit5)["results"] as TweetModel[];
+    const expected = JSON.parse(mockResponseTotal5)["results"] as TweetModel[];
     expect(JSON.stringify(returned) === JSON.stringify(expected)).toBe(true);
   }));
 
@@ -304,12 +304,10 @@ describe("Chart data getter for Tweets", () => {
     expect(JSON.stringify(returned) === JSON.stringify(expected)).toBe(true);
   }));
 
-  it(".getRawData do the 6 requests needed in case of data amount higher than elasticsearch limit and one sub request is higher of sub request limit", fakeAsync(() => {
+  it(".getRawData with specific time period do the 6 requests needed in case of data amount higher than elasticsearch limit and one sub request is higher of sub request limit", fakeAsync(() => {
+    console.log("===================================");
     configurationService.chartConf.ELASTIC_LIMIT = 3;
     configurationService.chartConf.SUB_REQUEST_LIMIT = 2;
-    const middle: string = "2017-05-29T05:43:29.000Z";
-    // const test: TimePeriod = new TimePeriod(new Date("2017-05-29T17:24:35Z"), new Date("2017-05-28T18:02:23Z"));
-    // console.log(test.splitPeriod()[0].toUrlString());
     HttpServiseMoq
       .setup((me) => me.getRequestData(TypeMoq.It.isValue(mockRequestLimit1TimeFilteredTo5)))
       .returns(() => Promise.resolve(mockResponseLimit1Total5));
@@ -330,7 +328,8 @@ describe("Chart data getter for Tweets", () => {
       .returns(() => Promise.resolve(mockResponseLimit1Offset2TimeFilteredTo3));
 
     tweetDataGetter = new TweetsDataGetter(HttpServiseMoq.object, configurationService);
-    tweetDataGetter.getRawData();
+    const timePeriod: TimePeriod = new TimePeriod(new Date("2017-05-29T17:24:35Z"), new Date("2017-05-28T18:02:23Z"));
+    tweetDataGetter.getRawData(timePeriod);
     tick();
     const requestList: RequestForm[] = [
       mockRequestLimit1TimeFilteredTo5,
