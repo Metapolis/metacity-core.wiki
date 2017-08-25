@@ -33,4 +33,15 @@ export class TimePeriod {
   public toUrlString(): string {
     return this.firstDate.toISOString() + "|" + this.lastDate.toISOString();
   }
+
+  public splitPeriod(): TimePeriod[] {
+    // console.log(this.firstDate.toISOString());
+    // console.log(this.firstDate);
+    const two = 2; // for my loving linter
+    const middleDate: Date = new Date((this.firstDate.getTime() + this.lastDate.getTime()) / two);
+    // console.log(middleDate.toISOString());
+    // console.log([new TimePeriod(this.firstDate, middleDate), new TimePeriod(middleDate, this.lastDate)]);
+    // console.log(this.firstDate.toISOString());
+    return [new TimePeriod(this.firstDate, middleDate), new TimePeriod(middleDate, this.lastDate)];
+  }
 }

@@ -29,5 +29,16 @@ describe("Test time-period", () => {
     expect(timePeriod.toUrlString()).toBe(expected);
     expect(timePeriodInverted.toUrlString()).toBe(expected);
   });
+  it(".splitPeriod return 2 new period of half time ", () => {
+    const i = 0;
+    const timePeriod = new TimePeriod(first, last);
+    const middle: Date = new Date("2017-07-31T08:00:00Z");
+    const firstToMiddle: TimePeriod = new TimePeriod(first, middle);
+    const middleToLast: TimePeriod = new TimePeriod(middle, last);
+    const expected: TimePeriod[] = [firstToMiddle, middleToLast];
+    timePeriod.splitPeriod().forEach((item, index) => {
+      expect(item.toUrlString()).toBe(expected[index].toUrlString());
+    });
 
+  });
 });
