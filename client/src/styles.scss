@@ -16,7 +16,6 @@
 
 html {
   overflow-y: scroll;
-  // min-height: 100vh;
 }
 
 app-root {
@@ -25,6 +24,7 @@ app-root {
 
 #content {
   flex: 1;
+  min-height: 100vh;
   .container {
     margin-top: 45px;
     margin-bottom: 45px;
