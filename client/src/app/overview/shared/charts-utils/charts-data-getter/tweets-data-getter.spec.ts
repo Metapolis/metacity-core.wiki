@@ -76,7 +76,7 @@ describe("Chart data getter for Tweets", () => {
         "pseudo":"Contributor","text":"RT @CaptainIncoming: Pendant ce temps là dans la belle ville de Bordeaux, France... #BGF #tbm #Bordeaux #Transformers  @SO_Bordeaux @Geek_F…"}]
     }`;
 
-  const mockResponseLimit1TimeFiltered: string = `{"total":3,"results":
+  const mockResponseLimit1TimeFilteredTo3: string = `{"total":3,"results":
       [
         {"id":"858509015580342968","type":"RT","category":"UNOFFICIAL","createdAt":"2017-05-29T17:24:35Z","feeling":0.81,"hashtags":["BGF","tbm","Bordeaux","Transformers"],
           "tags":[],"mentions":
@@ -84,7 +84,7 @@ describe("Chart data getter for Tweets", () => {
           "pseudo":"Contributor","text":"RT @CaptainIncoming: Pendant ce temps là dans la belle ville de Bordeaux, France... #BGF #tbm #Bordeaux #Transformers  @SO_Bordeaux @Geek_F…"}
         ]}`;
 
-  const mockResponseLimit3TimeFiltered: string = `{"total":3,"results":
+  const mockResponseLimit3TimeFilteredTo3: string = `{"total":3,"results":
     [
       {"id":"858509015580342968","type":"RT","category":"UNOFFICIAL","createdAt":"2017-05-29T17:24:35Z","feeling":0.81,"hashtags":["BGF","tbm","Bordeaux","Transformers"],
         "tags":[],"mentions":
@@ -94,6 +94,47 @@ describe("Chart data getter for Tweets", () => {
         "tags":[],"mentions":
         ["CaptainIncoming","SO_Bordeaux"],
         "pseudo":"Contributor","text":"RT @CaptainIncoming: Pendant ce temps là dans la belle ville de Bordeaux, France... #BGF #tbm #Bordeaux #Transformers  @SO_Bordeaux @Geek_F…"},
+      {"id":"710410527750281968","type":"RT","category":"UNOFFICIAL","createdAt":"2017-05-29T13:22:05Z",
+        "feeling":0.66,"hashtags":["BGF","tbm","Bordeaux","Transformers"],
+        "tags":[],"mentions":
+        ["CaptainIncoming","SO_Bordeaux"],
+        "pseudo":"Contributor","text":"RT @CaptainIncoming: Pendant ce temps là dans la belle ville de Bordeaux, France... #BGF #tbm #Bordeaux #Transformers  @SO_Bordeaux @Geek_F…"}]
+      }`;
+
+  const mockResponseLimit1TimeFilteredTo2: string = `{"total":2,"results":
+  [
+      {"id":"861531489144198868","type":"RT","category":"UNOFFICIAL","createdAt":"2017-05-28T18:07:17Z","feeling":0.29,"hashtags":["BGF","tbm","Bordeaux","Transformers"],
+    "tags":[],"mentions":
+      ["CaptainIncoming","SO_Bordeaux"],
+      "pseudo":"Contributor","text":"RT @CaptainIncoming: Pendant ce temps là dans la belle ville de Bordeaux, France... #BGF #tbm #Bordeaux #Transformers  @SO_Bordeaux @Geek_F…"},
+  ]}`;
+
+  const mockResponseLimit2TimeFilteredTo2: string = `{"total":2,"results":
+  [
+      {"id":"861531489144198868","type":"RT","category":"UNOFFICIAL","createdAt":"2017-05-28T18:07:17Z","feeling":0.29,"hashtags":["BGF","tbm","Bordeaux","Transformers"],
+    "tags":[],"mentions":
+      ["CaptainIncoming","SO_Bordeaux"],
+      "pseudo":"Contributor","text":"RT @CaptainIncoming: Pendant ce temps là dans la belle ville de Bordeaux, France... #BGF #tbm #Bordeaux #Transformers  @SO_Bordeaux @Geek_F…"},
+      {"id":"609971122802098868","type":"RT","category":"UNOFFICIAL","createdAt":"2017-05-28T18:02:23Z","feeling":0.15,"hashtags":["BGF","tbm","Bordeaux","Transformers"],
+    "tags":[],"mentions":
+      ["CaptainIncoming","SO_Bordeaux"],
+      "pseudo":"Contributor","text":"RT @CaptainIncoming: Pendant ce temps là dans la belle ville de Bordeaux, France... #BGF #tbm #Bordeaux #Transformers  @SO_Bordeaux @Geek_F…"}]
+  }`;
+
+  const mockResponseLimit2TimeFilteredTo3: string = `{"total":2,"results":
+    [
+      {"id":"858509015580342968","type":"RT","category":"UNOFFICIAL","createdAt":"2017-05-29T17:24:35Z","feeling":0.81,"hashtags":["BGF","tbm","Bordeaux","Transformers"],
+        "tags":[],"mentions":
+        ["CaptainIncoming","SO_Bordeaux"],
+        "pseudo":"Contributor","text":"RT @CaptainIncoming: Pendant ce temps là dans la belle ville de Bordeaux, France... #BGF #tbm #Bordeaux #Transformers  @SO_Bordeaux @Geek_F…"},
+      {"id":"090796233730522968","type":"RT","category":"UNOFFICIAL","createdAt":"2017-05-29T16:12:52Z","feeling":0.01,"hashtags":["BGF","tbm","Bordeaux","Transformers"],
+        "tags":[],"mentions":
+        ["CaptainIncoming","SO_Bordeaux"],
+        "pseudo":"Contributor","text":"RT @CaptainIncoming: Pendant ce temps là dans la belle ville de Bordeaux, France... #BGF #tbm #Bordeaux #Transformers  @SO_Bordeaux @Geek_F…"},
+      }`;
+
+  const mockResponseLimit1Offset2TimeFilteredTo3: string = `{"total":1,"results":
+    [
       {"id":"710410527750281968","type":"RT","category":"UNOFFICIAL","createdAt":"2017-05-29T13:22:05Z",
         "feeling":0.66,"hashtags":["BGF","tbm","Bordeaux","Transformers"],
         "tags":[],"mentions":
@@ -131,18 +172,57 @@ describe("Chart data getter for Tweets", () => {
   mustParams.set("offset", ["3"]);
   const mockRequestLimit2Offset3: RequestForm = new RequestForm("/api/tweets/", mustParams);
 
-  const timePeriodFilter: TimePeriod = new TimePeriod(new Date("2017-05-29T17:24:35Z"), new Date("2017-05-29T13:22:05Z"));
+  const timePeriodFilter3: TimePeriod = new TimePeriod(new Date("2017-05-29T13:22:05Z"), new Date("2017-05-29T17:24:35Z"));
   mustParams = new Map<string, string[]>();
   mustParams.set("limit", ["1"]);
   mustParams.set("offset", ["0"]);
-  mustParams.set("dates", [timePeriodFilter.toUrlString()]);
-  const mockRequestLimit1TimeFiltered: RequestForm = new RequestForm("/api/tweets/", mustParams);
+  mustParams.set("dates", [timePeriodFilter3.toUrlString()]);
+  const mockRequestLimit1TimeFilteredTo3: RequestForm = new RequestForm("/api/tweets/", mustParams);
 
   mustParams = new Map<string, string[]>();
   mustParams.set("limit", ["3"]);
   mustParams.set("offset", ["0"]);
-  mustParams.set("dates", [timePeriodFilter.toUrlString()]);
+  mustParams.set("dates", [timePeriodFilter3.toUrlString()]);
   const mockRequestLimit3TimeFiltered: RequestForm = new RequestForm("/api/tweets/", mustParams);
+
+  const timePeriodFilter5: TimePeriod = new TimePeriod(new Date("2017-05-28T18:02:23Z"), new Date("2017-05-29T17:24:35Z"));
+  mustParams = new Map<string, string[]>();
+  mustParams.set("limit", ["1"]);
+  mustParams.set("offset", ["0"]);
+  mustParams.set("dates", [timePeriodFilter5.toUrlString()]);
+  const mockRequestLimit1TimeFilteredTo5: RequestForm = new RequestForm("/api/tweets/", mustParams);
+
+  const timePeriodFilter2: TimePeriod = new TimePeriod(new Date("2017-05-28T18:02:23Z"), new Date("2017-05-29T05:43:29.000Z"));
+  mustParams = new Map<string, string[]>();
+  mustParams.set("limit", ["1"]);
+  mustParams.set("offset", ["0"]);
+  mustParams.set("dates", [timePeriodFilter5.toUrlString()]);
+  const mockRequestLimit1TimeFilteredTo2: RequestForm = new RequestForm("/api/tweets/", mustParams);
+
+  mustParams = new Map<string, string[]>();
+  mustParams.set("limit", ["2"]);
+  mustParams.set("offset", ["0"]);
+  mustParams.set("dates", [timePeriodFilter5.toUrlString()]);
+  const mockRequestLimit2TimeFilteredTo2: RequestForm = new RequestForm("/api/tweets/", mustParams);
+
+  const timePeriodFilter3bis: TimePeriod = new TimePeriod(new Date("2017-05-29T05:43:29.000Z"), new Date("2017-05-29T17:24:35Z"));
+  mustParams = new Map<string, string[]>();
+  mustParams.set("limit", ["1"]);
+  mustParams.set("offset", ["0"]);
+  mustParams.set("dates", [timePeriodFilter3bis.toUrlString()]);
+  const mockRequestLimit1TimeFilteredTo3bis: RequestForm = new RequestForm("/api/tweets/", mustParams);
+
+  mustParams = new Map<string, string[]>();
+  mustParams.set("limit", ["2"]);
+  mustParams.set("offset", ["0"]);
+  mustParams.set("dates", [timePeriodFilter3bis.toUrlString()]);
+  const mockRequestLimit2TimeFilteredTo3bis: RequestForm = new RequestForm("/api/tweets/", mustParams);
+
+  mustParams = new Map<string, string[]>();
+  mustParams.set("limit", ["1"]);
+  mustParams.set("offset", ["2"]);
+  mustParams.set("dates", [timePeriodFilter3bis.toUrlString()]);
+  const mockRequestLimit1Offest2TimeFilteredTo3bis: RequestForm = new RequestForm("/api/tweets/", mustParams);
 
   const HttpServiseMoq: TypeMoq.IMock<HttpRequestService> = TypeMoq.Mock.ofType<HttpRequestService>();
   beforeEach(() => {
@@ -211,18 +291,64 @@ describe("Chart data getter for Tweets", () => {
   it("getRawData filters the tweet list by most recent date", fakeAsync(() => {
     let returned: TweetModel[];
     HttpServiseMoq
-      .setup((me) => me.getRequestData(TypeMoq.It.isValue(mockRequestLimit1TimeFiltered)))
-      .returns(() => Promise.resolve(mockResponseLimit1TimeFiltered));
+      .setup((me) => me.getRequestData(TypeMoq.It.isValue(mockRequestLimit1TimeFilteredTo3)))
+      .returns(() => Promise.resolve(mockResponseLimit1TimeFilteredTo3));
     HttpServiseMoq
       .setup((me) => me.getRequestData(TypeMoq.It.isValue(mockRequestLimit3TimeFiltered)))
-      .returns(() => Promise.resolve(mockResponseLimit3TimeFiltered));
+      .returns(() => Promise.resolve(mockResponseLimit3TimeFilteredTo3));
     const tweetsDataGetter = new TweetsDataGetter(HttpServiseMoq.object, configurationService);
-    tweetDataGetter.getRawData(timePeriodFilter)
+    tweetDataGetter.getRawData(timePeriodFilter3)
       .then((answer: TweetModel[]) => returned = answer);
     tick();
-    const expected = JSON.parse(mockResponseLimit3TimeFiltered)["results"] as TweetModel[];
+    const expected = JSON.parse(mockResponseLimit3TimeFilteredTo3)["results"] as TweetModel[];
     expect(JSON.stringify(returned) === JSON.stringify(expected)).toBe(true);
   }));
+
+  it(".getRawData do the 6 requests needed in case of data amount higher than elasticsearch limit and one sub request is higher of sub request limit", fakeAsync(() => {
+    configurationService.chartConf.ELASTIC_LIMIT = 3;
+    configurationService.chartConf.SUB_REQUEST_LIMIT = 2;
+    const middle: string = "2017-05-29T05:43:29.000Z";
+    // const test: TimePeriod = new TimePeriod(new Date("2017-05-29T17:24:35Z"), new Date("2017-05-28T18:02:23Z"));
+    // console.log(test.splitPeriod()[0].toUrlString());
+    HttpServiseMoq
+      .setup((me) => me.getRequestData(TypeMoq.It.isValue(mockRequestLimit1TimeFilteredTo5)))
+      .returns(() => Promise.resolve(mockResponseLimit1Total5));
+    HttpServiseMoq
+      .setup((me) => me.getRequestData(TypeMoq.It.isValue(mockRequestLimit1TimeFilteredTo2)))
+      .returns(() => Promise.resolve(mockResponseLimit1TimeFilteredTo2));
+    HttpServiseMoq
+      .setup((me) => me.getRequestData(TypeMoq.It.isValue(mockRequestLimit1TimeFilteredTo3bis)))
+      .returns(() => Promise.resolve(mockResponseLimit1TimeFilteredTo3));
+    HttpServiseMoq
+      .setup((me) => me.getRequestData(TypeMoq.It.isValue(mockRequestLimit2TimeFilteredTo2)))
+      .returns(() => Promise.resolve(mockResponseLimit2TimeFilteredTo2));
+    HttpServiseMoq
+      .setup((me) => me.getRequestData(TypeMoq.It.isValue(mockRequestLimit2TimeFilteredTo3bis)))
+      .returns(() => Promise.resolve(mockResponseLimit2TimeFilteredTo3));
+    HttpServiseMoq
+      .setup((me) => me.getRequestData(TypeMoq.It.isValue(mockRequestLimit1Offest2TimeFilteredTo3bis)))
+      .returns(() => Promise.resolve(mockResponseLimit1Offset2TimeFilteredTo3));
+
+    tweetDataGetter = new TweetsDataGetter(HttpServiseMoq.object, configurationService);
+    tweetDataGetter.getRawData();
+    tick();
+    const requestList: RequestForm[] = [
+      mockRequestLimit1TimeFilteredTo5,
+      mockRequestLimit1TimeFilteredTo2,
+      mockRequestLimit1TimeFilteredTo3bis,
+      mockRequestLimit2TimeFilteredTo2,
+      mockRequestLimit2TimeFilteredTo3bis,
+      mockRequestLimit1Offest2TimeFilteredTo3bis
+    ];
+    for (const request of requestList) {
+      HttpServiseMoq.verify(
+        (me) => me.getRequestData(TypeMoq.It.isValue(request)),
+        TypeMoq.Times.once()
+      );
+    }
+
+  }));
+
   //
   // it("getRawData get the right data as tweet-model list when the answer is greater than elasticsearch limit", fakeAsync(() => {
   //   let returned: TweetModel[];
