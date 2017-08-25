@@ -36,9 +36,6 @@ describe("Test time-period", () => {
     const firstToMiddle: TimePeriod = new TimePeriod(first, middle);
     const middleToLast: TimePeriod = new TimePeriod(middle, last);
     const expected: TimePeriod[] = [firstToMiddle, middleToLast];
-    timePeriod.splitPeriod().forEach((item, index) => {
-      expect(item.toUrlString()).toBe(expected[index].toUrlString());
-    });
-
+    expect(expected).toEqual(timePeriod.splitPeriod());
   });
 });

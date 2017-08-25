@@ -25,16 +25,16 @@ export class TweetsDataGetter {
    * @return {Promise<TweetModel[]>} A list of tweet model
    */
   public getRawData(timePeriod?: TimePeriod): Promise<TweetModel[]> {
-    console.log("===================================");
     // This request will ask for the number of results and then download it
     return Promise.resolve(this.httpRequestService.getRequestData(this.getRequest(1, 0, timePeriod))
       .then((answerCountRequest: string) => {
         let totalLeft = <number>JSON.parse(answerCountRequest)["total"]; // Get total result available for this request
         const limitList: number[] = [];
 
+        let countRequest: number = 0; // Count finished requests
         const requestDone = new Subject<number>(); // communication pipe to see if the number request done match the total requests expected
         let toBeReturned: TweetModel[] = [];
-        const totalRequest: number = Math.ceil(totalLeft / this.configurationService.chartConf.SUB_REQUEST_LIMIT); // Count the number of request needed to gather the data
+        let totalRequest: number = Math.ceil(totalLeft / this.configurationService.chartConf.SUB_REQUEST_LIMIT); // Count the number of request needed to gather the data
         /**
          * watch request done and check if number of request done match total requests expected
          * @return {Promise<number>} Return final number of request done
@@ -45,12 +45,18 @@ export class TweetsDataGetter {
           .first() // Take the first and only result (see filter)
           .toPromise(); // transform it into a promise
         if (totalLeft > this.configurationService.chartConf.ELASTIC_LIMIT) {
-          console.log("++++++++++++++++++++++++++++++++++++++++++++");
+          totalRequest = timePeriod.splitPeriod().length;
           for (const splitedPeriod of timePeriod.splitPeriod()) {
-            console.log(splitedPeriod.toUrlString());
-            this.getRawData(splitedPeriod);
+            this.getRawData(splitedPeriod)
+              .then((answerDataRequest) => {
+                toBeReturned = toBeReturned.concat(answerDataRequest);
+                // Inform that this request ended
+                requestDone.next(++countRequest);
+              }
+              );
           }
-          return;
+          return finalSignal
+            .then((signal) => toBeReturned);
         }
         // store the differents limit needed for the requests
         while (totalLeft > this.configurationService.chartConf.SUB_REQUEST_LIMIT) {
@@ -58,13 +64,9 @@ export class TweetsDataGetter {
           totalLeft -= this.configurationService.chartConf.SUB_REQUEST_LIMIT;
         }
         limitList.push(totalLeft);
-
-        let countRequest: number = 0; // Count finished requests
         let offset: number = 0;
         // take all the limit and send the request with it
         for (const limit of limitList) {
-          // console.log(limit + "   " + offset + "   " + timePeriod.toUrlString());
-          // console.log(this.getRequest(limit, offset, timePeriod));
           // launch request
           this.httpRequestService.getRequestData(this.getRequest(limit, offset, timePeriod))
             .then((answerDataRequest) => {

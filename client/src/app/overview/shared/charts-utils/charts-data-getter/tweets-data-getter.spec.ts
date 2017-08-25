@@ -265,7 +265,7 @@ describe("Chart data getter for Tweets", () => {
       .then((answer: TweetModel[]) => returned = answer);
     tick();
     const expected = JSON.parse(mockResponseTotal5)["results"] as TweetModel[];
-    expect(JSON.stringify(returned) === JSON.stringify(expected)).toBe(true);
+    expect(returned).toEqual(expected);
   }));
 
   it("getRawData get the right data as tweet-model list when the answer is greater than my page limit", fakeAsync(() => {
@@ -285,7 +285,7 @@ describe("Chart data getter for Tweets", () => {
       .then((answer: TweetModel[]) => returned = answer);
     tick();
     const expected = JSON.parse(mockResponseTotal5)["results"] as TweetModel[];
-    expect(JSON.stringify(returned) === JSON.stringify(expected)).toBe(true);
+    expect(returned).toEqual(expected);
   }));
 
   it("getRawData filters the tweet list by most recent date", fakeAsync(() => {
@@ -305,7 +305,6 @@ describe("Chart data getter for Tweets", () => {
   }));
 
   it(".getRawData with specific time period do the 6 requests needed in case of data amount higher than elasticsearch limit and one sub request is higher of sub request limit", fakeAsync(() => {
-    console.log("===================================");
     configurationService.chartConf.ELASTIC_LIMIT = 3;
     configurationService.chartConf.SUB_REQUEST_LIMIT = 2;
     HttpServiseMoq
@@ -348,17 +347,41 @@ describe("Chart data getter for Tweets", () => {
 
   }));
 
-  //
-  // it("getRawData get the right data as tweet-model list when the answer is greater than elasticsearch limit", fakeAsync(() => {
-  //   let returned: TweetModel[];
-  //   configurationService.chartConf.ELASTIC_LIMIT = 3;
-  //   configurationService.chartConf.SUB_REQUEST_LIMIT = 2;
-  //   HttpServiseMoq
-  //     .setup((me) => me.getRequestData(TypeMoq.It.isValue(mockRequestLimit1)))
-  //     .returns(() => Promise.resolve(mockResponseLimit1Total5));
-  //   HttpServiseMoq
-  //     .setup((me) => me.getRequestData(TypeMoq.It.isValue(mockRequestLimit3)))
-  //     .returns(() => Promise.resolve(mockResponseLimit3Total5));
-  //
-  // }));
+  it("getRawData get the right data as tweet-model list when the answer is greater than elasticsearch limit", fakeAsync(() => {
+    let returned: TweetModel[];
+    configurationService.chartConf.ELASTIC_LIMIT = 3;
+    configurationService.chartConf.SUB_REQUEST_LIMIT = 2;
+    HttpServiseMoq
+      .setup((me) => me.getRequestData(TypeMoq.It.isValue(mockRequestLimit1TimeFilteredTo5)))
+      .returns(() => Promise.resolve(mockResponseLimit1Total5));
+    HttpServiseMoq
+      .setup((me) => me.getRequestData(TypeMoq.It.isValue(mockRequestLimit1TimeFilteredTo2)))
+      .returns(() => Promise.resolve(mockResponseLimit1TimeFilteredTo2));
+    HttpServiseMoq
+      .setup((me) => me.getRequestData(TypeMoq.It.isValue(mockRequestLimit1TimeFilteredTo3bis)))
+      .returns(() => Promise.resolve(mockResponseLimit1TimeFilteredTo3));
+    HttpServiseMoq
+      .setup((me) => me.getRequestData(TypeMoq.It.isValue(mockRequestLimit2TimeFilteredTo2)))
+      .returns(() => Promise.resolve(mockResponseLimit2TimeFilteredTo2));
+    HttpServiseMoq
+      .setup((me) => me.getRequestData(TypeMoq.It.isValue(mockRequestLimit2TimeFilteredTo3bis)))
+      .returns(() => Promise.resolve(mockResponseLimit2TimeFilteredTo3));
+    HttpServiseMoq
+      .setup((me) => me.getRequestData(TypeMoq.It.isValue(mockRequestLimit1Offest2TimeFilteredTo3bis)))
+      .returns(() => Promise.resolve(mockResponseLimit1Offset2TimeFilteredTo3));
+
+    tweetDataGetter = new TweetsDataGetter(HttpServiseMoq.object, configurationService);
+    const timePeriod: TimePeriod = new TimePeriod(new Date("2017-05-29T17:24:35Z"), new Date("2017-05-28T18:02:23Z"));
+    tweetDataGetter.getRawData(timePeriod)
+      .then((result: TweetModel[]) => returned = result);
+    tick();
+    const expected: TweetModel[] = JSON.parse(mockResponseTotal5)["results"] as TweetModel[];
+    function compare(sortedA: TweetModel, sortedB: TweetModel) {
+      if (sortedA.id > sortedB.id) {
+        return -1;
+      }
+      return 1;
+    }
+    expect(returned.sort(compare)).toEqual(expected.sort(compare));
+  }));
 });
