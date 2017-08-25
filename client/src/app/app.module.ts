@@ -2,6 +2,7 @@
 import { NgModule } from "@angular/core";
 import { BsDropdownModule } from "ngx-bootstrap/dropdown";
 import { BrowserModule } from "@angular/platform-browser";
+import { BrowserAnimationsModule } from "@angular/platform-browser/animations";
 import { FormsModule } from "@angular/forms";
 import { HttpClient, HttpClientModule, HTTP_INTERCEPTORS } from "@angular/common/http";
 import { HttpModule } from "@angular/http";
@@ -36,6 +37,7 @@ import { LocationService } from "./shared/location.service";
 import { AssetService } from "./shared/asset.service";
 import { HttpRequestService } from "./shared/http-request.service";
 import { ConfigurationService } from "./shared/configuration.service";
+
 // AoT requires an exported function for factories
 export function HttpLoaderFactory(httpClient: HttpClient) {
     return new TranslateHttpLoader(httpClient);
@@ -44,6 +46,7 @@ export function HttpLoaderFactory(httpClient: HttpClient) {
 @NgModule({
   imports: [
     BrowserModule,
+    BrowserAnimationsModule,
     BsDropdownModule.forRoot(),
     AppRoutingModule,
     FormsModule,

@@ -7,6 +7,9 @@ import { HomeComponent } from "./home/home.component";
 import { LoginComponent } from "./login/login.component";
 import { RegisterComponent } from "./register/register.component";
 import { CatalogComponent } from "./catalog/catalog.component";
+import { DbaccidentComponent } from "./dashboard/dbaccident/dbaccident.component";
+import { DbelectionComponent } from "./dashboard/dbelection/dbelection.component";
+import { DbtweetComponent } from "./dashboard/dbtweet/dbtweet.component";
 
 const routes: Routes = [
   // Redirect root to home
@@ -15,12 +18,15 @@ const routes: Routes = [
   // Real pages
   {path: "catalog", component: CatalogComponent},
   {path: "contact", component: NotFound404Component},
-  {path: "register", component: RegisterComponent},
-  {path: "login", component: LoginComponent},
+  {path: "register", component: RegisterComponent, data: { state: "register" } },
+  {path: "login", component: LoginComponent, data: { state: "login" } },
   {path: "faq", component: NotFound404Component},
   {path: "cgu", component: NotFound404Component},
   {path: "terms-of-use", component: NotFound404Component},
   {path: "404", component: NotFound404Component},
+  {path: "overview/accidents", component: DbaccidentComponent, data: { state: "overview/accidents" } },
+  {path: "overview/elections", component: DbelectionComponent, data: { state: "overview/elections" } },
+  {path: "overview/tweets", component: DbtweetComponent, data: { state: "overview/tweets" } },
 ];
 
 @NgModule({
