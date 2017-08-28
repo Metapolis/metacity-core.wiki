@@ -1,23 +1,13 @@
 import "reflect-metadata";
-import errorHandler = require("errorhandler");
-import { LoggerInstance } from "winston";
-import methodOverride = require("method-override");
+import * as Winston from "winston";
 import { Client } from "elasticsearch";
 import { Container } from "inversify";
 import { interfaces, InversifyExpressServer, TYPE } from "inversify-express-utils";
-import { IndexController } from "./controllers/IndexController";
 import { Utils } from "./common/Utils";
-
-// Import QueryServicesImpl
 import { TrafficQueryServiceImpl } from "./services/query/impl/TrafficQueryServiceImpl";
-
-// Import QueryServices
 import { TrafficQueryService } from "./services/query/TrafficQueryService";
-
-// Import Controllers
 import { TrafficController } from "./controllers/rest/TrafficController";
 import { AuthenticationController } from "./controllers/rest/AuthenticationController";
-
 import * as Express from "express";
 import * as Path from "path";
 import { Config } from "./Config";
@@ -34,11 +24,22 @@ import { AccessDeniedError } from "./common/error/AccessDeniedError";
 import { TweetController } from "./controllers/rest/TweetController";
 import { TweetQueryService } from "./services/query/TweetQueryService";
 import { TweetQueryServiceImpl } from "./services/query/impl/TweetQueryServiceImpl";
+import { RequestAccessor } from "./RequestAccessor";
+import { Collectivity } from "./persistence/domain/Collectivity";
+import { CollectivityDaoImpl } from "./persistence/dao/impl/CollectivityDaoImpl";
+import { CollectivityDao } from "./persistence/dao/CollectivityDao";
+import { ContextApp } from "./ContextApp";
+import { CollectivityQueryService } from "./services/query/CollectivityQueryService";
+import { CollectivityQueryServiceImpl } from "./services/query/impl/CollectivityQueryServiceImpl";
+import { SecurityManager } from "./common/security/SecurityManager";
+import errorHandler = require("errorhandler");
+import methodOverride = require("method-override");
+import { ActivityCircle } from "./persistence/domain/ActivityCircle";
 
 /**
- * The server.
+ * The App.
  *
- * @class Server
+ * @class App
  */
 export class App {
 
@@ -47,7 +48,7 @@ export class App {
      *
      * @type {LoggerInstance}
      */
-    private logger: LoggerInstance = Utils.createLogger(App.name);
+    private logger: Winston.LoggerInstance = Utils.createLogger(App.name);
 
     /**
      * Container declaration
@@ -78,6 +79,7 @@ export class App {
 
         // bind all service
         await this.initModule();
+        ContextApp.setContainer(this.container);
 
         return this.container;
     }
@@ -119,6 +121,7 @@ export class App {
         this.logger.debug("Binding query");
         this.container.bind<TrafficQueryService>("TrafficQueryService").to(TrafficQueryServiceImpl);
         this.container.bind<TweetQueryService>("TweetQueryService").to(TweetQueryServiceImpl);
+        this.container.bind<CollectivityQueryService>("CollectivityQueryService").to(CollectivityQueryServiceImpl);
         this.container.bind<UserAuthenticationQueryService>("UserAuthenticationQueryService").to(UserAuthenticationQueryServiceImpl);
     }
 
@@ -127,7 +130,6 @@ export class App {
      */
     private bindControllers(): void {
         this.logger.debug("Binding controllers");
-        this.container.bind<interfaces.Controller>(TYPE.Controller).to(IndexController).whenTargetNamed("IndexController");
         this.container.bind<interfaces.Controller>(TYPE.Controller).to(TrafficController).whenTargetNamed("TrafficController");
         this.container.bind<interfaces.Controller>(TYPE.Controller).to(AuthenticationController).whenTargetNamed("AuthenticationController");
         this.container.bind<interfaces.Controller>(TYPE.Controller).to(TweetController).whenTargetNamed("TweetController");
@@ -159,6 +161,9 @@ export class App {
         }).catch((error) => {
             this.logger.error(error);
         });
+        // Bind security manager
+        this.container.bind<SecurityManager>("SecurityManager").to(SecurityManager);
+
         this.bindDao();
         this.bindQueries();
         this.bindControllers();
@@ -168,11 +173,26 @@ export class App {
     }
 
     /**
-     * Instatiate a new server with specific configuration
+     * Create a new server with specific configuration
      */
-    private createServer(): void {
+    private async createServer(): Promise<void> {
         const server = new InversifyExpressServer(this.container);
         server.setConfig((app) => {
+            const expressWinston = require("express-winston");
+            app.use(expressWinston.logger({
+                transports: [
+                    new Winston.transports.Console({
+                        json: true,
+                        colorize: true
+                    })
+                ],
+                meta: false, // optional: control whether you want to log the meta data about the request (default to true)
+                msg: "HTTP {{req.method}} {{req.url}} {{res}}", // optional: customize the default logging message. E.g. "{{res.statusCode}} {{req.method}} {{res.responseTime}}ms {{req.url}}"
+                expressFormat: true, // Use the default Express/morgan request formatting. Enabling this will override any msg if true. Will only output colors with colorize set to true
+                colorize: true, // Color the text and status code, using the Express/morgan color palette (text: gray, status: default green, 3XX cyan, 4XX yellow, 5XX red).
+                level: "info"
+            }));
+
             app.use(BodyParser.urlencoded({
                 extended: true
             }));
@@ -187,6 +207,7 @@ export class App {
                     res.sendFile(Path.join(__dirname, "../../client/src/index.html"));
                     return;
                 }
+                RequestAccessor.setRequest(req);
                 next();
             });
         });
@@ -208,7 +229,7 @@ export class App {
                 next();
             });
         });
-        this.expressServer = server.build();
+        this.expressServer = await server.build();
         this.logger.info("server conf:" + Config.getAppHost() + ":" + Config.getAppPort());
         this.expressServer.listen(Config.getAppPort(), Config.getAppHost());
         this.logger.info("Server launched");
@@ -220,6 +241,7 @@ export class App {
     private bindDao(): void {
         this.logger.debug("Binding DAO");
         this.container.bind<UserDao>("UserDao").to(UserDaoImpl);
+        this.container.bind<CollectivityDao>("CollectivityDao").to(CollectivityDaoImpl);
     }
 
     /**
@@ -229,5 +251,7 @@ export class App {
      */
     private bindRepository(connection: TypeORM.Connection): void {
         this.container.bind<TypeORM.Repository<User>>("UserRepository").toConstantValue(connection.entityManager.getRepository(User));
+        this.container.bind<TypeORM.Repository<ActivityCircle>>("ActivityCircleRepository").toConstantValue(connection.entityManager.getRepository(ActivityCircle));
+        this.container.bind<TypeORM.Repository<Collectivity>>("CollectivityRepository").toConstantValue(connection.entityManager.getRepository(Collectivity));
     }
 }
