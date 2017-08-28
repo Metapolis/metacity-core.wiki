@@ -5,6 +5,16 @@ pipelines:
     - step:
         caches:
           - node
-        script: # Modify the commands below to build your repository.
+        script:
           - npm install
           - npm run build
+        services:
+          - postgres
+definitions:
+  services:
+    postgres:
+      image: postgres:9.4
+      environment:
+        POSTGRES_PASSWORD: metacity
+        POSTGRES_USER: metacity
+        POSTGRES_DB: metacity-test
