@@ -10,7 +10,7 @@
   "index_name_social_network": "social-network",
   "document_name_tweet": "tweet",
   "app": {
-    "host" : "127.0.0.1",
+    "host" : "localhost",
     "port" : 3000,
     "log_level": "debug"
   },

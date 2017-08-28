@@ -1,5 +1,8 @@
 import { User } from "../domain/User";
 
+/**
+ * Data Access Object of {@link User}
+ */
 export interface UserDao {
 
     /**
@@ -8,4 +11,11 @@ export interface UserDao {
      * @param username username to find
      */
     findByUsername(username: string): Promise<User> | undefined;
+
+    /**
+     * Retrieve user by id
+     *
+     * @param id identifier to find
+     */
+    findById(id: number): Promise<User> | undefined;
 }
