@@ -2,7 +2,6 @@
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { CommonModule } from "@angular/common";
-import { Ng2SelectModule } from "ng2-material-select";
 import { MaterialModule, MdButtonModule, MdCheckboxModule } from "@angular/material";
 
 import { SharedModule } from "../../shared/shared.module";
@@ -23,7 +22,6 @@ import { OverviewRoutingModule } from "../overview-routing.module";
   imports: [
     CommonModule,
     FormsModule,
-    Ng2SelectModule,
     MaterialModule,
     MdButtonModule,
     MdCheckboxModule,

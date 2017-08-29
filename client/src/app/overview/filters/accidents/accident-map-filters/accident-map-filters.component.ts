@@ -1,5 +1,4 @@
 import { Component, OnInit } from "@angular/core";
-import { Ng2SelectModule } from "ng2-material-select";
 import "hammerjs";
 
 import { MapContentService } from "../../../shared/map-content.service";
