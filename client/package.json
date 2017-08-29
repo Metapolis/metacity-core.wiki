@@ -38,7 +38,6 @@
     "leaflet.markercluster": "~1.0.6",
     "localize-router": "~0.7.0",
     "ng2-breadcrumb": "~0.5.14",
-    "ng2-material-select": "~0.1.8",
     "ngx-bootstrap": "~1.7.1",
     "npmlog": "~4.1.2",
     "rxjs": "~5.4.1",
