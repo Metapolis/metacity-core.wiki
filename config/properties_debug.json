@@ -1,6 +1,6 @@
 {
   "elasticsearch": {
-    "host":      "163.172.18.177:9200",
+    "host":      "127.0.0.1:9200",
     "log_level": "info"
   },
   "index_name_traffic": "traffic",
