@@ -142,6 +142,8 @@ describe("Chart data getter for Tweets", () => {
         "pseudo":"Contributor","text":"RT @CaptainIncoming: Pendant ce temps là dans la belle ville de Bordeaux, France... #BGF #tbm #Bordeaux #Transformers  @SO_Bordeaux @Geek_F…"}
     ]}`;
 
+  const mockResponseTotal0: string = `{"total":0,"results":[]}`;
+
   // mockRequest declaration
 
   let mustParams: Map<string, string[]> = new Map<string, string[]>();
@@ -383,5 +385,17 @@ describe("Chart data getter for Tweets", () => {
       return 1;
     }
     expect(returned.sort(compare)).toEqual(expected.sort(compare));
+  }));
+
+  it("getRawData return an empty list if total result is null", fakeAsync(() => {
+    let returned: TweetModel[];
+    HttpServiseMoq
+      .setup((me) => me.getRequestData(TypeMoq.It.isValue(mockRequestLimit1)))
+      .returns(() => Promise.resolve(mockResponseTotal0));
+    tweetDataGetter = new TweetsDataGetter(HttpServiseMoq.object, configurationService);
+    tweetDataGetter.getRawData()
+      .then((result: TweetModel[]) => returned = result);
+    tick();
+    expect(returned).toEqual([]);
   }));
 });
