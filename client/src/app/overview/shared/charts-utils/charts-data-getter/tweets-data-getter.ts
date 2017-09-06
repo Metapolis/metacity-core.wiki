@@ -29,6 +29,9 @@ export class TweetsDataGetter {
     return Promise.resolve(this.httpRequestService.getRequestData(this.getRequest(1, 0, timePeriod))
       .then((answerCountRequest: string) => {
         let totalLeft = <number>JSON.parse(answerCountRequest)["total"]; // Get total result available for this request
+        if (totalLeft === 0) {
+          return [];
+        }
         const limitList: number[] = [];
 
         let countRequest: number = 0; // Count finished requests
@@ -44,14 +47,12 @@ export class TweetsDataGetter {
           .filter((next) => next === totalRequest) // will return only the case when all the requests are done
           .first() // Take the first and only result (see filter)
           .toPromise(); // transform it into a promise
-        //TODO : Manage if no time period is given and totalLeft above elastic limit (set period from twitte creation)
-        //TODO : Error management if input is not what expected (did not work, send an error msg)
-        //TODO : Duplication /Factorisation
-        //TODO : Tests because TDD rules
-        //TODO : Comment code
-        if (totalLeft === 0) {
-          return [];
-        } else if (totalLeft > this.configurationService.chartConf.ELASTIC_LIMIT) {
+        // TODO: Manage if no time period is given and totalLeft above elastic limit (set period from twitte creation)
+        // TODO : Error management if input is not what expected (did not work, send an error msg)
+        // TODO : Duplication /Factorisation
+        // TODO : Tests because TDD rules
+        // TODO : Comment code
+        if (totalLeft > this.configurationService.chartConf.ELASTIC_LIMIT) {
           totalRequest = timePeriod.splitPeriod().length;
           for (const splitedPeriod of timePeriod.splitPeriod()) {
             this.getRawData(splitedPeriod)
