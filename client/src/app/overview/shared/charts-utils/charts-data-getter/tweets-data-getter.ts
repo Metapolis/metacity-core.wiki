@@ -47,12 +47,16 @@ export class TweetsDataGetter {
           .filter((next) => next === totalRequest) // will return only the case when all the requests are done
           .first() // Take the first and only result (see filter)
           .toPromise(); // transform it into a promise
-        // TODO: Manage if no time period is given and totalLeft above elastic limit (set period from twitte creation)
         // TODO : Error management if input is not what expected (did not work, send an error msg)
         // TODO : Duplication /Factorisation
         // TODO : Tests because TDD rules
         // TODO : Comment code
         if (totalLeft > this.configurationService.chartConf.ELASTIC_LIMIT) {
+          console.log(typeof timePeriod);
+          if (typeof timePeriod === "undefined") {
+            timePeriod = new TimePeriod(new Date(this.configurationService.chartConf.BEGIN_OF_TIMES_TWEETS), new Date());
+          }
+          console.log(timePeriod);
           totalRequest = timePeriod.splitPeriod().length;
           for (const splitedPeriod of timePeriod.splitPeriod()) {
             this.getRawData(splitedPeriod)

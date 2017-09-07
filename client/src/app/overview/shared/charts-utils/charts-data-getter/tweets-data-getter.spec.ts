@@ -406,7 +406,7 @@ describe("Chart data getter for Tweets", () => {
     configurationService.chartConf.BEGIN_OF_TIMES_TWEETS = "2017-05-29T17:24:35Z";
 
     HttpServiseMoq
-      .setup((me) => me.getRequestData(TypeMoq.It.isValue(mockRequestLimit1TimeFilteredTo5)))
+      .setup((me) => me.getRequestData(TypeMoq.It.isValue(mockRequestLimit1)))
       .returns(() => Promise.resolve(mockResponseLimit1Total5));
     HttpServiseMoq
       .setup((me) => me.getRequestData(TypeMoq.It.isValue(mockRequestLimit1TimeFilteredTo2)))
@@ -427,11 +427,10 @@ describe("Chart data getter for Tweets", () => {
     jasmine.clock().install();
     const now = new Date("2017-05-28T18:02:23Z");
     jasmine.clock().mockDate(now);
+    jasmine.clock().tick(0);
     tweetDataGetter = new TweetsDataGetter(HttpServiseMoq.object, configurationService);
     tweetDataGetter.getRawData()
       .then((result: TweetModel[]) => returned = result);
-    jasmine.clock().tick(0);
-    jasmine.clock().uninstall();
     tick();
     const expected: TweetModel[] = JSON.parse(mockResponseTotal5)["results"] as TweetModel[];
     function compare(sortedA: TweetModel, sortedB: TweetModel) {
@@ -441,6 +440,7 @@ describe("Chart data getter for Tweets", () => {
       return 1;
     }
     expect(returned.sort(compare)).toEqual(expected.sort(compare));
+    jasmine.clock().uninstall();
 
   }));
 });
