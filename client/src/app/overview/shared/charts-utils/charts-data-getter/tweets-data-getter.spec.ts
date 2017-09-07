@@ -337,7 +337,6 @@ describe("Chart data getter for Tweets", () => {
         TypeMoq.Times.once()
       );
     }
-
   }));
 
   it("getRawData get the right data as tweet-model list when the answer is greater than elasticsearch limit", fakeAsync(() => {
