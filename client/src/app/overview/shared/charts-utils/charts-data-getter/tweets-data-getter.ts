@@ -25,15 +25,18 @@ export class TweetsDataGetter {
    * @return {Promise<TweetModel[]>} A list of tweet model
    */
   public getRawData(timePeriod?: TimePeriod): Promise<TweetModel[]> {
+    // TODO : Error management if input is not what expected (did not work, send an error msg)
+    // TODO : Duplication /Factorisation
+
     // This request will ask for the number of results and then download it
     return Promise.resolve(this.httpRequestService.getRequestData(this.getRequest(1, 0, timePeriod))
       .then((answerCountRequest: string) => {
         let totalLeft = <number>JSON.parse(answerCountRequest)["total"]; // Get total result available for this request
+        // no result return empty list
         if (totalLeft === 0) {
           return [];
         }
         const limitList: number[] = [];
-
         let countRequest: number = 0; // Count finished requests
         const requestDone = new Subject<number>(); // communication pipe to see if the number request done match the total requests expected
         let toBeReturned: TweetModel[] = [];
@@ -47,20 +50,20 @@ export class TweetsDataGetter {
           .filter((next) => next === totalRequest) // will return only the case when all the requests are done
           .first() // Take the first and only result (see filter)
           .toPromise(); // transform it into a promise
-        // TODO : Error management if input is not what expected (did not work, send an error msg)
-        // TODO : Duplication /Factorisation
-        // TODO : Tests because TDD rules
-        // TODO : Comment code
+
+        // In case we are over elastic limit and need to redefine the filters
         if (totalLeft > this.configurationService.chartConf.ELASTIC_LIMIT) {
-          console.log(typeof timePeriod);
           if (typeof timePeriod === "undefined") {
+            // In case there is no time period defined then create new one from configuration to now
             timePeriod = new TimePeriod(new Date(this.configurationService.chartConf.BEGIN_OF_TIMES_TWEETS), new Date());
           }
-          console.log(timePeriod);
+          // The total request is now the number of sub-request we plan to do
           totalRequest = timePeriod.splitPeriod().length;
+          // Let's launch the requests
           for (const splitedPeriod of timePeriod.splitPeriod()) {
             this.getRawData(splitedPeriod)
               .then((answerDataRequest) => {
+                // Get the data and sotre it
                 toBeReturned = toBeReturned.concat(answerDataRequest);
                 // Inform that this request ended
                 requestDone.next(++countRequest);
