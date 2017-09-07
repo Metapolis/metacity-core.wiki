@@ -43,7 +43,7 @@ export class AssetService {
    *
    * @type {Image}
    */
-  public victimsGraph: Image = new Image("../assets/img/victimsGraph.png", "victimsGraph");
+  public victimsGraph: Image = new Image("../assets/img/victimes.png", "victimsGraph");
 
   /**
    * Word cloud
