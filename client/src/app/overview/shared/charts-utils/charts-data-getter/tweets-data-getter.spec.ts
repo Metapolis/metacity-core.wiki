@@ -398,4 +398,49 @@ describe("Chart data getter for Tweets", () => {
     tick();
     expect(returned).toEqual([]);
   }));
+
+  it("getRawData when no period specified and over elasticsearch limit, get data anyway", fakeAsync(() => {
+    let returned: TweetModel[];
+    configurationService.chartConf.ELASTIC_LIMIT = 3;
+    configurationService.chartConf.SUB_REQUEST_LIMIT = 2;
+    configurationService.chartConf.BEGIN_OF_TIMES_TWEETS = "2017-05-29T17:24:35Z";
+
+    HttpServiseMoq
+      .setup((me) => me.getRequestData(TypeMoq.It.isValue(mockRequestLimit1TimeFilteredTo5)))
+      .returns(() => Promise.resolve(mockResponseLimit1Total5));
+    HttpServiseMoq
+      .setup((me) => me.getRequestData(TypeMoq.It.isValue(mockRequestLimit1TimeFilteredTo2)))
+      .returns(() => Promise.resolve(mockResponseLimit1TimeFilteredTo2));
+    HttpServiseMoq
+      .setup((me) => me.getRequestData(TypeMoq.It.isValue(mockRequestLimit1TimeFilteredTo3bis)))
+      .returns(() => Promise.resolve(mockResponseLimit1TimeFilteredTo3));
+    HttpServiseMoq
+      .setup((me) => me.getRequestData(TypeMoq.It.isValue(mockRequestLimit2TimeFilteredTo2)))
+      .returns(() => Promise.resolve(mockResponseLimit2TimeFilteredTo2));
+    HttpServiseMoq
+      .setup((me) => me.getRequestData(TypeMoq.It.isValue(mockRequestLimit2TimeFilteredTo3bis)))
+      .returns(() => Promise.resolve(mockResponseLimit2TimeFilteredTo3));
+    HttpServiseMoq
+      .setup((me) => me.getRequestData(TypeMoq.It.isValue(mockRequestLimit1Offest2TimeFilteredTo3bis)))
+      .returns(() => Promise.resolve(mockResponseLimit1Offset2TimeFilteredTo3));
+
+    jasmine.clock().install();
+    const now = new Date("2017-05-28T18:02:23Z");
+    jasmine.clock().mockDate(now);
+    tweetDataGetter = new TweetsDataGetter(HttpServiseMoq.object, configurationService);
+    tweetDataGetter.getRawData()
+      .then((result: TweetModel[]) => returned = result);
+    jasmine.clock().tick(0);
+    jasmine.clock().uninstall();
+    tick();
+    const expected: TweetModel[] = JSON.parse(mockResponseTotal5)["results"] as TweetModel[];
+    function compare(sortedA: TweetModel, sortedB: TweetModel) {
+      if (sortedA.id > sortedB.id) {
+        return -1;
+      }
+      return 1;
+    }
+    expect(returned.sort(compare)).toEqual(expected.sort(compare));
+
+  }));
 });
