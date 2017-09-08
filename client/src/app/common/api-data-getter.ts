@@ -89,9 +89,7 @@ export class ApiDataGetter {
         // wait for the signal to come before return the data
         return finalSignal
           .then((signal) => toBeReturned);
-
       })
     );
-
   }
 }
