@@ -16,7 +16,7 @@ export class ApiDataGetter {
     this.subRequestLimit = subRequestLimit;
   }
 
-  public setSimpleGetter(simpleGetter: <T>(limit: number, offset: number, filter: T) => RequestForm ) {
+  public setRequestFormGenerator(simpleGetter: <T>(limit: number, offset: number, filter: T) => RequestForm ) {
     this.simpleGetter = simpleGetter;
   }
 

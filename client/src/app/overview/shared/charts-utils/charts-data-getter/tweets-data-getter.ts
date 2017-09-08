@@ -29,7 +29,7 @@ export class TweetsDataGetter {
     // TODO : Error management if input is not what expected (did not work, send an error msg)
     // TODO : Duplication /Factorisation
     const apiRequester: ApiDataGetter = new ApiDataGetter(this.httpRequestService, this.configurationService.chartConf.ELASTIC_LIMIT, this.configurationService.chartConf.SUB_REQUEST_LIMIT);
-    apiRequester.setSimpleGetter(this.getRequest);
+    apiRequester.setRequestFormGenerator(this.getRequest);
     apiRequester.setFilterSpliter((timePeriodToSplit: TimePeriod) => {
       if (typeof timePeriodToSplit === "undefined") {
         // In case there is no time period defined then create new one from configuration to now
