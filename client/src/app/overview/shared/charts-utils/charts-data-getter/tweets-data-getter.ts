@@ -27,16 +27,23 @@ export class TweetsDataGetter {
    */
   public getRawData(timePeriod?: TimePeriod): Promise<TweetModel[]> {
     // TODO : Error management if input is not what expected (did not work, send an error msg)
-    // TODO : Duplication /Factorisation
-    const apiRequester: ApiDataGetter = new ApiDataGetter(this.httpRequestService, this.configurationService.chartConf.ELASTIC_LIMIT, this.configurationService.chartConf.SUB_REQUEST_LIMIT);
-    apiRequester.setRequestFormGenerator(this.getRequest);
-    apiRequester.setFilterSpliter((timePeriodToSplit: TimePeriod) => {
-      if (typeof timePeriodToSplit === "undefined") {
-        // In case there is no time period defined then create new one from configuration to now
-        timePeriodToSplit = new TimePeriod(new Date(this.configurationService.chartConf.BEGIN_OF_TIMES_TWEETS), new Date());
-      }
-      return timePeriodToSplit.splitPeriod();
-    });
+
+    // launch the apirequester with our settings
+    const apiRequester: ApiDataGetter = new ApiDataGetter(
+      this.httpRequestService,
+      this.configurationService.chartConf.ELASTIC_LIMIT,
+      this.configurationService.chartConf.SUB_REQUEST_LIMIT,
+      {
+        requestFormGenerator : this.getRequest,
+        filterSpliter : (timePeriodToSplit: TimePeriod) => {
+          if (typeof timePeriodToSplit === "undefined") {
+            // In case there is no time period defined then create new one from configuration to now
+            timePeriodToSplit = new TimePeriod(new Date(this.configurationService.chartConf.BEGIN_OF_TIMES_TWEETS), new Date());
+          }
+          return timePeriodToSplit.splitPeriod();
+        }
+      });
+
     return apiRequester.getDataAsPromise<TimePeriod, TweetModel>(timePeriod);
 
   }
