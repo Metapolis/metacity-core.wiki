@@ -30,26 +30,21 @@ export class ApiDataGetter {
     let requestToBeDone: number = 1;
     const requestToBeDoneUpdater: Subject<number> = new Subject<number>();
     const resultGetter: Subject<G[]> = new Subject<G[]>();
-    const requestDone = new Subject<number>(); // communication pipe to see if the number request done match the total requests expected
     requestToBeDoneUpdater
       .asObservable()
       .subscribe((add) => requestToBeDone += add);
-    resultGetter
+    const final: Promise<G[]> = resultGetter
       .asObservable()
-      .subscribe((result: G[]) => {
+      .filter((result: G[]) => {
         data = data.concat(result);
-        requestDone.next(++countRequest);
-      });
-    const finalSignal: Promise<number> = requestDone
-      .asObservable() // need to transform Subject into observable to watch it
-      .filter((next) => next === requestToBeDone) // will return only the case when all the requests are done
-      .first() // Take the first and only result (see filter)
-      .toPromise(); // transform it into a promise
-
+        countRequest += 1;
+        return countRequest === requestToBeDone;
+      })
+      .first()
+      .toPromise();
     this.requests<T, G>(filter, resultGetter, requestToBeDoneUpdater);
-    // wait for the signal to come before return the data
-    return finalSignal
-      .then((signal) => data);
+    return final
+      .then((partialResult: G[]) => data);
   }
 
   private requests<T, G>(filter: T, result: Subject<G[]>, requestToBeDone?: Subject<number>): Promise<void> {
@@ -72,7 +67,7 @@ export class ApiDataGetter {
         if (totalLeft > this.elasticLimit) {
           // The total request is now the number of sub-request we plan to do
           // Let's launch the requests
-          requestToBeDone.next(this.filterSpliter(filter).length - 1 );
+          requestToBeDone.next(this.filterSpliter(filter).length - 1);
           for (const splitedPeriod of this.filterSpliter(filter)) {
             this.requests<T, G>(splitedPeriod, result, requestToBeDone);
           }
