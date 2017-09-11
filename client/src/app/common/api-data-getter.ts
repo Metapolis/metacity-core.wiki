@@ -27,11 +27,10 @@ export class ApiDataGetter {
   public getDataAsPromise<T, G>(filter?: T): Promise<G[]> {
     let data: G[] = [];
     let countRequest: number = 0;
-    let requestToBeDone: number = 0;
+    let requestToBeDone: number = 1;
     const requestToBeDoneUpdater: Subject<number> = new Subject<number>();
     const resultGetter: Subject<G[]> = new Subject<G[]>();
     const requestDone = new Subject<number>(); // communication pipe to see if the number request done match the total requests expected
-    this.requests<T, G>(filter, resultGetter, requestToBeDoneUpdater);
     requestToBeDoneUpdater
       .asObservable()
       .subscribe((add) => requestToBeDone += add);
@@ -47,6 +46,7 @@ export class ApiDataGetter {
       .first() // Take the first and only result (see filter)
       .toPromise(); // transform it into a promise
 
+    this.requests<T, G>(filter, resultGetter, requestToBeDoneUpdater);
     // wait for the signal to come before return the data
     return finalSignal
       .then((signal) => data);
@@ -54,12 +54,14 @@ export class ApiDataGetter {
 
   private requests<T, G>(filter: T, result: Subject<G[]>, requestToBeDone?: Subject<number>): Promise<void> {
     // This request will ask for the number of results and then download it
-    this.httpRequestService.getRequestData(this.simpleGetter(1, 0, filter))
+    console.log(this.simpleGetter(this.subRequestLimit, 0, filter));
+    this.httpRequestService.getRequestData(this.simpleGetter(this.subRequestLimit, 0, filter))
       .then((answerCountRequest: string) => {
+        console.log(this.simpleGetter(this.subRequestLimit, 0, filter));
         let totalLeft = <number>JSON.parse(answerCountRequest)["total"]; // Get total result available for this request
         // no result return empty list
+        console.log(totalLeft);
         if (totalLeft === 0) {
-          requestToBeDone.next(1);
           result.next([]);
           return;
         }
@@ -73,18 +75,23 @@ export class ApiDataGetter {
         if (totalLeft > this.elasticLimit) {
           // The total request is now the number of sub-request we plan to do
           // Let's launch the requests
+          requestToBeDone.next(1);
           for (const splitedPeriod of this.filterSpliter(filter)) {
             this.requests<T, G>(splitedPeriod, result, requestToBeDone);
           }
-        } else {
+          return;
+        }
+        totalLeft -= this.subRequestLimit;
+        if (totalLeft > 0) {
           requestToBeDone.next(Math.ceil(totalLeft / this.subRequestLimit)); // Count the number of request needed to gather the data
           // store the differents limit needed for the requests
           while (totalLeft > this.subRequestLimit) {
             limitList.push(this.subRequestLimit);
             totalLeft -= this.subRequestLimit;
           }
+          result.next(JSON.parse(answerCountRequest)["results"] as G[]);
           limitList.push(totalLeft);
-          let offset: number = 0;
+          let offset: number = this.subRequestLimit;
           // take all the limit and send the request with it
           for (const limit of limitList) {
             // launch request
@@ -92,6 +99,8 @@ export class ApiDataGetter {
               .then((answerDataRequest) => result.next(JSON.parse(answerDataRequest)["results"] as G[]));
             offset = limit; // Update offset for next iteration
           }
+        } else {
+          result.next(JSON.parse(answerCountRequest)["results"] as G[]);
         }
 
       });

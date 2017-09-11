@@ -47,6 +47,18 @@ describe("Chart data getter for Tweets", () => {
         "pseudo":"Contributor","text":"RT @CaptainIncoming: Pendant ce temps là dans la belle ville de Bordeaux, France... #BGF #tbm #Bordeaux #Transformers  @SO_Bordeaux @Geek_F…"}
     ]}`;
 
+  const mockResponseLimit2Total5: string = `{"total":5,"results":
+      [
+        {"id":"858509015580342968","type":"RT","category":"UNOFFICIAL","createdAt":"2017-05-29T17:24:35Z","feeling":0.81,"hashtags":["BGF","tbm","Bordeaux","Transformers"],
+          "tags":[],"mentions":
+          ["CaptainIncoming","SO_Bordeaux"],
+          "pseudo":"Contributor","text":"RT @CaptainIncoming: Pendant ce temps là dans la belle ville de Bordeaux, France... #BGF #tbm #Bordeaux #Transformers  @SO_Bordeaux @Geek_F…"},
+        {"id":"090796233730522968","type":"RT","category":"UNOFFICIAL","createdAt":"2017-05-29T16:12:52Z","feeling":0.01,"hashtags":["BGF","tbm","Bordeaux","Transformers"],
+          "tags":[],"mentions":
+          ["CaptainIncoming","SO_Bordeaux"],
+          "pseudo":"Contributor","text":"RT @CaptainIncoming: Pendant ce temps là dans la belle ville de Bordeaux, France... #BGF #tbm #Bordeaux #Transformers  @SO_Bordeaux @Geek_F…"}
+      ]}`;
+
   const mockResponseLimit3Total5: string = `{"total":5,"results":
     [
       {"id":"858509015580342968","type":"RT","category":"UNOFFICIAL","createdAt":"2017-05-29T17:24:35Z","feeling":0.81,"hashtags":["BGF","tbm","Bordeaux","Transformers"],
@@ -121,7 +133,7 @@ describe("Chart data getter for Tweets", () => {
         "pseudo":"Contributor","text":"RT @CaptainIncoming: Pendant ce temps là dans la belle ville de Bordeaux, France... #BGF #tbm #Bordeaux #Transformers  @SO_Bordeaux @Geek_F…"}
     ]}`;
 
-  const mockResponseLimit2TimeFilteredTo3: string = `{"total":5,"results":
+  const mockResponseLimit2TimeFilteredTo3: string = `{"total":3,"results":
     [
       {"id":"858509015580342968","type":"RT","category":"UNOFFICIAL","createdAt":"2017-05-29T17:24:35Z","feeling":0.81,"hashtags":["BGF","tbm","Bordeaux","Transformers"],
         "tags":[],"mentions":
@@ -148,15 +160,21 @@ describe("Chart data getter for Tweets", () => {
 
   let mustParams: Map<string, string[]> = new Map<string, string[]>();
 
+  mustParams.set("limit", ["10"]);
+  mustParams.set("offset", ["0"]);
+  const mockRequestLimit10: RequestForm = new RequestForm("/api/tweets/", mustParams);
+
+  mustParams = new Map<string, string[]>();
+
   mustParams.set("limit", ["5"]);
   mustParams.set("offset", ["0"]);
   const mockRequestLimit5: RequestForm = new RequestForm("/api/tweets/", mustParams);
 
   mustParams = new Map<string, string[]>();
 
-  mustParams.set("limit", ["1"]);
+  mustParams.set("limit", ["2"]);
   mustParams.set("offset", ["0"]);
-  const mockRequestLimit1: RequestForm = new RequestForm("/api/tweets/", mustParams);
+  const mockRequestLimit2: RequestForm = new RequestForm("/api/tweets/", mustParams);
 
   mustParams = new Map<string, string[]>();
 
@@ -189,10 +207,10 @@ describe("Chart data getter for Tweets", () => {
 
   const timePeriodFilter5: TimePeriod = new TimePeriod(new Date("2017-05-28T18:02:23Z"), new Date("2017-05-29T17:24:35Z"));
   mustParams = new Map<string, string[]>();
-  mustParams.set("limit", ["1"]);
+  mustParams.set("limit", ["2"]);
   mustParams.set("offset", ["0"]);
   mustParams.set("dates", [timePeriodFilter5.toUrlString()]);
-  const mockRequestLimit1TimeFilteredTo5: RequestForm = new RequestForm("/api/tweets/", mustParams);
+  const mockRequestLimit2TimeFilteredTo5: RequestForm = new RequestForm("/api/tweets/", mustParams);
 
   const timePeriodFilter2: TimePeriod = new TimePeriod(new Date("2017-05-28T18:02:23Z"), new Date("2017-05-29T05:43:29.000Z"));
   mustParams = new Map<string, string[]>();
@@ -226,26 +244,33 @@ describe("Chart data getter for Tweets", () => {
   mustParams.set("dates", [timePeriodFilter3bis.toUrlString()]);
   const mockRequestLimit1Offest2TimeFilteredTo3bis: RequestForm = new RequestForm("/api/tweets/", mustParams);
 
+  function compare(sortedA: TweetModel, sortedB: TweetModel) {
+    if (sortedA.id > sortedB.id) {
+      return -1;
+    }
+    return 1;
+  }
+
   const HttpServiseMoq: TypeMoq.IMock<HttpRequestService> = TypeMoq.Mock.ofType<HttpRequestService>();
   beforeEach(() => {
     HttpServiseMoq.reset();
     configurationService = new ConfigurationService();
 
     HttpServiseMoq
-      .setup((me) => me.getRequestData(TypeMoq.It.isValue(mockRequestLimit1)))
-      .returns(() => Promise.resolve(mockResponseLimit1Total5));
+      .setup((me) => me.getRequestData(TypeMoq.It.isValue(mockRequestLimit2)))
+      .returns(() => Promise.resolve(mockResponseLimit2Total5));
     HttpServiseMoq
-      .setup((me) => me.getRequestData(TypeMoq.It.isValue(mockRequestLimit5)))
+      .setup((me) => me.getRequestData(TypeMoq.It.isValue(mockRequestLimit10)))
       .returns(() => Promise.resolve(mockResponseTotal5));
     HttpServiseMoq
-      .setup((me) => me.getRequestData(TypeMoq.It.isValue(mockRequestLimit1TimeFilteredTo5)))
-      .returns(() => Promise.resolve(mockResponseLimit1Total5));
+      .setup((me) => me.getRequestData(TypeMoq.It.isValue(mockRequestLimit2TimeFilteredTo5)))
+      .returns(() => Promise.resolve(mockResponseLimit2Total5));
     HttpServiseMoq
-      .setup((me) => me.getRequestData(TypeMoq.It.isValue(mockRequestLimit1TimeFilteredTo2)))
-      .returns(() => Promise.resolve(mockResponseLimit1TimeFilteredTo2));
+      .setup((me) => me.getRequestData(TypeMoq.It.isValue(mockRequestLimit2TimeFilteredTo2)))
+      .returns(() => Promise.resolve(mockResponseLimit2TimeFilteredTo2));
     HttpServiseMoq
-      .setup((me) => me.getRequestData(TypeMoq.It.isValue(mockRequestLimit1TimeFilteredTo3bis)))
-      .returns(() => Promise.resolve(mockResponseLimit1TimeFilteredTo3));
+      .setup((me) => me.getRequestData(TypeMoq.It.isValue(mockRequestLimit2TimeFilteredTo3bis)))
+      .returns(() => Promise.resolve(mockResponseLimit2TimeFilteredTo3));
     HttpServiseMoq
       .setup((me) => me.getRequestData(TypeMoq.It.isValue(mockRequestLimit2TimeFilteredTo2)))
       .returns(() => Promise.resolve(mockResponseLimit2TimeFilteredTo2));
@@ -257,22 +282,19 @@ describe("Chart data getter for Tweets", () => {
       .returns(() => Promise.resolve(mockResponseLimit1Offset2TimeFilteredTo3));
   });
 
-  it("getRawData request two time, one with limit 1 one with limit to the total result when the answer is small", fakeAsync(() => {
-
+  it("getRawData request one time with limit to the subrequest limit when the answer is small", fakeAsync(() => {
+    configurationService.chartConf.SUB_REQUEST_LIMIT = 10;
     tweetDataGetter = new TweetsDataGetter(HttpServiseMoq.object, configurationService);
     tweetDataGetter.getRawData();
     tick();
     HttpServiseMoq.verify(
-      (me) => me.getRequestData(TypeMoq.It.isValue(mockRequestLimit1)),
-      TypeMoq.Times.once()
-    );
-    HttpServiseMoq.verify(
-      (me) => me.getRequestData(TypeMoq.It.isValue(mockRequestLimit5)),
+      (me) => me.getRequestData(TypeMoq.It.isValue(mockRequestLimit10)),
       TypeMoq.Times.once()
     );
   }));
 
   it("getRawData get the right data as tweet-model list when the answer is small", fakeAsync(() => {
+    configurationService.chartConf.SUB_REQUEST_LIMIT = 10;
     let returned: TweetModel[];
     tweetDataGetter = new TweetsDataGetter(HttpServiseMoq.object, configurationService);
     tweetDataGetter.getRawData()
@@ -300,6 +322,7 @@ describe("Chart data getter for Tweets", () => {
   }));
 
   it("getRawData filters the tweet list by most recent date", fakeAsync(() => {
+    configurationService.chartConf.SUB_REQUEST_LIMIT = 10;
     let returned: TweetModel[];
     HttpServiseMoq
       .setup((me) => me.getRequestData(TypeMoq.It.isValue(mockRequestLimit1TimeFilteredTo3)))
@@ -324,9 +347,6 @@ describe("Chart data getter for Tweets", () => {
     tweetDataGetter.getRawData(timePeriod);
     tick();
     const requestList: RequestForm[] = [
-      mockRequestLimit1TimeFilteredTo5,
-      mockRequestLimit1TimeFilteredTo2,
-      mockRequestLimit1TimeFilteredTo3bis,
       mockRequestLimit2TimeFilteredTo2,
       mockRequestLimit2TimeFilteredTo3bis,
       mockRequestLimit1Offest2TimeFilteredTo3bis
@@ -340,6 +360,7 @@ describe("Chart data getter for Tweets", () => {
   }));
 
   it("getRawData get the right data as tweet-model list when the answer is greater than elasticsearch limit", fakeAsync(() => {
+    console.log("agatha");
     let returned: TweetModel[];
     configurationService.chartConf.ELASTIC_LIMIT = 3;
     configurationService.chartConf.SUB_REQUEST_LIMIT = 2;
@@ -350,20 +371,17 @@ describe("Chart data getter for Tweets", () => {
       .then((result: TweetModel[]) => returned = result);
     tick();
     const expected: TweetModel[] = JSON.parse(mockResponseTotal5)["results"] as TweetModel[];
-    function compare(sortedA: TweetModel, sortedB: TweetModel) {
-      if (sortedA.id > sortedB.id) {
-        return -1;
-      }
-      return 1;
-    }
+    console.log(returned.sort(compare));
+    console.log(expected.sort(compare));
     expect(returned.sort(compare)).toEqual(expected.sort(compare));
   }));
 
   it("getRawData return an empty list if total result is null", fakeAsync(() => {
+    configurationService.chartConf.SUB_REQUEST_LIMIT = 10;
     let returned: TweetModel[];
     HttpServiseMoq.reset();
     HttpServiseMoq
-      .setup((me) => me.getRequestData(TypeMoq.It.isValue(mockRequestLimit1)))
+      .setup((me) => me.getRequestData(TypeMoq.It.isValue(mockRequestLimit10)))
       .returns(() => Promise.resolve(mockResponseTotal0));
     tweetDataGetter = new TweetsDataGetter(HttpServiseMoq.object, configurationService);
     tweetDataGetter.getRawData()
@@ -373,6 +391,7 @@ describe("Chart data getter for Tweets", () => {
   }));
 
   it("getRawData when no period specified and over elasticsearch limit, get data anyway", fakeAsync(() => {
+    console.log("roberto");
     let returned: TweetModel[];
     configurationService.chartConf.ELASTIC_LIMIT = 3;
     configurationService.chartConf.SUB_REQUEST_LIMIT = 2;
@@ -394,6 +413,7 @@ describe("Chart data getter for Tweets", () => {
       return 1;
     }
     expect(returned.sort(compare)).toEqual(expected.sort(compare));
+    console.log('chic');
     jasmine.clock().uninstall();
 
   }));
