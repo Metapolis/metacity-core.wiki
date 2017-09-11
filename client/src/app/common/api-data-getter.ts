@@ -54,13 +54,10 @@ export class ApiDataGetter {
 
   private requests<T, G>(filter: T, result: Subject<G[]>, requestToBeDone?: Subject<number>): Promise<void> {
     // This request will ask for the number of results and then download it
-    console.log(this.simpleGetter(this.subRequestLimit, 0, filter));
     this.httpRequestService.getRequestData(this.simpleGetter(this.subRequestLimit, 0, filter))
       .then((answerCountRequest: string) => {
-        console.log(this.simpleGetter(this.subRequestLimit, 0, filter));
         let totalLeft = <number>JSON.parse(answerCountRequest)["total"]; // Get total result available for this request
         // no result return empty list
-        console.log(totalLeft);
         if (totalLeft === 0) {
           result.next([]);
           return;
@@ -75,7 +72,7 @@ export class ApiDataGetter {
         if (totalLeft > this.elasticLimit) {
           // The total request is now the number of sub-request we plan to do
           // Let's launch the requests
-          requestToBeDone.next(1);
+          requestToBeDone.next(this.filterSpliter(filter).length - 1 );
           for (const splitedPeriod of this.filterSpliter(filter)) {
             this.requests<T, G>(splitedPeriod, result, requestToBeDone);
           }

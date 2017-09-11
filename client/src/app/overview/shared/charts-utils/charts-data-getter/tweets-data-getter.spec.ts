@@ -360,7 +360,6 @@ describe("Chart data getter for Tweets", () => {
   }));
 
   it("getRawData get the right data as tweet-model list when the answer is greater than elasticsearch limit", fakeAsync(() => {
-    console.log("agatha");
     let returned: TweetModel[];
     configurationService.chartConf.ELASTIC_LIMIT = 3;
     configurationService.chartConf.SUB_REQUEST_LIMIT = 2;
@@ -371,8 +370,6 @@ describe("Chart data getter for Tweets", () => {
       .then((result: TweetModel[]) => returned = result);
     tick();
     const expected: TweetModel[] = JSON.parse(mockResponseTotal5)["results"] as TweetModel[];
-    console.log(returned.sort(compare));
-    console.log(expected.sort(compare));
     expect(returned.sort(compare)).toEqual(expected.sort(compare));
   }));
 
@@ -391,7 +388,6 @@ describe("Chart data getter for Tweets", () => {
   }));
 
   it("getRawData when no period specified and over elasticsearch limit, get data anyway", fakeAsync(() => {
-    console.log("roberto");
     let returned: TweetModel[];
     configurationService.chartConf.ELASTIC_LIMIT = 3;
     configurationService.chartConf.SUB_REQUEST_LIMIT = 2;
@@ -413,7 +409,6 @@ describe("Chart data getter for Tweets", () => {
       return 1;
     }
     expect(returned.sort(compare)).toEqual(expected.sort(compare));
-    console.log('chic');
     jasmine.clock().uninstall();
 
   }));
