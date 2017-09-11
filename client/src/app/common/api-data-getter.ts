@@ -44,7 +44,7 @@ export class ApiDataGetter {
       .toPromise();
     this.requests<T, G>(filter, resultGetter, requestToBeDoneUpdater);
     return final
-      .then((partialResult: G[]) => data);
+      .then(() => data);
   }
 
   private requests<T, G>(filter: T, result: Subject<G[]>, requestToBeDone?: Subject<number>): Promise<void> {
