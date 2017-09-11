@@ -25,7 +25,6 @@ export class ApiDataGetter {
   }
 
   public getDataAsPromise<T, G>(filter?: T): Promise<G[]> {
-    console.log("############## TEST#####################");
     let data: G[] = [];
     let countRequest: number = 0;
     let requestToBeDone: number = 0;
@@ -35,9 +34,7 @@ export class ApiDataGetter {
     this.requests<T, G>(filter, resultGetter, requestToBeDoneUpdater);
     requestToBeDoneUpdater
       .asObservable()
-      .subscribe((add) => {
-        requestToBeDone += add;
-      });
+      .subscribe((add) => requestToBeDone += add);
     resultGetter
       .asObservable()
       .subscribe((result: G[]) => {
@@ -46,23 +43,16 @@ export class ApiDataGetter {
       });
     const finalSignal: Promise<number> = requestDone
       .asObservable() // need to transform Subject into observable to watch it
-      .filter((next) => {
-        console.log("requestDone : " + next + " Request to be done : " + requestToBeDone);
-        return next === requestToBeDone;
-      }) // will return only the case when all the requests are done
+      .filter((next) => next === requestToBeDone) // will return only the case when all the requests are done
       .first() // Take the first and only result (see filter)
       .toPromise(); // transform it into a promise
 
     // wait for the signal to come before return the data
     return finalSignal
-      .then((signal) => {
-        console.log(data);
-        return data;
-      });
+      .then((signal) => data);
   }
 
   private requests<T, G>(filter: T, result: Subject<G[]>, requestToBeDone?: Subject<number>): Promise<void> {
-    console.log("in requests");
     // This request will ask for the number of results and then download it
     this.httpRequestService.getRequestData(this.simpleGetter(1, 0, filter))
       .then((answerCountRequest: string) => {
@@ -99,12 +89,7 @@ export class ApiDataGetter {
           for (const limit of limitList) {
             // launch request
             this.httpRequestService.getRequestData(this.simpleGetter(limit, offset, filter))
-              .then((answerDataRequest) => {
-                // transform the result part of the answer into TweetModel
-                console.log("request sent");
-                result.next(JSON.parse(answerDataRequest)["results"] as G[]);
-                // Inform that this request ended
-              });
+              .then((answerDataRequest) => result.next(JSON.parse(answerDataRequest)["results"] as G[]));
             offset = limit; // Update offset for next iteration
           }
         }
