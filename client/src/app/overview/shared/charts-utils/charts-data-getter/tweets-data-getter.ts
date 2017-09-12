@@ -6,12 +6,24 @@ import { RequestForm } from "../../../../common/request-form";
 import { TweetModel } from "../../../common/tweets/tweet-model";
 import { TimePeriod } from "../../../../common/date/time-period";
 import { ApiDataGetter } from "../../../../common/api-data-getter";
+import { ApiDataGetterDelegateInterface } from "../../../../common/api-data-getter-delegates-interface";
 
-export class TweetsDataGetter {
+export class TweetsDataGetter implements ApiDataGetterDelegateInterface {
 
-  constructor(private httpRequestService: HttpRequestService, private configurationService: ConfigurationService) { }
+  // Setted for the interface. this configurationservice is already there because it's a service
+  public subRequestLimit: number = this.configurationService.chartConf.SUB_REQUEST_LIMIT;
+  public elasticLimit: number = this.configurationService.chartConf.ELASTIC_LIMIT;
 
-  private getRequest(limit: number, offset: number = 0, timePeriod?: TimePeriod): RequestForm {
+  constructor(public httpRequestService: HttpRequestService, private configurationService: ConfigurationService) { }
+
+  /**
+   * Create a request for the apiRequester
+   * @param  {number}      limit      limit
+   * @param  {number   =          0}           offset offset starting at 0 of course
+   * @param  {TimePeriod}  timePeriod Optional, the filter we need
+   * @return {RequestForm}            The formular for the httpRequestService
+   */
+  public requestFormGenerator(limit: number, offset: number = 0, timePeriod?: TimePeriod): RequestForm {
     const mustParams: Map<string, string[]> = new Map<string, string[]>();
     mustParams.set("limit", [limit.toString()]);
     mustParams.set("offset", [offset.toString()]);
@@ -22,6 +34,19 @@ export class TweetsDataGetter {
   }
 
   /**
+   * Oh, it's uggly but sorry honey with a normal declaration the begin of times will not go inside. Maybe one day we will have something ok
+   * @param  {TimePeriod} timePeriodToSplit the time period which will be splited in two
+   * @return {TimePeriod[]}                                       lit of the two times periods splited
+   */
+  public filterSpliter: (filter: TimePeriod) => TimePeriod[] = (timePeriodToSplit: TimePeriod): TimePeriod[] => {
+    if (typeof timePeriodToSplit === "undefined") {
+      // In case there is no time period defined then create new one from configuration to now
+      timePeriodToSplit = new TimePeriod(new Date(this.configurationService.chartConf.BEGIN_OF_TIMES_TWEETS), new Date());
+    }
+    return timePeriodToSplit.splitPeriod();
+  }
+
+  /**
    * Download data from the API
    * @return {Promise<TweetModel[]>} A list of tweet model
    */
@@ -29,20 +54,7 @@ export class TweetsDataGetter {
     // TODO : Error management if input is not what expected (did not work, send an error msg)
 
     // launch the apirequester with our settings
-    const apiRequester: ApiDataGetter = new ApiDataGetter(
-      this.httpRequestService,
-      this.configurationService.chartConf.ELASTIC_LIMIT,
-      this.configurationService.chartConf.SUB_REQUEST_LIMIT,
-      {
-        requestFormGenerator : this.getRequest,
-        filterSpliter : (timePeriodToSplit: TimePeriod) => {
-          if (typeof timePeriodToSplit === "undefined") {
-            // In case there is no time period defined then create new one from configuration to now
-            timePeriodToSplit = new TimePeriod(new Date(this.configurationService.chartConf.BEGIN_OF_TIMES_TWEETS), new Date());
-          }
-          return timePeriodToSplit.splitPeriod();
-        }
-      });
+    const apiRequester: ApiDataGetter = new ApiDataGetter(this);
 
     return apiRequester.getDataAsPromise<TimePeriod, TweetModel>(timePeriod);
 

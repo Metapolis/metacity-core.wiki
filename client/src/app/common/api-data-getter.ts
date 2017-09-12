@@ -11,37 +11,19 @@ export class ApiDataGetter {
   private subRequestLimit: number; // threshold beyong we need to have a limit/offset
   private requestFormGenerator: <T>(limit: number, offset: number, filter: T) => RequestForm; // Function to generate a RequestForm
   private filterSpliter: <T>(filter: T) => T[]; // Function to Split the filter in several smaller pieces
+  private httpRequestService: HttpRequestService;
 
   /**
    * Start a new API data getter which will gather your data for you
-   * @param  {HttpRequestService}             httpRequestService The service to do your requests
-   * @param  {number}                         elasticLimit              Elastic search limit
-   * @param  {number}                         subRequestLimit           Sub request limit
-   * @param  {ApiDataGetterDelegateInterface} delegates                 the two functions needed to do the right request
+   * @param  {ApiDataGetterDelegateInterface} delegates       all the functions an variables needed to do the right request
    */
-  constructor(
-    private httpRequestService: HttpRequestService, elasticLimit: number, subRequestLimit: number, delegates: ApiDataGetterDelegateInterface) {
+  constructor(delegate: ApiDataGetterDelegateInterface) {
     // set parameters, explicit.
-    this.elasticLimit = elasticLimit;
-    this.subRequestLimit = subRequestLimit;
-    this.setRequestFormGenerator(delegates);
-    this.setFilterSpliter(delegates);
-  }
-
-  /**
-   * Set the requestFormGenerator function from delegates. It could be deleted later if we use delegate directly
-   * @param  {ApiDataGetterDelegateInterface} delegate the delegate
-   */
-  private setRequestFormGenerator(delegate: ApiDataGetterDelegateInterface): void {
+    this.elasticLimit = delegate.elasticLimit;
+    this.subRequestLimit = delegate.subRequestLimit;
     this.requestFormGenerator = delegate.requestFormGenerator;
-  }
-
-  /**
-   * Set the filterSpliter function from delegates. It could be deleted later if we use delegate directly
-   * @param {ApiDataGetterDelegateInterface} delegate [description]
-   */
-  private setFilterSpliter(delegate: ApiDataGetterDelegateInterface): void {
     this.filterSpliter = delegate.filterSpliter;
+    this.httpRequestService = delegate.httpRequestService;
   }
 
   /**
