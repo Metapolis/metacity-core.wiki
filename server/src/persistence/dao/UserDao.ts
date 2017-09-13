@@ -18,4 +18,11 @@ export interface UserDao {
      * @param id identifier to find
      */
     findById(id: number): Promise<User> | undefined;
+
+    /**
+     * Save or update a user
+     *
+     * @param {User} user to create
+     */
+    saveOrUpdate(user: User): Promise<void>;
 }

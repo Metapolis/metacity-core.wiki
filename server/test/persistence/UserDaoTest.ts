@@ -8,9 +8,10 @@ import { User } from "../../src/persistence/domain/User";
 import { ActivityCircle } from "../../src/persistence/domain/ActivityCircle";
 import { Role } from "../../src/common/enum/Role";
 import { Collectivity } from "../../src/persistence/domain/Collectivity";
+import { AbstractTestDao } from "./inversify/AbstractTestService";
 
 @suite
-export class UserDaoTest {
+export class UserDaoTest extends AbstractTestDao {
 
     @test
     public async testFindByUsername(): Promise<void> {
@@ -23,11 +24,12 @@ export class UserDaoTest {
         const user: User = new User();
         user.setUsername("Toto");
         user.setPassword("password");
+        user.setEmail("john@cena");
         user.setLastConnection(Date.now());
 
         // Create circle
         const circle: ActivityCircle = new ActivityCircle();
-        circle.setName("Stark company");
+        circle.setName("Stark assembly");
         circle.setRoles([Role.READ_ALL]);
 
         // Create collectivity
@@ -54,6 +56,7 @@ export class UserDaoTest {
         Chai.assert.equal(find.getUsername(), user.getUsername());
         Chai.assert.equal(find.getLastConnection(), user.getLastConnection());
         Chai.assert.equal(find.getPassword(), user.getPassword());
+        Chai.assert.equal(find.getEmail(), user.getEmail());
         Chai.assert.equal((await find.getRoles()).join(","), [Role.READ_ALL].join(","));
         Chai.assert.equal(find.getId(), 1);
     }
@@ -69,11 +72,12 @@ export class UserDaoTest {
         const user: User = new User();
         user.setUsername("Toto");
         user.setPassword("password2");
+        user.setEmail("john@cena");
         user.setLastConnection(Date.now());
 
         // Create circle
         const circle: ActivityCircle = new ActivityCircle();
-        circle.setName("Stark company");
+        circle.setName("Stark industry");
         circle.setRoles([Role.READ_ALL]);
 
         // Create collectivity
@@ -101,7 +105,33 @@ export class UserDaoTest {
         Chai.assert.equal(find.getUsername(), user.getUsername());
         Chai.assert.equal(find.getLastConnection(), user.getLastConnection());
         Chai.assert.equal(find.getPassword(), user.getPassword());
+        Chai.assert.equal(find.getEmail(), user.getEmail());
         Chai.assert.equal((await find.getRoles()).join(","), [Role.READ_ALL].join(","));
         Chai.assert.equal(find.getId(), user.getId());
+    }
+
+    @test
+    public async testSaveOrUpdate(): Promise<void> {
+        // Test is not passing because the same repository is used for all tests
+        // DB destruction before and after test to be implemented
+        const userDao: UserDao = ContextApp.container.get("UserDao");
+        const userRepository: TypeORM.Repository<User> = ContextApp.container.get("UserRepository");
+
+        const user: User = new User();
+        user.setUsername("Michel");
+        user.setPassword("Yolo");
+        user.setEmail("michel@bresil");
+
+        await userDao.saveOrUpdate(user);
+
+        const actual: User = await userRepository.findOneById(user.getId());
+        console.log(await userRepository.find());
+        
+        Chai.assert.isTrue((await userRepository.find()).length === 3);
+        Chai.assert.equal(actual.getId(), user.getId());
+        Chai.assert.equal(actual.getPassword(), user.getPassword());
+        Chai.assert.equal(actual.getUsername(), user.getUsername());
+        Chai.assert.equal(actual.getEmail(), user.getEmail());
+
     }
 }
