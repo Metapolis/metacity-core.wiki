@@ -12,6 +12,7 @@ import { HeaderModule } from "./header/header.module";
 import { CatalogModule } from "./catalog/catalog.module";
 import { OverviewModule } from "./overview/overview.module";
 import { AppRoutingModule } from "./app-routing.module";
+import { AdminModule } from "./admin/admin.module";
 
 // Components
 import { AppComponent } from "./app.component";
@@ -35,6 +36,7 @@ import { LocationService } from "./shared/location.service";
 import { AssetService } from "./shared/asset.service";
 import { HttpRequestService } from "./shared/http-request.service";
 import { ConfigurationService } from "./shared/configuration.service";
+
 // AoT requires an exported function for factories
 export function HttpLoaderFactory(http: Http) {
     return new TranslateHttpLoader(http);
@@ -42,6 +44,7 @@ export function HttpLoaderFactory(http: Http) {
 
 @NgModule({
   imports: [
+    AdminModule,
     BrowserModule,
     BsDropdownModule.forRoot(),
     AppRoutingModule,
