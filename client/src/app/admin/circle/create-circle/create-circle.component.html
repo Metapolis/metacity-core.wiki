@@ -1,0 +1,79 @@
+
+
+<form #f="ngForm" (ngSubmit)="onSubmit(f)" novalidate>
+ <h1>Creation du cercle</h1>
+ <div>
+  <label>Nom du cercle
+  <input type ="text" class="form-control" name="nom"  ngModel required #first="ngModel">
+  </label>
+   <div role="alert">
+      <span class="error" ng-show="myForm.nom.$error.required">
+       Champ obligatoire</span>
+   </div>
+ </div>
+ <br/>
+  <div>
+  <label>Rôle
+  <input type ="text" class="form-control" name="rôle" required ngModel>
+  </label>
+  <div role="alert">
+      <span class="error" ng-show="myForm.rôle.$error.required">
+      Champ obligatoire</span>
+  </div>
+  </div>
+  <br/>
+  <div>
+  <label>Description du cercle
+  <input type="text" class="form-control" name="description" ngModel>
+  </label>
+  </div>
+  <br/>
+  <div>
+  <label>URL de l'avatar
+  <input type ="text" class="form-control" name="URL de l'avatar" ngModel>
+  </label>
+  </div>
+  <br/>
+  <button type="submit" class="btn btn-success">Submit</button>
+</form>
+
+
+<p>Form value: {{ f.value | json }}</p>
+<p>Form valid: {{ f.valid }}</p>
+
+
+<!--
+<div class="container">
+  <h1>Creation du cercle</h1>
+  <form>
+    <div class="form-group">
+      <label for="description">Nom du cercle
+      <input type="text" class="form-control" id="nom" ngModel="nom"
+             required>
+      </label>
+    </div>
+
+    <div class="form-group">
+      <label for="Rôle">Rôle
+      <input type="text" class="form-control" id="Rôle"
+             required>
+      </label>
+    </div>
+
+    <div class="form-group">
+      <label for="description">Description
+      <input type="text" class="form-control" id="description" >
+      </label>
+    </div>
+
+    <div class="form-group">
+      <label for="URL de l'avatar">URL de l'avatar
+      <input type="text" class="form-control" id="URL de l'avatar">
+      </label>
+    </div>
+    <button type="submit" class="btn btn-success">Submit</button>
+
+  </form>
+</div>
+
+-->
