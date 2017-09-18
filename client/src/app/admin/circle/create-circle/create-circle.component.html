@@ -1,79 +1,44 @@
-
-
-<form #f="ngForm" (ngSubmit)="onSubmit(f)" novalidate>
- <h1>Creation du cercle</h1>
- <div>
-  <label>Nom du cercle
-  <input type ="text" class="form-control" name="nom"  ngModel required #first="ngModel">
-  </label>
-   <div role="alert">
-      <span class="error" ng-show="myForm.nom.$error.required">
-       Champ obligatoire</span>
-   </div>
- </div>
- <br/>
-  <div>
-  <label>Rôle
-  <input type ="text" class="form-control" name="rôle" required ngModel>
-  </label>
-  <div role="alert">
-      <span class="error" ng-show="myForm.rôle.$error.required">
-      Champ obligatoire</span>
-  </div>
-  </div>
-  <br/>
-  <div>
-  <label>Description du cercle
-  <input type="text" class="form-control" name="description" ngModel>
-  </label>
-  </div>
-  <br/>
-  <div>
-  <label>URL de l'avatar
-  <input type ="text" class="form-control" name="URL de l'avatar" ngModel>
-  </label>
-  </div>
-  <br/>
-  <button type="submit" class="btn btn-success">Submit</button>
-</form>
-
-
-<p>Form value: {{ f.value | json }}</p>
-<p>Form valid: {{ f.valid }}</p>
-
-
-<!--
 <div class="container">
-  <h1>Creation du cercle</h1>
-  <form>
-    <div class="form-group">
-      <label for="description">Nom du cercle
-      <input type="text" class="form-control" id="nom" ngModel="nom"
-             required>
-      </label>
-    </div>
+  <div [hidden]="submitted">
+    <h1>Créer un cercle</h1>
+    <form (ngSubmit)="onSubmit()" #circleForm="ngForm">
+      <div class="form-group">
+        <label for="name">Nom</label>
+        <input type="text" class="form-control" id="name"
+               required
+               [(ngModel)]="cname" name="nom"
+               #name="ngModel">
+        <div [hidden]="name.valid || name.pristine"
+             class="alert alert-danger">
+          Le nom est requis
+        </div>
+      </div>
 
-    <div class="form-group">
-      <label for="Rôle">Rôle
-      <input type="text" class="form-control" id="Rôle"
-             required>
-      </label>
-    </div>
+      <div class="form-group">
+        <label for="role">Rôle</label>
+        <input type="text" class="form-control" id="role"
+               required
+               [(ngModel)]="croles" name="role"
+               #name="ngModel">
+        <div [hidden]="name.valid || name.pristine"
+             class="alert alert-danger">
+          Le rôle est requis
+        </div>
+      </div>
 
-    <div class="form-group">
-      <label for="description">Description
-      <input type="text" class="form-control" id="description" >
-      </label>
-    </div>
+      <div class="form-group">
+        <label for="description">Descripton</label>
+        <input type="text" class="form-control" id="description"
+               [(ngModel)]="cdescription" name="description">
+      </div>
 
-    <div class="form-group">
-      <label for="URL de l'avatar">URL de l'avatar
-      <input type="text" class="form-control" id="URL de l'avatar">
-      </label>
-    </div>
-    <button type="submit" class="btn btn-success">Submit</button>
+      <div class="form-group">
+        <label for="avatarURL">URL de l'avatar</label>
+        <input type="text" class="form-control" id="avatarURL"
+               [(ngModel)]="cavatarUrl" name="avatarURL">
+      </div>
 
-  </form>
+      <button type="submit" class="btn btn-success" [disabled]="!circleForm.form.valid">Valider</button>
+    </form>
+  </div>
 </div>
-
--->
