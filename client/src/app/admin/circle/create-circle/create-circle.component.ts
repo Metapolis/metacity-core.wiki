@@ -1,10 +1,9 @@
-import { Component, OnInit } from '@angular/core';
-import {FormGroup, NgForm} from "@angular/forms";
+import { Component, OnInit } from "@angular/core";
+import { FormGroup, NgForm } from "@angular/forms";
 import { Http } from "@angular/http";
 
 import { HttpRequestService } from "../../../shared/http-request.service";
-import {RequestForm} from "../../../common/request-form";
-
+import { RequestForm } from "../../../common/request-form";
 
 @Component({
   selector: "circle-create-circle",
@@ -12,23 +11,26 @@ import {RequestForm} from "../../../common/request-form";
   styleUrls: [],
 })
 export class CreateCircleComponent implements OnInit {
-  submitted = false;
+  private submitted = false;
 
-  public circleMap: Map<string,string[]> = new Map<string,string[]>();
-
-  circleRequestForm: RequestForm = new RequestForm();
-  
   constructor(private httpRequestService: HttpRequestService) {
   }
 
-  onSubmit(circleForm: NgForm) {
+  private onSubmit(circleForm: NgForm) {
+    const circleMap: Map<string, string[]> = new Map<string, string[]>();
     this.submitted = true;
-    console.log(circleForm.value);
+    circleMap.set("name", [circleForm.value.nom]);
+    circleMap.set("roles", [JSON.stringify([circleForm.value.role])]);
+    circleMap.set("description", [circleForm.value.description]);
+    circleMap.set("avatarURL", [circleForm.value.avatarURL]);
+    console.log(circleMap);
+    const circleRequestForm: RequestForm = new RequestForm("collectivity/prout/circle", circleMap);
+    console.log(circleRequestForm);
     // remplir la map avec les elements du formulaire
-    this.httpRequestService.postRequest(this.circleMap);
+    this.httpRequestService.postRequest(circleRequestForm);
   }
 
-  ngOnInit() {
+  public ngOnInit() {
 
   }
 

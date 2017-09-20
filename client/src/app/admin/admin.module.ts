@@ -10,7 +10,6 @@ import { AdminComponent } from "./admin.component";
 
 // Services
 
-
 @NgModule({
   imports: [
     AdminRoutingModule,
