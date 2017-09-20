@@ -127,7 +127,15 @@ export class HttpRequestService {
     return Promise.reject(error.message || error);
   }
 
+  /**
+   * Service to send HTTP post request
+   *
+   * @param {RequestForm} requestForm form used to create the object
+   *
+   * @returns {Promise<string>} id of the created object
+   */
   public postRequest(requestForm: RequestForm): Promise<string> {
+    // this loop is used to be able to use stringify on Map object
     const output: Object = Object.create(null);
     for (const [key, value] of requestForm.mustParams) {
       output[key] = value[0];

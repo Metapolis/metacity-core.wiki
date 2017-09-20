@@ -10,12 +10,26 @@ import { RequestForm } from "../../../common/request-form";
   templateUrl: "./create-circle.component.html",
   styleUrls: [],
 })
+
+/**
+ * Component to create circles
+ */
 export class CreateCircleComponent implements OnInit {
   private submitted = false;
 
+  /**
+   * Class constructor
+   *
+   * @param {HttpRequestService} httpRequestService
+   */
   constructor(private httpRequestService: HttpRequestService) {
   }
 
+  /**
+   * Store the data from the form and post it to the server
+   *
+   * @param {NgForm} circleForm Ng Formular containing the info about the circle
+   */
   private onSubmit(circleForm: NgForm) {
     const circleMap: Map<string, string[]> = new Map<string, string[]>();
     this.submitted = true;
@@ -24,9 +38,9 @@ export class CreateCircleComponent implements OnInit {
     circleMap.set("description", [circleForm.value.description]);
     circleMap.set("avatarURL", [circleForm.value.avatarURL]);
     console.log(circleMap);
-    const circleRequestForm: RequestForm = new RequestForm("collectivity/prout/circle", circleMap);
+    // accessKey is static at the moment, will be dynamic and linked to collectivities in further versions
+    const circleRequestForm: RequestForm = new RequestForm("collectivity/accessKey/circle", circleMap);
     console.log(circleRequestForm);
-    // remplir la map avec les elements du formulaire
     this.httpRequestService.postRequest(circleRequestForm);
   }
 
