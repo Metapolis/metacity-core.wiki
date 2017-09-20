@@ -6,6 +6,7 @@ import { CommonModule } from "@angular/common";
 
 // Components
 import { CreateCircleComponent } from "./create-circle/create-circle.component";
+import { DisplayCircleComponent } from "./display-circle/display-circle.component";
 
 // Services
 
@@ -16,13 +17,15 @@ import { CreateCircleComponent } from "./create-circle/create-circle.component";
     CommonModule
   ],
   declarations: [
-    CreateCircleComponent
+    CreateCircleComponent,
+    DisplayCircleComponent
   ],
   providers: [
 
   ],
   exports: [
-    CreateCircleComponent
+    CreateCircleComponent,
+    DisplayCircleComponent
   ]
 })
 export class CircleModule { }

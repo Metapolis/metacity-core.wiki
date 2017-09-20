@@ -39,7 +39,7 @@ export class CreateCircleComponent implements OnInit {
     circleMap.set("avatarURL", [circleForm.value.avatarURL]);
     console.log(circleMap);
     // accessKey is static at the moment, will be dynamic and linked to collectivities in further versions
-    const circleRequestForm: RequestForm = new RequestForm("collectivity/accessKey/circle", circleMap);
+    const circleRequestForm: RequestForm = new RequestForm("collectivities/accessKey/circle", circleMap);
     console.log(circleRequestForm);
     this.httpRequestService.postRequest(circleRequestForm);
   }
