@@ -14,4 +14,3 @@ const overviewRoutes: Routes = [
   exports: [RouterModule]
 })
 export class AdminRoutingModule { }
-
