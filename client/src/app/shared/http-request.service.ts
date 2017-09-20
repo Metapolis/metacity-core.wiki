@@ -128,7 +128,12 @@ export class HttpRequestService {
   }
 
   public postRequest(requestForm: RequestForm): Promise<string> {
-    return this.http.post(this.serverAddress + ":" + this.serverPort, requestForm)
+    const output: Object = Object.create(null);
+    for (const [key, value] of requestForm.mustParams) {
+      output[key] = value[0];
+    }
+    console.log(JSON.stringify(output));
+    return this.http.post(this.forgeURL(new RequestForm(requestForm.path, new Map<string, string[]>())), JSON.stringify(output))
     .toPromise()
     .then((answer: Response) => this.extractAnswer(answer))
     .catch((e) => this.handleError(e));
