@@ -1,12 +1,12 @@
 <div class="container">
   <div [hidden]="submitted">
     <h1>Créer un cercle</h1>
-    <form (ngSubmit)="onSubmit()" #circleForm="ngForm">
+    <form (ngSubmit)="onSubmit(circleForm)" #circleForm="ngForm">
       <div class="form-group">
         <label for="name">Nom</label>
         <input type="text" class="form-control" id="name"
                required
-               [(ngModel)]="cname" name="nom"
+               [(ngModel)]="circleName" name="nom"
                #name="ngModel">
         <div [hidden]="name.valid || name.pristine"
              class="alert alert-danger">
@@ -18,7 +18,7 @@
         <label for="role">Rôle</label>
         <input type="text" class="form-control" id="role"
                required
-               [(ngModel)]="croles" name="role"
+               [(ngModel)]="circleRole" name="role"
                #name="ngModel">
         <div [hidden]="name.valid || name.pristine"
              class="alert alert-danger">
@@ -29,13 +29,13 @@
       <div class="form-group">
         <label for="description">Descripton</label>
         <input type="text" class="form-control" id="description"
-               [(ngModel)]="cdescription" name="description">
+               [(ngModel)]="circleDescription" name="description">
       </div>
 
       <div class="form-group">
         <label for="avatarURL">URL de l'avatar</label>
         <input type="text" class="form-control" id="avatarURL"
-               [(ngModel)]="cavatarUrl" name="avatarURL">
+               [(ngModel)]="circleAvatarURL" name="avatarURL">
       </div>
 
       <button type="submit" class="btn btn-success" [disabled]="!circleForm.form.valid">Valider</button>

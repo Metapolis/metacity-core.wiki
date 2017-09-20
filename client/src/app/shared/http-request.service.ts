@@ -122,7 +122,15 @@ export class HttpRequestService {
   public getRequestData(requestForm: RequestForm): Promise<string> {
     return this.sendRequest(this.forgeURL(requestForm));
   }
+
   private handleError(error: any): Promise<any> {
     return Promise.reject(error.message || error);
+  }
+
+  public postRequest(requestForm: RequestForm): Promise<string> {
+    return this.http.post(this.serverAddress + ":" + this.serverPort, requestForm)
+    .toPromise()
+    .then((answer: Response) => this.extractAnswer(answer))
+    .catch((e) => this.handleError(e));
   }
 }
