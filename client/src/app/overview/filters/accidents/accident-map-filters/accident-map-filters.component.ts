@@ -29,6 +29,9 @@ export class AccidentMapFiltersComponent implements OnInit {
   private weatherFiltersList: WeatherFiltersElement[];
   private atmosphericConditionEnum: typeof AtmosphericCondition = AtmosphericCondition;
 
+/**
+ * Apply filters on data displayed on the map. Based on the options selected by the user
+ */
   constructor(private mapcontentservice: MapContentService, private locationService: LocationService) { }
 
   public ngOnInit() {

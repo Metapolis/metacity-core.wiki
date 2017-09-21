@@ -5,8 +5,7 @@ import { Component } from "@angular/core";
   templateUrl: "./two-columns-template.component.html",
   styleUrls: ["./two-columns-template.component.scss"]
 })
-export class TwoColumnsTemplateComponent {
-
-  constructor() { }
-
-}
+/**
+ * HTML template to display 2 Components using inner-routing
+ */
+export class TwoColumnsTemplateComponent {}

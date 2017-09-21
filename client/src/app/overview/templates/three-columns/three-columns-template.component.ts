@@ -5,4 +5,7 @@ import { Component } from "@angular/core";
   templateUrl: "three-columns-template.component.html",
   styleUrls: ["three-columns-template.component.scss"]
 })
-export class ThreeColumnsTemplateComponent { }
+/**
+ * HTML template to display 3 Components using inner-routing
+ */
+export class ThreeColumnsTemplateComponent {}
