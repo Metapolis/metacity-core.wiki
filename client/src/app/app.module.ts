@@ -12,6 +12,8 @@ import { HeaderModule } from "./header/header.module";
 import { CatalogModule } from "./catalog/catalog.module";
 import { OverviewModule } from "./overview/overview.module";
 import { AppRoutingModule } from "./app-routing.module";
+import { InscriptionModule } from "./inscription/inscription.module";
+
 
 // Components
 import { AppComponent } from "./app.component";
@@ -51,6 +53,7 @@ export function HttpLoaderFactory(http: Http) {
     CatalogModule,
     OverviewModule,
     HttpModule,
+    InscriptionModule,
     TranslateModule.forRoot({
       loader: {
         provide: TranslateLoader,
