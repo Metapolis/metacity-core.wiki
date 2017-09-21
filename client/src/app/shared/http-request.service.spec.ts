@@ -108,6 +108,29 @@ describe("get data from server", () => {
     tick();
     expect(result).toEqual(mockRespond);
   }));
+  it("HTTP POST request fetches the data correctly", fakeAsync (() =>{
+    let result: string;
+    const mustParams: Map<string, string[]> = new Map<string, string[]>();
+    mustParams.set("name", ["michel"]);
+    mustParams.set("roles", [JSON.stringify(["bresil"])]);
+    mustParams.set("description", ["velux"]);
+    mustParams.set("avatarURL", ["myavatar"]);
+    const mockRespond = [{
+      "name": "michel",
+      "roles": ["bresil"],
+      "description": "velux",
+      "avatarURL": "myavatar"
+    }];
+    const mockUrlValue: RequestForm = new RequestForm("collectivities/accessKey/circles", mustParams);
+
+    this.lastConnection.mockRespond(new Response(new ResponseOptions({
+      body: JSON.stringify(mockRespond)
+    })));
+    this.httpRequestService.postRequest(mockUrlValue)
+      .then((answer: string) => true);
+    tick();
+    expect(this.lastConnection.request.body).toEqual(JSON.stringify(mockRespond));
+  }));
   it("Request doesn't return 2xx raise exeption", fakeAsync(() => {
     let result: string;
     let error: any;
