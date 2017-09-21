@@ -8,9 +8,10 @@
                required
                [(ngModel)]="userName" name="username"
                #name="ngModel">
-        <div [hidden]="name.valid || name.pristine"
-             class="alert alert-danger">
-          Le nom d'utilisateur est requis
+        <div *ngIf="name.errors && (name.dirty || name.touched)" class="alert alert-danger">
+          <div [hidden]="!name.errors.required">
+            Name is required!
+          </div>
         </div>
       </div>
 
@@ -19,10 +20,11 @@
         <input type="password" class="form-control" id="password"
                required
                [(ngModel)]="userPassword" name="password"
-               #name="ngModel">
-        <div [hidden]="name.valid || name.pristine"
-             class="alert alert-danger">
-          Le mot de passe est requis
+               #password="ngModel">
+        <div *ngIf="password.errors && (password.dirty || password.touched)" class="alert alert-danger">
+          <div [hidden]="!password.errors.required">
+            Password is required!
+          </div>
         </div>
       </div>
 
@@ -32,10 +34,14 @@
                pattern="^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$"
                required
                [(ngModel)]="userEmail" name="email"
-               #name="ngModel">
-        <div [hidden]="name.valid || name.pristine"
-             class="alert alert-danger">
-          L'adresse mail est requise
+               #email="ngModel">
+        <div *ngIf="email.errors && (email.dirty || email.touched)" class="alert alert-danger">
+          <div [hidden]="!email.errors.required">
+            Email is required!
+          </div>
+          <div [hidden]="!email.errors.pattern">
+            Must be a valid email!
+          </div>
         </div>
       </div>
 
