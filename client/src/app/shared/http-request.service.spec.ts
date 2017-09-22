@@ -115,23 +115,38 @@ describe("get data from server", () => {
     mustParams.set("roles", [JSON.stringify(["bresil"])]);
     mustParams.set("description", ["velux"]);
     mustParams.set("avatarURL", ["myavatar"]);
-    const mockRespond = [{
+    const mockRespond = {
       "name": "michel",
       "roles": ["bresil"],
       "description": "velux",
       "avatarURL": "myavatar"
-    }];
+    };
     const mockUrlValue: RequestForm = new RequestForm("collectivities/accessKey/circles", mustParams);
 
+    this.httpRequestService.postRequest(mockUrlValue)
+      .then((answer: string) => true);
     this.lastConnection.mockRespond(new Response(new ResponseOptions({
       body: JSON.stringify(mockRespond)
     })));
-    this.httpRequestService.postRequest(mockUrlValue)
-      .then((answer: string) => true);
     tick();
-    expect(this.lastConnection.request.body).toEqual(JSON.stringify(mockRespond));
+    console.log("la requete %s", this.lastConnection.request.getBody());
+    expect(this.lastConnection.request.getBody()).toEqual(JSON.stringify(mockRespond));
   }));
-  it("Request doesn't return 2xx raise exeption", fakeAsync(() => {
+  it("Post Request failing to fetch data", fakeAsync(() => {
+    let result: string;
+    let error: any;
+    this.httpRequestService.postRequest(this.mockUrlValue)
+      .then((answer: string) => result = answer)
+      .catch((err: any) => error = err);
+    this.lastConnection.mockRespond(new Response(new ResponseOptions({
+      status: 404,
+      statusText: "Could not fetch the data"
+    })));
+    tick();
+    expect(result).toBeUndefined();
+    expect(error).toBeDefined();
+  }));
+  it("Get Request doesn't return 2xx raise exception", fakeAsync(() => {
     let result: string;
     let error: any;
     this.httpRequestService.getRequestData(this.mockUrlValue)
