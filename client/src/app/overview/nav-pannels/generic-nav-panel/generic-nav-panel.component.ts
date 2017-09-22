@@ -16,6 +16,7 @@ import { Image } from "../../../common/image";
 export class GenericNavPanelComponent {
 
   // TODO No object declaration here !
+  /** Links of menu on the left panel  */
   private visuallinks: Array<{ link: Link, img: Image }> = [
     {
       link: new Link("/404", "overview.generic-nav-panel.dashboard"),
