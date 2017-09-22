@@ -34,7 +34,7 @@ export class CreateCircleComponent implements OnInit {
     const circleMap: Map<string, string[]> = new Map<string, string[]>();
     this.submitted = true;
     circleMap.set("name", [circleForm.value.nom]);
-    circleMap.set("roles", [JSON.stringify([circleForm.value.role])]);
+    circleMap.set("roles", [circleForm.value.role,""]);
     circleMap.set("description", [circleForm.value.description]);
     circleMap.set("avatarURL", [circleForm.value.avatarURL]);
     console.log(circleMap);

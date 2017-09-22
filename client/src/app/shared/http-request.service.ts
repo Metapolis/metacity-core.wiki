@@ -138,7 +138,11 @@ export class HttpRequestService {
     // this loop is used to be able to use stringify on Map object
     const output: Object = Object.create(null);
     for (const [key, value] of requestForm.mustParams) {
-      output[key] = value[0];
+      if (value.length > 1) {
+        output[key] = value;
+      } else {
+        output[key] = value[0];
+      }
     }
     console.log(JSON.stringify(output));
     return this.http.post(this.forgeURL(new RequestForm(requestForm.path, new Map<string, string[]>())), JSON.stringify(output))

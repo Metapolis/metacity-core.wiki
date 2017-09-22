@@ -115,6 +115,7 @@ describe("get data from server", () => {
     mustParams.set("roles", [JSON.stringify(["bresil"])]);
     mustParams.set("description", ["velux"]);
     mustParams.set("avatarURL", ["myavatar"]);
+    console.log(mustParams.get("roles")[0]);
     const mockRespond = {
       "name": "michel",
       "roles": ["bresil"],
