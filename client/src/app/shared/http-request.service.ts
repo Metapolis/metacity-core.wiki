@@ -1,16 +1,23 @@
 import { Injectable, ReflectiveInjector } from "@angular/core";
-import { BaseRequestOptions, ConnectionBackend, Http, RequestOptions } from "@angular/http";
-import { Response, ResponseOptions } from "@angular/http";
+import { BaseRequestOptions, ConnectionBackend, Http, RequestOptions, Response, ResponseOptions} from "@angular/http";
 import "rxjs/add/operator/toPromise";
 
 import { RequestForm } from "../common/request-form";
 
 /**
- * TODO To be commented
+ * Service to handle http requests and forge request to the api
  */
 @Injectable()
 export class HttpRequestService {
+  /**
+   * HTTP Address of the API server
+   * @returns {string}
+   */
   private serverAddress: string;
+  /**
+   * Port of the API server
+   * @returns {number}
+   */
   private serverPort: number;
 
   constructor(private http: Http) {
@@ -122,6 +129,10 @@ export class HttpRequestService {
   public getRequestData(requestForm: RequestForm): Promise<string> {
     return this.sendRequest(this.forgeURL(requestForm));
   }
+  /**
+   * Reject promise in case of error
+   * @type {Promise<any>}
+   */
   private handleError(error: any): Promise<any> {
     return Promise.reject(error.message || error);
   }
