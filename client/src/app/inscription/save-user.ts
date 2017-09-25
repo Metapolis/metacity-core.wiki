@@ -2,7 +2,15 @@
  * Contains user's info
  */
 export class SaveUser {
+  /**
+   * User firstname
+   */
+  public firstname: string;
 
+  /**
+   * User lastname
+   */
+  public lastname: string;
   /**
    * User username
    */

@@ -1,11 +1,13 @@
 import {Component, OnInit} from "@angular/core";
-import { FormGroup, NgForm } from "@angular/forms";
+import {FormControl, FormGroup, NgForm} from "@angular/forms";
 import { Http } from "@angular/http";
+
 
 
 import { HttpRequestService } from "../shared/http-request.service";
 import { RequestForm } from "../common/request-form";
 import { SaveUser } from "./save-user";
+import {Validator} from "@angular/forms";
 
 
 @Component({
@@ -22,6 +24,7 @@ export class InscriptionComponent implements OnInit{
    * @param {HttpRequestService} httpRequestService
    */
   constructor(private httpRequestService: HttpRequestService) {
+
   }
 
   /**
@@ -30,9 +33,10 @@ export class InscriptionComponent implements OnInit{
    * @param {NgForm} userForm Ng Formular containing the info about the user
    */
   private onSubmit(userForm: NgForm) {
-    //const userMap: Map<string, string[]> = new Map<string, string[]>();
     const path: string = "/users";
     const saveUser: SaveUser = new SaveUser();
+    saveUser.firstname = userForm.value.firstname;
+    saveUser.lastname = userForm.value.lastname;
     saveUser.username = userForm.value.username;
     saveUser.password = userForm.value.password;
     saveUser.email = userForm.value.email;
@@ -45,7 +49,6 @@ export class InscriptionComponent implements OnInit{
   }
 
   public ngOnInit() {
-
   }
 }
 
