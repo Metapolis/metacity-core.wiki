@@ -6,34 +6,26 @@ import { LocationService } from "../../../../shared/location.service";
 import { AtmosphericCondition } from "../../../../common/enum/accident/atmospheric-condition";
 import { WeatherFiltersElement } from "./weather-filters-element";
 
-@Component({
-  selector: "overview-accident-map-filters",
-  templateUrl: "./accident-map-filters.component.html",
-  styleUrls: ["../../generique-filters.component.scss"]
-})
 /**
  * Filter panel to select which accident has to be printed on the map
  * @param  {MapContentService} privatemapcontentservice Dependency injection. See services
  * @param  {LocationService}   privatelocationService   Dependency injection. See services
  */
+@Component({
+  selector: "overview-accident-map-filters",
+  templateUrl: "./accident-map-filters.component.html",
+  styleUrls: ["../../generique-filters.component.scss"]
+})
 export class AccidentMapFiltersComponent implements OnInit {
-
-  // Not needed yet but still visible in html so we have to let it as it is
-  // TODO: deal with vehicles when we have the data in API.
-  private multipleValuesModel = [
-    { value: "voiture", id: 0 },
-    { value: "vélo", id: 1 },
-    { value: "bus", id: 2 }
-  ];
-
+  /** list of weathers conditions */
   private weatherFiltersList: WeatherFiltersElement[];
+  /** enum of atmospheric conditions SUNNY,RAINY,... */
   private atmosphericConditionEnum: typeof AtmosphericCondition = AtmosphericCondition;
 
-/**
- * Apply filters on data displayed on the map. Based on the options selected by the user
- */
+  /** Apply filters on data displayed on the map. Based on the options selected by the user */
   constructor(private mapcontentservice: MapContentService, private locationService: LocationService) { }
 
+  /** OnInit event */
   public ngOnInit() {
     // launch the map service to be able to control it back
     this.initMapControl();
@@ -42,6 +34,7 @@ export class AccidentMapFiltersComponent implements OnInit {
     // Send filters to the map
     this.setWeatherFilterOnMap();
   }
+
   /**
    * Called when a filter is toggled on the web interface. Set the new value and send it to the map
    * @param  {HTMLInputElement} currentlyToggledFilter new value of the filer and filter id.
@@ -64,9 +57,7 @@ export class AccidentMapFiltersComponent implements OnInit {
     }
   }
 
-  /**
-   * place all filters available in atompheric condition enum to true
-   */
+  /** Place all filters available in atompheric condition enum to true */
   public resetWeatherFilter(): void {
     this.weatherFiltersList = [];
     for (const item in AtmosphericCondition) {
@@ -80,9 +71,7 @@ export class AccidentMapFiltersComponent implements OnInit {
     }
   }
 
-  /**
-   * Send to the map the list of filter which are true
-   */
+  /** Send to the map the list of filter which are true */
   public setWeatherFilterOnMap(): void {
     const list: AtmosphericCondition[] = [];
     for (const element of this.weatherFiltersList) {
@@ -94,9 +83,7 @@ export class AccidentMapFiltersComponent implements OnInit {
     this.mapcontentservice.accidentMapControl.setWeatherFilter(list);
   }
 
-  /**
-   * start the map service for accident map. Needed to have the control available.
-   */
+  /** Start the map service for accident map. Needed to have the control available. */
   private initMapControl(): void {
     this.mapcontentservice.setSelectedMap("accident-map");
     this.mapcontentservice.getMapContent();

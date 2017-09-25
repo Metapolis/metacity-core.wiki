@@ -6,6 +6,7 @@ import { FormsModule } from "@angular/forms";
 import { HttpModule, Http } from "@angular/http";
 import { TranslateModule, TranslateLoader } from "@ngx-translate/core";
 import { TranslateHttpLoader } from "@ngx-translate/http-loader";
+import { ParticlesModule } from "angular-particle";
 
 import { HomeModule } from "./home/home.module";
 import { HeaderModule } from "./header/header.module";
@@ -51,6 +52,7 @@ export function HttpLoaderFactory(http: Http) {
     CatalogModule,
     OverviewModule,
     HttpModule,
+    ParticlesModule,
     TranslateModule.forRoot({
       loader: {
         provide: TranslateLoader,
