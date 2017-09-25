@@ -112,13 +112,13 @@ describe("get data from server", () => {
     let result: string;
     const mustParams: Map<string, string[]> = new Map<string, string[]>();
     mustParams.set("name", ["michel"]);
-    mustParams.set("roles", [JSON.stringify(["bresil"])]);
+    mustParams.set("roles", ["bresil"]);
     mustParams.set("description", ["velux"]);
     mustParams.set("avatarURL", ["myavatar"]);
     console.log(mustParams.get("roles")[0]);
     const mockRespond = {
       "name": "michel",
-      "roles": ["bresil"],
+      "roles": "bresil",
       "description": "velux",
       "avatarURL": "myavatar"
     };
