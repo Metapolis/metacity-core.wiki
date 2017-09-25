@@ -1,4 +1,6 @@
 .footer {
+  grid-row-start: 2;
+  grid-row-end: 3;
   > .container {
     padding-right: 15px;
     padding-left: 15px;
