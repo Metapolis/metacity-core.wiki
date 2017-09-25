@@ -7,6 +7,7 @@ import { MockBackend, MockConnection } from "@angular/http/testing";
 
 import { HttpRequestService } from "./http-request.service";
 import { RequestForm } from "../common/request-form";
+import {SaveCircle} from "../admin/circle/create-circle/save-circle";
 
 describe("Set server parameters", () => {
   this.injector = ReflectiveInjector.resolveAndCreate([
@@ -109,22 +110,20 @@ describe("get data from server", () => {
     expect(result).toEqual(mockRespond);
   }));
   it("HTTP POST request fetches the data correctly", fakeAsync (() =>{
-    let result: string;
-    const mustParams: Map<string, string[]> = new Map<string, string[]>();
-    mustParams.set("name", ["michel"]);
-    mustParams.set("roles", ["bresil"]);
-    mustParams.set("description", ["velux"]);
-    mustParams.set("avatarURL", ["myavatar"]);
-    console.log(mustParams.get("roles")[0]);
+    const path: string = "collectivities/accessKey/circle";
+    const saveCircle = new SaveCircle();
+    saveCircle.name = "michel";
+    saveCircle.roles = ["bresil"];
+    saveCircle.description = "velux";
+    saveCircle.avatarURL = "myavatar";
+
     const mockRespond = {
       "name": "michel",
-      "roles": "bresil",
+      "roles": ["bresil"],
       "description": "velux",
       "avatarURL": "myavatar"
     };
-    const mockUrlValue: RequestForm = new RequestForm("collectivities/accessKey/circles", mustParams);
-
-    this.httpRequestService.postRequest(mockUrlValue)
+    this.httpRequestService.postRequest(path, saveCircle)
       .then((answer: string) => true);
     this.lastConnection.mockRespond(new Response(new ResponseOptions({
       body: JSON.stringify(mockRespond)
@@ -136,7 +135,13 @@ describe("get data from server", () => {
   it("Post Request failing to fetch data", fakeAsync(() => {
     let result: string;
     let error: any;
-    this.httpRequestService.postRequest(this.mockUrlValue)
+    const path: string = "collectivities/accessKey/circle";
+    const saveCircle = new SaveCircle();
+    saveCircle.name = "michel";
+    saveCircle.roles = ["bresil"];
+    saveCircle.description = "velux";
+    saveCircle.avatarURL = "myavatar";
+    this.httpRequestService.postRequest(path, saveCircle)
       .then((answer: string) => result = answer)
       .catch((err: any) => error = err);
     this.lastConnection.mockRespond(new Response(new ResponseOptions({

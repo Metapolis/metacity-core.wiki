@@ -128,24 +128,14 @@ export class HttpRequestService {
   }
 
   /**
-   * Service to send HTTP post request
+   * Http post request
    *
-   * @param {RequestForm} requestForm form used to create the object
-   *
+   * @param {string} path to post the data
+   * @param {Object} data to post
    * @returns {Promise<string>} id of the created object
    */
-  public postRequest(requestForm: RequestForm): Promise<string> {
-    // this loop is used to be able to use stringify on Map object
-    const output: Object = Object.create(null);
-    for (const [key, value] of requestForm.mustParams) {
-      if (value.length > 1) {
-        output[key] = value;
-      } else {
-        output[key] = value[0];
-      }
-    }
-    console.log(JSON.stringify(output));
-    return this.http.post(this.forgeURL(new RequestForm(requestForm.path, new Map<string, string[]>())), JSON.stringify(output))
+  public postRequest(path: string, data: Object): Promise<string> {
+    return this.http.post(this.forgeURL(new RequestForm(path, new Map<string, string[]>())), JSON.stringify(data))
     .toPromise()
     .then((answer: Response) => this.extractAnswer(answer))
     .catch((e) => this.handleError(e));

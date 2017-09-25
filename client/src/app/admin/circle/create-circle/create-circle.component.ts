@@ -4,6 +4,7 @@ import { Http } from "@angular/http";
 
 import { HttpRequestService } from "../../../shared/http-request.service";
 import { RequestForm } from "../../../common/request-form";
+import {SaveCircle} from "./save-circle";
 
 @Component({
   selector: "circle-create-circle",
@@ -26,22 +27,18 @@ export class CreateCircleComponent implements OnInit {
   }
 
   /**
-   * Store the data from the form and post it to the server
+   * Store the data from the form into a saveCircle object and post it to the server
    *
    * @param {NgForm} circleForm Ng Formular containing the info about the circle
    */
   private onSubmit(circleForm: NgForm) {
-    const circleMap: Map<string, string[]> = new Map<string, string[]>();
+    const saveCircle = new SaveCircle();
+    saveCircle.name = circleForm.value.nom;
+    saveCircle.roles = [circleForm.value.role];
+    saveCircle.description = circleForm.value.description;
+    saveCircle.avatarURL = circleForm.value.avatarURL;
     this.submitted = true;
-    circleMap.set("name", [circleForm.value.nom]);
-    circleMap.set("roles", [circleForm.value.role,""]);
-    circleMap.set("description", [circleForm.value.description]);
-    circleMap.set("avatarURL", [circleForm.value.avatarURL]);
-    console.log(circleMap);
-    // accessKey is static at the moment, will be dynamic and linked to collectivities in further versions
-    const circleRequestForm: RequestForm = new RequestForm("collectivities/accessKey/circle", circleMap);
-    console.log(circleRequestForm);
-    this.httpRequestService.postRequest(circleRequestForm);
+    this.httpRequestService.postRequest("collectivities/accessKey/circle",saveCircle);
   }
 
   public ngOnInit() {
