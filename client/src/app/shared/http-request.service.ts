@@ -125,13 +125,6 @@ export class HttpRequestService {
   private handleError(error: any): Promise<any> {
     return Promise.reject(error.message || error);
   }
-
-  /**
-   *
-   * @param {string} path
-   * @param {Object} data
-   * @returns {Promise<string>}
-   */
   public postRequest(path: string, data: Object): Promise<string> {
     return this.http.post(this.forgeURL(new RequestForm(path, new Map<string, string[]>())), JSON.stringify(data))
       .toPromise()

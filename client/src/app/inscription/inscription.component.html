@@ -7,9 +7,9 @@
         <input type="text" class="form-control" id="username"
                required
                [(ngModel)]="userName" name="username"
-               #name="ngModel">
-        <div *ngIf="name.errors && (name.dirty || name.touched)" class="alert alert-danger">
-          <div [hidden]="!name.errors.required">
+               #username="ngModel">
+        <div *ngIf="username.errors && (username.dirty || username.touched)" class="alert alert-danger">
+          <div [hidden]="!username.errors.required">
             Name is required!
           </div>
         </div>
