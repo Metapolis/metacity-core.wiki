@@ -35,8 +35,8 @@ export class InscriptionComponent implements OnInit{
   private onSubmit(userForm: NgForm) {
     const path: string = "/users";
     const saveUser: SaveUser = new SaveUser();
-    saveUser.firstname = userForm.value.firstname;
-    saveUser.lastname = userForm.value.lastname;
+    /*saveUser.firstname = userForm.value.firstname;
+    saveUser.lastname = userForm.value.lastname;*/
     saveUser.username = userForm.value.username;
     saveUser.password = userForm.value.password;
     saveUser.email = userForm.value.email;

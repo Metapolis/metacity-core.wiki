@@ -2,35 +2,6 @@
   <div [hidden]="submitted">
     <h1>Inscription</h1>
     <form (ngSubmit)="onSubmit(userForm)" #userForm="ngForm">
-
-      <div class="form-group">
-        <label for="firstname">Nom d'utilisateur</label>
-        <input type="text" class="form-control" id="firstname"
-               required
-               [(ngModel)]="firstname" name="firstname"
-               #firstname="ngModel">
-        <div *ngIf="firstname.errors && (firstname.dirty || firstname.touched)" class="alert alert-danger">
-          <div [hidden]="!firstname.errors.required">
-            Le prénom doit être renseigné
-          </div>
-        </div>
-      </div>
-
-      <div class="form-group">
-        <label for="lastname">Nom </label>
-        <input type="text" class="form-control" id="lastname"
-               required
-               [(ngModel)]="lastname" name="lastname"
-               #lastname="ngModel">
-        <div *ngIf="lastname.errors && (lastname.dirty || lastname.touched)" class="alert alert-danger">
-          <div [hidden]="!lastname.errors.required">
-            Le nom doit être renseigné
-          </div>
-        </div>
-      </div>
-
-
-
       <div class="form-group">
         <label for="username">Nom d'utilisateur</label>
         <input type="text" class="form-control" id="username"
@@ -39,7 +10,7 @@
                #name="ngModel">
         <div *ngIf="name.errors && (name.dirty || name.touched)" class="alert alert-danger">
           <div [hidden]="!name.errors.required">
-            Le nom d'utilisateur doit être renseigné
+            Name is required!
           </div>
         </div>
       </div>
@@ -52,7 +23,7 @@
                #password="ngModel">
         <div *ngIf="password.errors && (password.dirty || password.touched)" class="alert alert-danger">
           <div [hidden]="!password.errors.required">
-            Le mot de passe doit être renseigné
+            Password is required!
           </div>
         </div>
       </div>
@@ -63,30 +34,27 @@
                pattern="^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$"
                required
                [(ngModel)]="userEmail" name="email"
-               placeholder="jean.dupont@gmail.com"
                #email="ngModel">
         <div *ngIf="email.errors && (email.dirty || email.touched)" class="alert alert-danger">
           <div [hidden]="!email.errors.required">
-            L'adresse email doit être renseigné
+            Email is required!
           </div>
           <div [hidden]="!email.errors.pattern">
-            L'adresse email doit être valide
+            Must be a valid email!
           </div>
         </div>
       </div>
 
-
+      <div class="form-group">
+        <label for="address">Adresse</label>
+        <input type="" class="form-control" id="address"
+               [(ngModel)]="userAddress" name="address">
+      </div>
 
       <div class="form-group">
         <label for="avatarURL">URL de l'avatar</label>
         <input type="text" class="form-control" id="avatarURL"
                [(ngModel)]="userAvatarURL" name="avatarURL">
-      </div>
-
-      <div class="form-group">
-        <label for="address">Adresse</label>
-        <input type="text" class="form-control" id="address"
-               [(ngModel)]="userAddress" name="address">
       </div>
 
       <button type="submit" class="btn btn-success" [disabled]="!userForm.form.valid">Valider</button>
