@@ -3,11 +3,11 @@ import {FormControl, FormGroup, NgForm} from "@angular/forms";
 import { Http } from "@angular/http";
 
 
-
 import { HttpRequestService } from "../shared/http-request.service";
 import { RequestForm } from "../common/request-form";
 import { SaveUser } from "./save-user";
 import {Validator} from "@angular/forms";
+import {EqualValidator} from "./equal-validator";
 
 
 @Component({
@@ -33,12 +33,13 @@ export class InscriptionComponent implements OnInit{
    * @param {NgForm} userForm Ng Formular containing the info about the user
    */
   private onSubmit(userForm: NgForm) {
-    const path: string = "/users";
+    const path: string = "users";
     const saveUser: SaveUser = new SaveUser();
-    /*saveUser.firstname = userForm.value.firstname;
-    saveUser.lastname = userForm.value.lastname;*/
+    saveUser.firstname = userForm.value.firstname;
+    saveUser.lastname = userForm.value.lastname;
     saveUser.username = userForm.value.username;
     saveUser.password = userForm.value.password;
+    saveUser.confirmpassword = userForm.value.confirmpassword;
     saveUser.email = userForm.value.email;
     saveUser.address = userForm.value.address;
     saveUser.avatarURL = userForm.value.avatarURL;
@@ -49,6 +50,7 @@ export class InscriptionComponent implements OnInit{
   }
 
   public ngOnInit() {
+
   }
 }
 

@@ -2,15 +2,29 @@
   <div [hidden]="submitted">
     <h1>Inscription</h1>
     <form (ngSubmit)="onSubmit(userForm)" #userForm="ngForm">
+
       <div class="form-group">
-        <label for="username">Nom d'utilisateur</label>
-        <input type="text" class="form-control" id="username"
+        <label for="lastname">Nom</label>
+        <input type="text" class="form-control" id="lastname"
                required
-               [(ngModel)]="userName" name="username"
-               #username="ngModel">
-        <div *ngIf="username.errors && (username.dirty || username.touched)" class="alert alert-danger">
-          <div [hidden]="!username.errors.required">
-            Name is required!
+               [(ngModel)]="userLastName" name="lastname"
+               #lastname="ngModel">
+        <div *ngIf="lastname.errors && (lastname.dirty || lastname.touched)" class="alert alert-danger">
+          <div [hidden]="!lastname.errors.required">
+            First name is required!
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="firstname">Prénom</label>
+        <input type="text" class="form-control" id="firstname"
+               required
+               [(ngModel)]="userFirstName" name="firstname"
+               #firstname="ngModel">
+        <div *ngIf="firstname.errors && (firstname.dirty || firstname.touched)" class="alert alert-danger">
+          <div [hidden]="!firstname.errors.required">
+            First name is required!
           </div>
         </div>
       </div>
@@ -18,12 +32,29 @@
       <div class="form-group">
         <label for="password">Mot de passe</label>
         <input type="password" class="form-control" id="password"
-               required
+               required validateEqual="confirmPassword"
                [(ngModel)]="userPassword" name="password"
                #password="ngModel">
         <div *ngIf="password.errors && (password.dirty || password.touched)" class="alert alert-danger">
-          <div [hidden]="!password.errors.required">
+          <div [hidden]="password.errors.required">
             Password is required!
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="confirmpassword">Confimez le mot de passe</label>
+        <input type="password" class="form-control" id="confirmpassword"
+               required validateEqual="password"
+               [(ngModel)]="userConfirmPassword" name="confirmpassword"
+               #confirmpassword="ngModel">
+        <div *ngIf="confirmpassword.errors && (confirmpassword.dirty || confirmpassword.touched)" class="alert alert-danger">
+          <div [hidden]="!confirmpassword.errors.required">
+            Password confirmation is required!
+          </div>
+          <div [hidden]="confirmpassword.valid ||
+               (confirmpassword.pristine && !f.submitted)">
+            Password mismatch
           </div>
         </div>
       </div>
@@ -47,7 +78,7 @@
 
       <div class="form-group">
         <label for="address">Adresse</label>
-        <input type="" class="form-control" id="address"
+        <input type="text" class="form-control" id="address"
                [(ngModel)]="userAddress" name="address">
       </div>
 

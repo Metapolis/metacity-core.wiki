@@ -21,6 +21,8 @@ export class SaveUser {
    */
   public password: string;
 
+  public confirmpassword: string;
+
   /**
    * User email address
    */

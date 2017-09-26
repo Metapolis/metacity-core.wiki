@@ -7,6 +7,7 @@ import {FormsModule} from "@angular/forms";
 import{ InscriptionComponent } from "./inscription.component";
 import { CommonModule } from "@angular/common";
 import { InscriptionRoutingModule } from "./inscription-routing.module";
+import { EqualValidator } from "./equal-validator";
 
 // Services
 
@@ -14,10 +15,12 @@ import { InscriptionRoutingModule } from "./inscription-routing.module";
   imports: [
     InscriptionRoutingModule,
     FormsModule,
-    CommonModule
+    CommonModule,
+
   ],
   declarations: [
-    InscriptionComponent
+    InscriptionComponent,
+    EqualValidator
   ],
   providers: [
   ],
