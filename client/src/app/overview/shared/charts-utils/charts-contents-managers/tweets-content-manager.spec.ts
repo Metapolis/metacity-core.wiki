@@ -38,7 +38,7 @@ describe("Chart Content manager", () => {
     chartManager.getChart(TweetsContentList.TWEETS_PER_DAY_BAR)
       .then((answer: TweetsPerDayBar) => { result1 = answer; });
     chartManager.getChart(TweetsContentList.FEELINGS_PER_DAY_DOT_CLOUD)
-      .then((answer: TweetsPerDayBar) => { result2 = answer; });
+      .then((answer: FeelingsPerDayDotCloud) => { result2 = answer; });
 
     tick();
     expect(result1 instanceof TweetsPerDayBar).toBe(true);

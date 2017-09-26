@@ -251,43 +251,43 @@ describe("Chart data getter for Tweets", () => {
     return 1;
   }
 
-  const HttpServiseMoq: TypeMoq.IMock<HttpRequestService> = TypeMoq.Mock.ofType<HttpRequestService>();
+  const httpRequestServiceMoq: TypeMoq.IMock<HttpRequestService> = TypeMoq.Mock.ofType<HttpRequestService>();
   beforeEach(() => {
-    HttpServiseMoq.reset();
+    httpRequestServiceMoq.reset();
     configurationService = new ConfigurationService();
 
-    HttpServiseMoq
+    httpRequestServiceMoq
       .setup((me) => me.getRequestData(TypeMoq.It.isValue(mockRequestLimit2)))
       .returns(() => Promise.resolve(mockResponseLimit2Total5));
-    HttpServiseMoq
+    httpRequestServiceMoq
       .setup((me) => me.getRequestData(TypeMoq.It.isValue(mockRequestLimit10)))
       .returns(() => Promise.resolve(mockResponseTotal5));
-    HttpServiseMoq
+    httpRequestServiceMoq
       .setup((me) => me.getRequestData(TypeMoq.It.isValue(mockRequestLimit2TimeFilteredTo5)))
       .returns(() => Promise.resolve(mockResponseLimit2Total5));
-    HttpServiseMoq
+    httpRequestServiceMoq
       .setup((me) => me.getRequestData(TypeMoq.It.isValue(mockRequestLimit2TimeFilteredTo2)))
       .returns(() => Promise.resolve(mockResponseLimit2TimeFilteredTo2));
-    HttpServiseMoq
+    httpRequestServiceMoq
       .setup((me) => me.getRequestData(TypeMoq.It.isValue(mockRequestLimit2TimeFilteredTo3bis)))
       .returns(() => Promise.resolve(mockResponseLimit2TimeFilteredTo3));
-    HttpServiseMoq
+    httpRequestServiceMoq
       .setup((me) => me.getRequestData(TypeMoq.It.isValue(mockRequestLimit2TimeFilteredTo2)))
       .returns(() => Promise.resolve(mockResponseLimit2TimeFilteredTo2));
-    HttpServiseMoq
+    httpRequestServiceMoq
       .setup((me) => me.getRequestData(TypeMoq.It.isValue(mockRequestLimit2TimeFilteredTo3bis)))
       .returns(() => Promise.resolve(mockResponseLimit2TimeFilteredTo3));
-    HttpServiseMoq
+    httpRequestServiceMoq
       .setup((me) => me.getRequestData(TypeMoq.It.isValue(mockRequestLimit1Offest2TimeFilteredTo3bis)))
       .returns(() => Promise.resolve(mockResponseLimit1Offset2TimeFilteredTo3));
   });
 
   it("getRawData request one time with limit to the subrequest limit when the answer is small", fakeAsync(() => {
     configurationService.chartConf.SUB_REQUEST_LIMIT = 10;
-    tweetDataGetter = new TweetsDataGetter(HttpServiseMoq.object, configurationService);
+    tweetDataGetter = new TweetsDataGetter(httpRequestServiceMoq.object, configurationService);
     tweetDataGetter.getRawData();
     tick();
-    HttpServiseMoq.verify(
+    httpRequestServiceMoq.verify(
       (me) => me.getRequestData(TypeMoq.It.isValue(mockRequestLimit10)),
       TypeMoq.Times.once()
     );
@@ -296,7 +296,7 @@ describe("Chart data getter for Tweets", () => {
   it("getRawData get the right data as tweet-model list when the answer is small", fakeAsync(() => {
     configurationService.chartConf.SUB_REQUEST_LIMIT = 10;
     let returned: TweetModel[];
-    tweetDataGetter = new TweetsDataGetter(HttpServiseMoq.object, configurationService);
+    tweetDataGetter = new TweetsDataGetter(httpRequestServiceMoq.object, configurationService);
     tweetDataGetter.getRawData()
       .then((answer: TweetModel[]) => returned = answer);
     tick();
@@ -307,13 +307,13 @@ describe("Chart data getter for Tweets", () => {
   it("getRawData get the right data as tweet-model list when the answer is greater than my page limit", fakeAsync(() => {
     let returned: TweetModel[];
     configurationService.chartConf.SUB_REQUEST_LIMIT = 3;
-    HttpServiseMoq
+    httpRequestServiceMoq
       .setup((me) => me.getRequestData(TypeMoq.It.isValue(mockRequestLimit3)))
       .returns(() => Promise.resolve(mockResponseLimit3Total5));
-    HttpServiseMoq
+    httpRequestServiceMoq
       .setup((me) => me.getRequestData(TypeMoq.It.isValue(mockRequestLimit2Offset3)))
       .returns(() => Promise.resolve(mockResponseLimit2Offset3Total5));
-    tweetDataGetter = new TweetsDataGetter(HttpServiseMoq.object, configurationService);
+    tweetDataGetter = new TweetsDataGetter(httpRequestServiceMoq.object, configurationService);
     tweetDataGetter.getRawData()
       .then((answer: TweetModel[]) => returned = answer);
     tick();
@@ -324,13 +324,13 @@ describe("Chart data getter for Tweets", () => {
   it("getRawData filters the tweet list by most recent date", fakeAsync(() => {
     configurationService.chartConf.SUB_REQUEST_LIMIT = 10;
     let returned: TweetModel[];
-    HttpServiseMoq
+    httpRequestServiceMoq
       .setup((me) => me.getRequestData(TypeMoq.It.isValue(mockRequestLimit1TimeFilteredTo3)))
       .returns(() => Promise.resolve(mockResponseLimit1TimeFilteredTo3));
-    HttpServiseMoq
+    httpRequestServiceMoq
       .setup((me) => me.getRequestData(TypeMoq.It.isValue(mockRequestLimit3TimeFiltered)))
       .returns(() => Promise.resolve(mockResponseLimit3TimeFilteredTo3));
-    const tweetsDataGetter = new TweetsDataGetter(HttpServiseMoq.object, configurationService);
+    const tweetsDataGetter = new TweetsDataGetter(httpRequestServiceMoq.object, configurationService);
     tweetDataGetter.getRawData(timePeriodFilter3)
       .then((answer: TweetModel[]) => returned = answer);
     tick();
@@ -342,7 +342,7 @@ describe("Chart data getter for Tweets", () => {
     configurationService.chartConf.ELASTIC_LIMIT = 3;
     configurationService.chartConf.SUB_REQUEST_LIMIT = 2;
 
-    tweetDataGetter = new TweetsDataGetter(HttpServiseMoq.object, configurationService);
+    tweetDataGetter = new TweetsDataGetter(httpRequestServiceMoq.object, configurationService);
     const timePeriod: TimePeriod = new TimePeriod(new Date("2017-05-29T17:24:35Z"), new Date("2017-05-28T18:02:23Z"));
     tweetDataGetter.getRawData(timePeriod);
     tick();
@@ -352,7 +352,7 @@ describe("Chart data getter for Tweets", () => {
       mockRequestLimit1Offest2TimeFilteredTo3bis
     ];
     for (const request of requestList) {
-      HttpServiseMoq.verify(
+      httpRequestServiceMoq.verify(
         (me) => me.getRequestData(TypeMoq.It.isValue(request)),
         TypeMoq.Times.once()
       );
@@ -364,7 +364,7 @@ describe("Chart data getter for Tweets", () => {
     configurationService.chartConf.ELASTIC_LIMIT = 3;
     configurationService.chartConf.SUB_REQUEST_LIMIT = 2;
 
-    tweetDataGetter = new TweetsDataGetter(HttpServiseMoq.object, configurationService);
+    tweetDataGetter = new TweetsDataGetter(httpRequestServiceMoq.object, configurationService);
     const timePeriod: TimePeriod = new TimePeriod(new Date("2017-05-29T17:24:35Z"), new Date("2017-05-28T18:02:23Z"));
     tweetDataGetter.getRawData(timePeriod)
       .then((result: TweetModel[]) => returned = result);
@@ -376,11 +376,11 @@ describe("Chart data getter for Tweets", () => {
   it("getRawData return an empty list if total result is null", fakeAsync(() => {
     configurationService.chartConf.SUB_REQUEST_LIMIT = 10;
     let returned: TweetModel[];
-    HttpServiseMoq.reset();
-    HttpServiseMoq
+    httpRequestServiceMoq.reset();
+    httpRequestServiceMoq
       .setup((me) => me.getRequestData(TypeMoq.It.isValue(mockRequestLimit10)))
       .returns(() => Promise.resolve(mockResponseTotal0));
-    tweetDataGetter = new TweetsDataGetter(HttpServiseMoq.object, configurationService);
+    tweetDataGetter = new TweetsDataGetter(httpRequestServiceMoq.object, configurationService);
     tweetDataGetter.getRawData()
       .then((result: TweetModel[]) => returned = result);
     tick();
@@ -397,7 +397,7 @@ describe("Chart data getter for Tweets", () => {
     const now = new Date("2017-05-28T18:02:23Z");
     jasmine.clock().mockDate(now);
     jasmine.clock().tick(0);
-    tweetDataGetter = new TweetsDataGetter(HttpServiseMoq.object, configurationService);
+    tweetDataGetter = new TweetsDataGetter(httpRequestServiceMoq.object, configurationService);
     tweetDataGetter.getRawData()
       .then((result: TweetModel[]) => returned = result);
     tick();

@@ -15,9 +15,9 @@ export class TweetsContentFactory {
   public getChartContent(target: TweetsContentList): ChartsContentInterface {
     switch (target) {
       case TweetsContentList.TWEETS_PER_DAY_BAR:
-        return new TweetsPerDayBar();
+        return new TweetsPerDayBar(this.dataGetter);
       case TweetsContentList.FEELINGS_PER_DAY_DOT_CLOUD:
-        return new FeelingsPerDayDotCloud();
+        return new FeelingsPerDayDotCloud(this.dataGetter);
 
       default:
         throw new NoObjectAvailableError();
