@@ -1,7 +1,7 @@
 import { Injectable } from "@angular/core";
 import "d3pie";
 
-import { AvailableChartList } from "../common/enum/available-chart-list";
+import { AvailableManagerList } from "../common/enum/available-manager-list";
 import { ChartsContentInterface } from "../charts/content/charts-content-interface";
 import { ChartsManagersInterface } from "./charts-utils/charts-manager-interface";
 import { NoObjectAvailableError } from "../../common/errors/No-Object-Available-Error";
@@ -16,7 +16,7 @@ import { ELECTION2NDTOUR2017GRAPHCONTENT } from "./mock-chart-content/elections/
 
 @Injectable()
 export class ChartContentService {
-  private selectedChart: AvailableChartList;
+  private selectedManager: AvailableManagerList;
   private managers: {[key: number]: ChartsManagersInterface} = {};
 
   public getPieChartContent(selectedPieChart: string): Promise<d3pie.ID3PieOptions> {
@@ -40,13 +40,13 @@ export class ChartContentService {
     }
   }
 
-  public setSelectedChart(selectedChart: AvailableChartList): void {
-    this.selectedChart = selectedChart;
+  public setSelectedManager(selectedChart: AvailableManagerList): void {
+    this.selectedManager = selectedChart;
     this.managers[selectedChart] = new TweetsContentManager();
   }
 
   public getCurrentManager(): ChartsManagersInterface {
-    return this.managers[this.selectedChart];
+    return this.managers[this.selectedManager];
   }
 
 }

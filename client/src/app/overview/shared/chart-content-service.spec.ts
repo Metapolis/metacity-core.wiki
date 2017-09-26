@@ -1,7 +1,7 @@
 import { TestBed, fakeAsync, tick } from "@angular/core/testing";
 
 import { ChartContentService } from "./chart-content.service";
-import { AvailableChartList } from "../common/enum/available-chart-list";
+import { AvailableManagerList } from "../common/enum/available-manager-list";
 import { TweetsContentList } from "../common/enum/tweets-content-list";
 import { ChartsContentInterface } from "../charts/content/charts-content-interface";
 import { TweetsPerDayBar } from "../charts/content/tweets/tweets-per-day-bar/tweets-per-day-bar";
@@ -20,7 +20,7 @@ describe("Chart Content service", () => {
   it("Request the manager object for tweet, get it back", () => {
     let result: ChartsManagersInterface;
 
-    chartService.setSelectedChart(AvailableChartList.TWEETS_DASHBOARD);
+    chartService.setSelectedManager(AvailableManagerList.TWEETS_DASHBOARD);
     result = chartService.getCurrentManager();
 
     expect(result instanceof TweetsContentManager).toBe(true);
@@ -29,7 +29,7 @@ describe("Chart Content service", () => {
   it("Request a graph to manager object, get it back", fakeAsync(() => {
     let result: ChartsContentInterface;
 
-    chartService.setSelectedChart(AvailableChartList.TWEETS_DASHBOARD);
+    chartService.setSelectedManager(AvailableManagerList.TWEETS_DASHBOARD);
     chartService.getCurrentManager().startChart(TweetsContentList.TWEETS_PER_DAY_BAR);
     chartService.getCurrentManager().getChart(TweetsContentList.TWEETS_PER_DAY_BAR)
       .then((answer: ChartsContentInterface) => result = answer);
