@@ -8,7 +8,7 @@ import{ InscriptionComponent } from "./inscription.component";
 import { CommonModule } from "@angular/common";
 import { InscriptionRoutingModule } from "./inscription-routing.module";
 import { EqualValidator } from "./password-match-validator";
-import { AsyncValidator } from "./email-unicity-validator";
+import { UniqueValidator } from "./email-unicity-validator";
 
 // Services
 
@@ -22,7 +22,7 @@ import { AsyncValidator } from "./email-unicity-validator";
   declarations: [
     InscriptionComponent,
     EqualValidator,
-    AsyncValidator
+    UniqueValidator
   ],
   providers: [
   ],

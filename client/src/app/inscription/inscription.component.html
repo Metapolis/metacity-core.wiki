@@ -63,7 +63,7 @@
         <label for="email">Adresse mail</label>
         <input type="email" class="form-control" id="email"
                pattern="^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$"
-               required
+               required unique
                [(ngModel)]="userEmail" name="email"
                #email="ngModel">
         <div *ngIf="email.errors && (email.dirty || email.touched)" class="alert alert-danger">
@@ -72,6 +72,9 @@
           </div>
           <div [hidden]="!email.errors.pattern">
             Must be a valid email!
+          </div>
+          <div [hidden]="!email.errors.unique">
+            This email is already used
           </div>
         </div>
       </div>
