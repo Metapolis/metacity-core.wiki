@@ -7,8 +7,9 @@ import { TweetModel } from "../../../common/tweets/tweet-model";
 import { TimePeriod } from "../../../../common/date/time-period";
 import { ApiDataGetter } from "../../../../common/api-data-getter";
 import { ApiDataGetterDelegateInterface } from "../../../../common/api-data-getter-delegates-interface";
+import { ChartDataGetterInterface } from "../charts-data-getter-interface";
 
-export class TweetsDataGetter implements ApiDataGetterDelegateInterface {
+export class TweetsDataGetter implements ApiDataGetterDelegateInterface, ChartDataGetterInterface {
 
   // Setted for the interface. this configurationservice is already there because it's a service
   public subRequestLimit: number = this.configurationService.chartConf.SUB_REQUEST_LIMIT;
@@ -57,6 +58,11 @@ export class TweetsDataGetter implements ApiDataGetterDelegateInterface {
     const apiRequester: ApiDataGetter = new ApiDataGetter(this);
 
     return apiRequester.getDataAsPromise<TimePeriod, TweetModel>(timePeriod);
-
   }
+
+  // set how we need to filter the time period
+  public setFilter(filter: TimePeriod) { }
+
+  // will welcome a switch/case with needed data as a ennum of possible data
+  public getChartData(neededData: void) { }
 }
