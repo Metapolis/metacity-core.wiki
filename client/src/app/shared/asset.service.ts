@@ -20,12 +20,6 @@ export class AssetService {
   public whiteLogo: Image = new Image("../assets/img/metaCityBlanc.svg", "metacity small logo");
 
   /**
-   * Home icon
-   * @type {Image}
-   */
-  public homeIcon: Image = new Image("../assets/img/home.svg", "Home icon");
-
-  /**
    * Metacity logo
    * @type {Image}
    */
@@ -35,49 +29,43 @@ export class AssetService {
    * Thematics
    * @type {Image}
    */
-  public thematicsGraph: Image = new Image("../assets/img/thematiquesimg.jpg", "metacity logo");
+  public thematicsGraph: Image = new Image("../assets/img/thematiquesimg.jpg", "thematics");
 
   /**
-   * Victim
+   * luminosityGraph
    * @type {Image}
    */
-  public victimsGraph: Image = new Image("../assets/img/victimsGraph.png", "victimsGraph");
+  public luminosityGraph: Image = new Image("../assets/img/luminosityGraph.png", "luminosity Graph");
 
   /**
    * Word cloud
    * @type {Image}
    */
-  public wordCloud: Image = new Image("../assets/img/wordcloud.svg", "word cloud ");
+  public wordCloud: Image = new Image("../assets/img/wordcloud.svg", "word cloud");
 
   /**
    * President map
    * @type {Image}
    */
-  public presidentMap: Image = new Image("../assets/img/president_map.png", "");
+  public presidentMap: Image = new Image("../assets/img/president_map.png", "presidential map");
 
   /**
    * President graph
    * @type {Image}
    */
-  public presidentGraph: Image = new Image("../assets/img/president_graph.png", "");
-
-  /**
-   * Legend graph (unused ?)
-   * @type {Image}
-   */
-  public legendGraph: Image = new Image("../assets/img/legend_graph.png", "");
+  public presidentGraph: Image = new Image("../assets/img/president_graph.png", "presidential graph");
 
   /**
    * Home icon
    * @type {Image}
    */
-  public home: Image = new Image("../assets/img/home.svg", "");
+  public home: Image = new Image("../assets/img/home.svg", "home minimalist design");
 
   /**
    * Code icon
    * @type {Image}
    */
-  public code: Image = new Image("../assets/img/code.svg", "");
+  public code: Image = new Image("../assets/img/code.svg", "html closed brackets");
 
   /**
    * Search icon
@@ -95,7 +83,7 @@ export class AssetService {
    * World cloud with theme keywords
    * @type {Image}
    */
-  public world: Image = new Image("../assets/img/monde.png", "image statique Monde");
+  public world: Image = new Image("../assets/img/monde.png", "World cloud with theme keywords");
 
   /**
    * Constructor
@@ -108,7 +96,7 @@ export class AssetService {
    * @type {Image}
    */
   public getLocationLogo(): Image {
-    return new Image("../assets/img/logo_" + this.locationService.getCurrentLocationKey().toLowerCase() + ".png", "logo de " + this.locationService.getCurrentLocationKey().toLowerCase());
+    return new Image("../assets/img/logo_" + this.locationService.getCurrentLocationKey().toLowerCase() + ".png", "logo of " + this.locationService.getCurrentLocationKey().toLowerCase());
   }
 
   /**
@@ -116,6 +104,6 @@ export class AssetService {
    * @type {Image}
    */
   public getAccidentsMap(): Image {
-    return new Image("../assets/img/accidents_carte_" + this.locationService.getCurrentLocationKey().toLowerCase() + ".png", "accidents de " + this.locationService.getCurrentLocationKey().toLowerCase());
+    return new Image("../assets/img/accidents_carte_" + this.locationService.getCurrentLocationKey().toLowerCase() + ".png", "accidents at " + this.locationService.getCurrentLocationKey().toLowerCase());
   }
 }

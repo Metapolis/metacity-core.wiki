@@ -12,7 +12,7 @@ export class FooterComponent {
   private footerlinks: Link[] = [
     new Link("contact", "Contact"),
     new Link("faq", "FAQ"),
-    new Link("cgu", "Terms of sale"),
-    new Link("mentions-legales", "Terms of use"),
+    new Link("terms-of-sale", "Terms of sale"),
+    new Link("terms-of-use", "Terms of use"),
   ];
 }
