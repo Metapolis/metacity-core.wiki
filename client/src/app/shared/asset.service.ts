@@ -17,7 +17,7 @@ export class AssetService {
    * White logo
    * @type {Image}
    */
-  public whiteLogo: Image = new Image("../assets/img/metaCityBlanc.svg", "metacity small logo");
+  public whiteLogo: Image = new Image("../assets/img/metaCityWhite.svg", "metacity small logo");
 
   /**
    * Metacity logo
