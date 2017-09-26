@@ -27,26 +27,38 @@
   },
   "app": {
     "accident-view-switcher": {
-      "analysis": "Analysis",
-      "map": "Map"
+      "analysis": "Analyses",
+      "map": "Carte"
     },
     "dbaccident": {
       "map": {
-        "title": "Map",
+        "title": "Carte",
         "link": {
-          "text": "Map interraction"
+          "text": "Intérragir avec la carte"
         }
       },
-      "footer": {
-        "contact": "Contact",
-        "faq": "FAQ",
-        "terms": "Terms of Use",
-        "": ""
+      "graph": {
+        "title": "Analyses",
+        "link": {
+          "text": "Afficher toutes les analyses"
+        }
+      },
+      "mock": {
+        "title": "CULTURAL EVENTS CALENDAR",
+        "content": "Last updated: 2 days ago <br>1120 downloads <br>Culture"
+      }
+    },
+    "dbelection": {
+      "map": {
+        "title": "Carte",
+        "link": {
+          "text": "Intérragir avec la carte"
+        }
       },
       "graph": {
-        "title": "Analysis",
+        "title": "Analyses",
         "link": {
-          "text": "Display all analysis"
+          "text": "Afficher toutes les analyses"
         }
       },
       "mock": {

@@ -37,11 +37,23 @@
           "text": "Map interraction"
         }
       },
-      "footer": {
-        "contact": "Contact",
-        "faq": "FAQ",
-        "terms": "Terms of Use",
-        "": ""
+      "graph": {
+        "title": "Analysis",
+        "link": {
+          "text": "Display all analysis"
+        }
+      },
+      "mock": {
+        "title": "CULTURAL EVENTS CALENDAR",
+        "content": "Last updated: 2 days ago <br>1120 downloads <br>Culture"
+      }
+    },
+    "dbelection": {
+      "map": {
+        "title": "Map",
+        "link": {
+          "text": "Map interraction"
+        }
       },
       "graph": {
         "title": "Analysis",

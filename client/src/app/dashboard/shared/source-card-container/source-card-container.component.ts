@@ -1,5 +1,6 @@
 import { Component, OnInit } from "@angular/core";
 
+/** material design card to cite dataset sources */
 @Component({
   selector: "app-source-card-container",
   templateUrl: "./source-card-container.component.html",
@@ -7,6 +8,6 @@ import { Component, OnInit } from "@angular/core";
 })
 export class SourceCardContainerComponent {
 
+  /** Default constructor */
   constructor() { }
-
 }

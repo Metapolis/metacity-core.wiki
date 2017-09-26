@@ -18,7 +18,7 @@ export class DbaccidentComponent {
   /** material card to preview the charts */
   private cardGraph: Card;
   /**
-   * Constructor with paramaters
+   * Constructor with parameters
    * @param assets contains method to perform getter of assets
    */
   constructor(private assets: AssetService) {

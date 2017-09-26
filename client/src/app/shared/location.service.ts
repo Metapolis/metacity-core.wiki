@@ -4,7 +4,7 @@ import { BORDEAUX } from "./mock-location/bordeaux-mock-location";
 import * as L from "leaflet";
 
 /**
- * Location current location of target user
+ * Location location of current user
  */
 export interface Location {
   /** Name of the selected location, used in titles and menus */
