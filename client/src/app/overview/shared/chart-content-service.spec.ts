@@ -1,4 +1,5 @@
 import { TestBed, fakeAsync, tick } from "@angular/core/testing";
+import * as TypeMoq from "typemoq";
 
 import { ChartContentService } from "./chart-content.service";
 import { AvailableManagerList } from "../common/enum/available-manager-list";
@@ -9,12 +10,16 @@ import { FeelingsPerDayDotCloud } from "../charts/content/tweets/feelings-per-da
 import { NoObjectAvailableError } from "../../common/errors/No-Object-Available-Error";
 import { TweetsContentManager } from "./charts-utils/charts-contents-managers/tweets-content-manager";
 import { ChartsManagersInterface } from "./charts-utils/charts-manager-interface";
+import { HttpRequestService } from "../../shared/http-request.service";
+import { ConfigurationService } from "../../shared/configuration.service";
 
 describe("Chart Content service", () => {
   let chartService: ChartContentService;
+  const httpRequestServiceMock: TypeMoq.IMock<HttpRequestService> = TypeMoq.Mock.ofType<HttpRequestService>();
+  const configurationServiceMock: TypeMoq.IMock<ConfigurationService> = TypeMoq.Mock.ofType<ConfigurationService>();
 
   beforeEach(() => {
-    chartService = new ChartContentService();
+    chartService = new ChartContentService(httpRequestServiceMock.object, configurationServiceMock.object);
   });
 
   it("Request the manager object for tweet, get it back", () => {

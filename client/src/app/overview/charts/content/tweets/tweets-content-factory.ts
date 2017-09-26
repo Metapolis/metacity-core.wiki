@@ -3,8 +3,14 @@ import { TweetsPerDayBar } from "./tweets-per-day-bar/tweets-per-day-bar";
 import { ChartsContentInterface } from "../charts-content-interface";
 import { FeelingsPerDayDotCloud } from "./feelings-per-day-dot-cloud/feelings-per-day-dot-cloud";
 import { NoObjectAvailableError } from "../../../../common/errors/No-Object-Available-Error";
+import { TweetsDataGetter } from "../../../shared/charts-utils/charts-data-getter/tweets-data-getter";
 
 export class TweetsContentFactory {
+  private dataGetter: TweetsDataGetter;
+
+  constructor(dataGetter: TweetsDataGetter) {
+    this.dataGetter = dataGetter;
+  }
 
   public getChartContent(target: TweetsContentList): ChartsContentInterface {
     switch (target) {

@@ -6,6 +6,8 @@ import { ChartsContentInterface } from "../charts/content/charts-content-interfa
 import { ChartsManagersInterface } from "./charts-utils/charts-manager-interface";
 import { NoObjectAvailableError } from "../../common/errors/No-Object-Available-Error";
 import { TweetsContentManager } from "./charts-utils/charts-contents-managers/tweets-content-manager";
+import { HttpRequestService } from "../../shared/http-request.service";
+import { ConfigurationService } from "../../shared/configuration.service";
 
 import { ACCIDENTLUMINOSITYGRAPHCONTENT } from "./mock-chart-content/accidents/mock-pie-chart-road-accident-luminosity";
 import { ACCIDENTMETEOGRAPHCONTENT } from "./mock-chart-content/accidents/mock-pie-chart-road-accident-meteo";
@@ -18,6 +20,8 @@ import { ELECTION2NDTOUR2017GRAPHCONTENT } from "./mock-chart-content/elections/
 export class ChartContentService {
   private selectedManager: AvailableManagerList;
   private managers: {[key: number]: ChartsManagersInterface} = {};
+
+  constructor(private httpRequestService: HttpRequestService, private configurationService: ConfigurationService ) { }
 
   public getPieChartContent(selectedPieChart: string): Promise<d3pie.ID3PieOptions> {
     if (selectedPieChart === "accidents-luminosity-pie-chart") {
@@ -42,7 +46,7 @@ export class ChartContentService {
 
   public setSelectedManager(selectedChart: AvailableManagerList): void {
     this.selectedManager = selectedChart;
-    this.managers[selectedChart] = new TweetsContentManager();
+    this.managers[selectedChart] = new TweetsContentManager(this.httpRequestService, this.configurationService);
   }
 
   public getCurrentManager(): ChartsManagersInterface {

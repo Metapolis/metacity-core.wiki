@@ -1,18 +1,23 @@
 import { TestBed, fakeAsync, tick } from "@angular/core/testing";
+import * as TypeMoq from "typemoq";
 
 import { TweetsContentManager } from "./tweets-content-manager";
 import { TweetsContentList } from "../../../common/enum/tweets-content-list";
 import { TweetsPerDayBar } from "../../../charts/content/tweets/tweets-per-day-bar/tweets-per-day-bar";
 import { FeelingsPerDayDotCloud } from "../../../charts/content/tweets/feelings-per-day-dot-cloud/feelings-per-day-dot-cloud";
 import { NoObjectAvailableError } from "../../../../common/errors/No-Object-Available-Error";
+import { HttpRequestService } from "../../../../shared/http-request.service";
+import { ConfigurationService } from "../../../../shared/configuration.service";
 // import { TweetsContentInterface } from "../../../charts/content/tweets/tweets-content-interface";
 
-describe("Chart Content service", () => {
+describe("Chart Content manager", () => {
   let chartManager: TweetsContentManager;
+  const httpRequestServiceMock: TypeMoq.IMock<HttpRequestService> = TypeMoq.Mock.ofType<HttpRequestService>();
+  const configurationServiceMock: TypeMoq.IMock<ConfigurationService> = TypeMoq.Mock.ofType<ConfigurationService>();
 
   beforeEach(() => {
-    chartManager = new TweetsContentManager();
   });
+  chartManager = new TweetsContentManager(httpRequestServiceMock.object, configurationServiceMock.object);
 
   it("Select tweet chart request one chart get instance of chart interface", fakeAsync(() => {
     let result: TweetsPerDayBar;
