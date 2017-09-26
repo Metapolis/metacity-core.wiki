@@ -7,7 +7,7 @@ import { HttpRequestService } from "../shared/http-request.service";
 import { RequestForm } from "../common/request-form";
 import { SaveUser } from "./save-user";
 import {Validator} from "@angular/forms";
-import {EqualValidator} from "./equal-validator";
+import {EqualValidator} from "./password-match-validator";
 
 
 @Component({
@@ -50,7 +50,6 @@ export class InscriptionComponent implements OnInit{
   }
 
   public ngOnInit() {
-
   }
 }
 

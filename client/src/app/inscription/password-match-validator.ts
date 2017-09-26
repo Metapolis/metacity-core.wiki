@@ -66,7 +66,7 @@ import { Directive, forwardRef, Attribute } from '@angular/core';
 import { Validator, AbstractControl, NG_VALIDATORS } from '@angular/forms';
 
 @Directive({
-  selector: '[validateEqual][formControlName],[validateEqual][formControl],[validateEqual][ngModel]',
+  selector: '[validateEqual][formControlName],[validateEqual][formControl],[validateEqual][ngModel],[reverse][formControlName],[reverse][formControl], [reverse][ngModel]',
   providers: [
     { provide: NG_VALIDATORS, useExisting: forwardRef(() => EqualValidator), multi: true }
   ]
