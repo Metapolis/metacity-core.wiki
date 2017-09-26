@@ -34,7 +34,7 @@ export class TweetsDataGetter implements ApiDataGetterDelegateInterface {
   }
 
   /**
-   * Oh, it's uggly but sorry honey with a normal declaration the begin of times will not go inside. Maybe one day we will have something ok
+   * Oh, it's uggly but sorry honey with a normal declaration the begin of times will not go inside. It seem also legit : https://stackoverflow.com/questions/16157839/typescript-this-inside-a-class-method
    * @param  {TimePeriod} timePeriodToSplit the time period which will be splited in two
    * @return {TimePeriod[]}                                       lit of the two times periods splited
    */
