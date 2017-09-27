@@ -17,13 +17,11 @@ import { AppRoutingModule } from "./app-routing.module";
 // Components
 import { AppComponent } from "./app.component";
 import { NotFound404Component } from "./not-found-404/not-found-404.component";
-import { LoginComponent } from "./login/login.component";
 import { FooterComponent } from "./footer/footer.component";
 import { DbaccidentComponent } from "./dashboard/dbaccident/dbaccident.component";
 import { DbelectionComponent } from "./dashboard/dbelection/dbelection.component";
 import { DbtweetComponent } from "./dashboard/dbtweet/dbtweet.component";
 import { DashboardComponent } from "./dashboard/dashboard.component";
-import { RegisterComponent } from "./register/register.component";
 import { AnimatedBackgroundComponent } from "./animated-background/animated-background.component";
 import { UsedDataComponent } from "./dashboard/shared/used-data/used-data.component";
 import { DashboardCardContainerComponent } from "./dashboard/shared/dashboard-card-container/dashboard-card-container.component";
@@ -64,12 +62,10 @@ export function HttpLoaderFactory(http: Http) {
   declarations: [
     AppComponent,
     NotFound404Component,
-    LoginComponent,
     FooterComponent,
     DbaccidentComponent,
     DbelectionComponent,
     DashboardComponent,
-    RegisterComponent,
     AnimatedBackgroundComponent,
     DbtweetComponent,
     UsedDataComponent,
