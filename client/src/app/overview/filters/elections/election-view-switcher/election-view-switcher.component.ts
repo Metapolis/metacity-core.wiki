@@ -20,8 +20,8 @@ export class ElectionViewSwitcherComponent {
    */
   constructor() {
     this.links = [
-      new Link("../carte", "La carte"),
-      new Link("../analyse", "Les analyses")];
+      new Link("../carte", "app.election-view-switcher.map"),
+      new Link("../analyse", "app.election-view-switcher.analysis")];
   }
 
 }

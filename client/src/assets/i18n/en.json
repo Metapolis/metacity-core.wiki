@@ -78,6 +78,10 @@
         "content-4": "Tweets in the last hour"
       }
     },
+    "election-view-switcher": {
+      "analysis": "Analysis",
+      "map": "Map"
+    },
     "used-data": {
       "title": "Used datasets"
     },
@@ -134,10 +138,36 @@
   },
   "overview": {
     "accident-chart-filters": {
+      "charts": {
+        "casualities": "Number of casualities",
+        "luminosity": "Luminosity",
+        "progression": "Accidents progression",
+        "vehicle-type": "Type of vehicle",
+        "victims-age": "Age of victims",
+        "weather-condition": "Weather during accidents"
+      },
       "title": "Traffic and accidents at "
     },
     "accident-map-filters": {
       "title": "Traffic and accidents at "
+    },
+    "election-chart-filters": {
+      "charts": {
+        "1-2012": "2012 First Round",
+        "1-2017": "2017 First Round",
+        "2-2012": "2012 Second Round",
+        "2-2017": "2017 Second Round"
+      },
+      "title": "Presidential election results at "
+    },
+    "election-map-filters": {
+      "charts": {
+        "1-2012": "2012 First Round",
+        "1-2017": "2017 First Round",
+        "2-2012": "2012 Second Round",
+        "2-2017": "2017 Second Round"
+      },
+      "title": "Presidential election results at "
     },
     "generic-nav-panel": {
       "title": "Data Visualisations",

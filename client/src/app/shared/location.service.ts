@@ -19,7 +19,7 @@ export interface Location {
 }
 
 /**
- * Service to set the default location to be used when setting a map
+ * Service to set the default location to be used for maps and customisation
  */
 @Injectable()
 export class LocationService {
