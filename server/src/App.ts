@@ -32,7 +32,6 @@ import { ContextApp } from "./ContextApp";
 import { CollectivityQueryService } from "./services/query/CollectivityQueryService";
 import { CollectivityQueryServiceImpl } from "./services/query/impl/CollectivityQueryServiceImpl";
 import { SecurityManager } from "./common/security/SecurityManager";
-import errorHandler = require("errorhandler");
 import methodOverride = require("method-override");
 import { ActivityCircle } from "./persistence/domain/ActivityCircle";
 import {CircleCommandService} from "./services/command/CircleCommandService";
@@ -43,6 +42,9 @@ import {CircleDaoImpl} from "./persistence/dao/impl/CircleDaoImpl";
 import {UserCommandService} from "./services/command/UserCommandService";
 import {UserCommandServiceImpl} from "./services/command/impl/UserCommandServiceImpl";
 import {UserController} from "./controllers/rest/UserController";
+import { NotFoundError } from "./common/error/NotFoundError";
+import { CircleQueryService } from "./services/query/CircleQueryService";
+import { CircleQueryServiceImpl } from "./services/query/impl/CircleQueryServiceImpl";
 
 /**
  * The App.
@@ -71,6 +73,13 @@ export class App {
      * @type {Application}
      */
     private expressServer: Express.Application;
+
+    /**
+     * Data base connection
+     *
+     * @type {TypeORM.Connection}
+     */
+    private dbConnection: TypeORM.Connection;
 
     /**
      * Bootstrap the application.
@@ -140,6 +149,7 @@ export class App {
         this.container.bind<TweetQueryService>("TweetQueryService").to(TweetQueryServiceImpl);
         this.container.bind<CollectivityQueryService>("CollectivityQueryService").to(CollectivityQueryServiceImpl);
         this.container.bind<UserAuthenticationQueryService>("UserAuthenticationQueryService").to(UserAuthenticationQueryServiceImpl);
+        this.container.bind<CircleQueryService>("CircleQueryService").to(CircleQueryServiceImpl);
     }
 
     /**
@@ -155,9 +165,26 @@ export class App {
     }
 
     /**
-     * Initialization of data base connection
+     * Initialization of app module
      */
     private async initModule(): Promise<void> {
+        this.logger.debug("Connect to database");
+        await this.connectDB();
+        // Bind security manager
+        this.container.bind<SecurityManager>("SecurityManager").to(SecurityManager);
+
+        this.bindDao();
+        this.bindCommands();
+        this.bindQueries();
+        this.bindControllers();
+        this.bindElasticClient();
+        this.createServer();
+    }
+
+    /**
+     * Connect database (Public use to reconnect database)
+     */
+    public async connectDB(): Promise<void> {
         this.logger.debug("Connect to database");
         await TypeORM.createConnection({
             dropSchemaOnConnection: Config.isDatabaseDropSchema(),
@@ -176,21 +203,13 @@ export class App {
         }).then((connection: TypeORM.Connection) => {
             this.logger.debug("Connexion to database succeed");
             this.logger.debug("Begin to bind all services");
-            this.bindRepository(connection);
+            this.dbConnection = connection;
+            this.bindRepository();
         }).catch((error) => {
             this.logger.error(error);
             this.logger.error("An error occurred during establishment database connection, server cannot be start");
             throw new Error("Database error server cannot be start");
         });
-        // Bind security manager
-        this.container.bind<SecurityManager>("SecurityManager").to(SecurityManager);
-
-        this.bindDao();
-        this.bindCommands();
-        this.bindQueries();
-        this.bindControllers();
-        this.bindElasticClient();
-        this.createServer();
     }
 
     /**
@@ -242,6 +261,9 @@ export class App {
                     } else if (err instanceof AccessDeniedError) {
                         this.logger.error("Message: %s \n Stack: %s", err.message, err.stack);
                         res.status(HTTPStatusCodes.FORBIDDEN).send({message: err.message});
+                    } else if (err instanceof NotFoundError) {
+                        this.logger.error("Message: %s \n Stack: %s", err.message, err.stack);
+                        res.status(HTTPStatusCodes.NOT_FOUND).send({message: err.message});
                     } else {
                         this.logger.error("Message: %s \n Stack: %s", err.message, err.stack);
                         res.status(HTTPStatusCodes.INTERNAL_SERVER_ERROR).send({message: err.message});
@@ -268,12 +290,20 @@ export class App {
 
     /**
      * Bind all repositories
-     *
-     * @param connection
      */
-    private bindRepository(connection: TypeORM.Connection): void {
-        this.container.bind<TypeORM.Repository<User>>("UserRepository").toConstantValue(connection.entityManager.getRepository(User));
-        this.container.bind<TypeORM.Repository<ActivityCircle>>("ActivityCircleRepository").toConstantValue(connection.entityManager.getRepository(ActivityCircle));
-        this.container.bind<TypeORM.Repository<Collectivity>>("CollectivityRepository").toConstantValue(connection.entityManager.getRepository(Collectivity));
+    private bindRepository(): void {
+        this.logger.debug("Binding repositories");
+        this.container.bind<TypeORM.Repository<User>>("UserRepository").toConstantValue(this.dbConnection.entityManager.getRepository(User));
+        this.container.bind<TypeORM.Repository<ActivityCircle>>("ActivityCircleRepository").toConstantValue(this.dbConnection.entityManager.getRepository(ActivityCircle));
+        this.container.bind<TypeORM.Repository<Collectivity>>("CollectivityRepository").toConstantValue(this.dbConnection.entityManager.getRepository(Collectivity));
+    }
+
+    /**
+     * Get database connection (Use to disconnect database)
+     *
+     * @returns {Connection} database connection
+     */
+    public getDataBaseConnection(): TypeORM.Connection {
+        return this.dbConnection;
     }
 }
