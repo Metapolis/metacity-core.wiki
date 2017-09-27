@@ -2,7 +2,7 @@ import { Directive, forwardRef, Attribute } from "@angular/core";
 import { NG_ASYNC_VALIDATORS, Validator, AbstractControl } from "@angular/forms";
 import { Observable } from "rxjs/Rx";
 @Directive({
-  selector: "[unique][formControlName], [unique][ngModel]",
+  selector: "[unicity][formControlName], [unicity][ngModel]",
   providers: [
     {
       provide: NG_ASYNC_VALIDATORS,
@@ -12,13 +12,13 @@ import { Observable } from "rxjs/Rx";
 })
 
 export class UniqueValidator implements Validator {
-  constructor(@Attribute("unique") public unique: string){}
+  constructor(@Attribute("unicity") public unicity: string){}
 
   validate( c : AbstractControl ) : Promise<{[key : string] : any}>|Observable<{[key : string] : any}> {
     return this.validateUniqueEmailPromise(c.value);
   }
 
-  validateUniqueEmailObservable( email : string ) {
+  /*validateUniqueEmailObservable( email : string ) {
 
     return new Observable(observer => {
       console.log('validate');
@@ -28,7 +28,7 @@ export class UniqueValidator implements Validator {
         observer.next(null);
       }
     });
-  }
+  }*/
 
   validateUniqueEmailPromise( email : string ) {
     return new Promise(resolve => {

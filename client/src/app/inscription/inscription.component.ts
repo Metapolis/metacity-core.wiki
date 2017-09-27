@@ -13,7 +13,7 @@ import {EqualValidator} from "./password-match-validator";
 @Component({
   selector: "app-inscription",
   templateUrl: "./inscription.component.html",
-  styleUrls: [],
+  styleUrls: ["./inscription.component.scss"],
 })
 export class InscriptionComponent implements OnInit{
   private submitted = false;
