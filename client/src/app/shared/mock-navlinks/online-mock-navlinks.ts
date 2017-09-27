@@ -17,5 +17,4 @@ export const ONLINENAVLINKS: Link[] = [
   new Link("accidents", "Accidents"),
   new Link("elections", "Elections"),
   new Link("tweets", "Tweets"),
-  new Link("disconnexion", "Déconnexion"),
 ];

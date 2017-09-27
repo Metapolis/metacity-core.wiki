@@ -1,34 +1,45 @@
 import * as d3 from "d3-request";
 import { MapContentInterface } from "./map-content-interface";
 
+/** Number of polling centers */
 const MAX_POLLING: number = 55;
 
+/** Draw the result of the presidentials election */
 export class ElectionMapContent implements MapContentInterface {
 
-  private option: L.GeoJSONOptions;
+  /** path to file with presidential election results */
   private electionDataPath: string;
+  /** path to file with polling station */
   private pollingStationPath: string;
+  /** Candidate favorite color */
   private electionCandidateColors: {
     [candidate: string]: string
   } = {};
-  private electionCandidateColorPath: string;
+  /** Leaflet map  */
   private map: L.Map;
 
+  /** Default Constructor */
   constructor() {
     this.electionCandidateColors["Hollande"] = "#f10d47";
     this.electionCandidateColors["Sarkozy"] = "#0080c5";
   }
 
-  public setData(pollingStationPath: string, electionDataPath: string, electionCandidateColorPath: string) {
+/**
+ * setData files to use to draw the presidential election
+ * @param pollingStationPath path to file with polling station
+ * @param electionDataPath path to file with presidential election results
+ */
+  public setData(pollingStationPath: string, electionDataPath: string) {
     this.pollingStationPath = pollingStationPath;
     this.electionDataPath = electionDataPath;
-    this.electionCandidateColorPath = electionCandidateColorPath;
   }
 
+  /** onMapReady event */
   public onMapReady(map: L.Map) {
     this.map = map;
   }
 
+  /** Leflet draw method override */
   public draw() {
     d3.json(this.electionDataPath, (err, electionData) => {
       let index = 0;

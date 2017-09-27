@@ -1,0 +1,13 @@
+@import "../../_colors.scss";
+
+.not-found {
+	justify-content: center;
+	align-items: center;
+	display: flex;
+	height: 100vh;
+	&-title {
+		color: $brand-primary;
+		font-weight: 600;
+		font-size: xx-large;
+	}
+}

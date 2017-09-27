@@ -9,10 +9,17 @@ import { ELECTION1STOUR2017GRAPHCONTENT } from "./mock-chart-content/elections/m
 import { ELECTION2NDTOUR2012GRAPHCONTENT } from "./mock-chart-content/elections/mock-pie-chart-elections-2nd-tour-2012";
 import { ELECTION2NDTOUR2017GRAPHCONTENT } from "./mock-chart-content/elections/mock-pie-chart-elections-2nd-tour-2017";
 
+/** ChartContentService set selected chart available in chart view */
 @Injectable()
 export class ChartContentService {
+  /** name of the selected chart content */
   public selectedChart: string;
 
+  /**
+   * getPieChartContent return selected chart content
+   * @param selectedPieChart name of the selected chart content
+   * @returns {Promise<d3pie.ID3PieOptions>}
+   */
   public getPieChartContent(selectedPieChart: string): Promise<d3pie.ID3PieOptions> {
     if (selectedPieChart === "accidents-luminosity-pie-chart") {
       return Promise.resolve(ACCIDENTLUMINOSITYGRAPHCONTENT);
@@ -33,6 +40,11 @@ export class ChartContentService {
       return Promise.resolve(ELECTION2NDTOUR2017GRAPHCONTENT);
     }
   }
+
+  /**
+   * setSelectedChart set selectedChart
+   * @param selectedChart name of the selected chart content
+   */
   public setSelectedChart(selectedChart: string): void {
     this.selectedChart = selectedChart;
   }

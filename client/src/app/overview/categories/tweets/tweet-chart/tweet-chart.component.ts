@@ -1,5 +1,6 @@
 import { Component, OnInit } from "@angular/core";
 
+/** Tweet Widget View / Chart display */
 @Component({
   selector: "app-tweet-chart",
   templateUrl: "./tweet-chart.component.html",
@@ -7,6 +8,6 @@ import { Component, OnInit } from "@angular/core";
 })
 export class TweetChartComponent {
 
+  /** Default constructor */
   constructor() { }
-
 }
