@@ -1,32 +1,44 @@
-# Client
+# Angular
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 1.0.2.
+## Environment development
 
-## Development server
+### Node and npm
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The app will automatically reload if you change any of the source files.
+Install and use Node version 8.1.2:
+```
+$ nvm install 8.1.2
+$ nvm use 8.1.2
+```
 
-## Documentation
+### Install dependencies
 
-Run `npm run doc` for a documentation. Navigate to `http://localhost:1210/`. The documentation will automatically reload upon modification of the source code.
+Inside the project directory, fix the version of Node.js to be used and install all dependencies:
+```bash
+$ nvm use 8.1.2
+$ npm install
+```
 
-## Code scaffolding
+### Build and run server
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|module`.
+The project is based on the angular-cli tool. Live reloading of the Angular client is available with:
+```
+$ ng serve --watch true
+```
+Each modification made on the code will be directly available at http://localhost:4200
 
-## Build
+### Unit tests
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory. Use the `-prod` flag for a production build.
+Karma is used inside the project. A command available thanks to the angular cli tool.
 
-## Running unit tests
+```bash
+$ ng test --watch true
+```
+ Open a web browser at http://localhost:9876 to see the state of each test. Live preview is available thanks to the `watch` argument.
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+### Documentation
 
-## Running end-to-end tests
-
-Run `ng e2e` to execute the end-to-end tests via [Protractor](http://www.protractortest.org/).
-Before running the tests make sure you are serving the app via `ng serve`.
-
-## Further help
-
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI README](https://github.com/angular/angular-cli/blob/master/README.md).
+To generate a documentation on the project with some nice overview and comprehensive diagrams, do run:
+```
+$ npm run doc
+```
+Navigate to http://localhost:1210. The documentation will automatically reload upon modification of the source code.
