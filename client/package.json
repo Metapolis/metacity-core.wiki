@@ -1,17 +1,4 @@
 {
-  "name": "client",
-  "version": "0.0.0",
-  "license": "MIT",
-  "scripts": {
-    "ng": "ng",
-    "start": "ng serve",
-    "build": "ng build",
-    "test": "ng test",
-    "lint": "ng lint",
-    "e2e": "ng e2e",
-    "extract": "ngx-translate-extract --i ./src -o ./src/assets/i18n/de.json"
-  },
-  "private": true,
   "dependencies": {
     "@angular/animations": "~4.2.4",
     "@angular/common": "~4.2.4",
@@ -50,6 +37,7 @@
     "@angular/cli": "~1.1.3",
     "@angular/compiler-cli": "~4.2.4",
     "@biesbjerg/ngx-translate-extract": "~2.3.1",
+    "@compodoc/compodoc": "^1.0.1",
     "@types/angular-material": "~1.1.52",
     "@types/d3": "~4.9.0",
     "@types/d3pie": "~0.1.5",
@@ -71,5 +59,18 @@
     "ts-node": "~2.0.0",
     "tslint": "~4.5.0",
     "typescript": "~2.2.0"
-  }
+  },
+  "license": "MIT",
+  "name": "client",
+  "private": true,
+  "scripts": {
+    "build": "ng build",
+    "doc": "./node_modules/.bin/compodoc -p tsconfig.json --port 1210 --serve --watch",
+    "e2e": "ng e2e",
+    "lint": "ng lint",
+    "ng": "ng",
+    "start": "ng serve",
+    "test": "ng test"
+  },
+  "version": "0.0.0"
 }
