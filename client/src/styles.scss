@@ -42,6 +42,8 @@
 }
 
 .card {
+  margin-top: 40px;
+  margin-bottom: 40px;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
   border-radius: 0;
 
@@ -53,4 +55,30 @@
     margin-top: 20px;
     padding: 12px;
   }
+
+  .card-title {
+    margin-left: 10px;
+    margin-top: 10px;
+  }
+
+  ::placeholder{
+    color: #C0C0C0;
+  }
+  label.required:after{
+    content: "*";
+  }
+}
+.alert{
+  margin-bottom: -1.5rem;
+  background-color: white;
+  border: 0px;
+  border-color: red;
+  padding-left: 0px;
+}
+.alert-danger{
+  color: red;
+}
+
+input.ng-dirty.ng-invalid {
+  color: red
 }

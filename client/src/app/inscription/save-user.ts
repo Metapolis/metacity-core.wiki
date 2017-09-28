@@ -11,16 +11,15 @@ export class SaveUser {
    * User lastname
    */
   public lastname: string;
-  /**
-   * User username
-   */
-  public username: string;
 
   /**
    * User password
    */
   public password: string;
 
+  /**
+   * User password confirmation
+   */
   public confirmpassword: string;
 
   /**

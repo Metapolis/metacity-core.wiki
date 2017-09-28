@@ -8,7 +8,7 @@ import { RequestForm } from "../common/request-form";
 import { SaveUser } from "./save-user";
 import {Validator} from "@angular/forms";
 import {EqualValidator} from "./password-match-validator";
-
+import { Router} from "@angular/router";
 
 @Component({
   selector: "app-inscription",
@@ -23,8 +23,16 @@ export class InscriptionComponent implements OnInit{
    *
    * @param {HttpRequestService} httpRequestService
    */
-  constructor(private httpRequestService: HttpRequestService) {
+  constructor(private httpRequestService: HttpRequestService,private router: Router) {
 
+  }
+
+  /**
+   * Redirect users from the form to ./home
+   *
+   */
+  redirect(){
+    this.router.navigate(['./home']);
   }
 
   /**
@@ -37,7 +45,6 @@ export class InscriptionComponent implements OnInit{
     const saveUser: SaveUser = new SaveUser();
     saveUser.firstname = userForm.value.firstname;
     saveUser.lastname = userForm.value.lastname;
-    saveUser.username = userForm.value.username;
     saveUser.password = userForm.value.password;
     saveUser.confirmpassword = userForm.value.confirmpassword;
     saveUser.email = userForm.value.email;

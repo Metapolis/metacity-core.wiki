@@ -1,48 +1,49 @@
 <div class="container-fluid" id="inscription">
   <div class="card">
-    <h1 class="card-title">Inscription</h1>
-    <hr width="90%"/>
+    <div [hidden]="submitted">
+      <h1 class="card-title">Inscription</h1>
+      <hr class="h1separator" />
 
-    <form (ngSubmit)="onSubmit(userForm)" #userForm="ngForm">
-      <fieldset class="">
-        <div class="container" id="general">
-          <div [hidden]="submitted">
+      <form (ngSubmit)="onSubmit(userForm)" #userForm="ngForm">
+        <fieldset class="">
+          <div class="container" id="general">
+
             <h2 class="card-title">Général</h2>
-            <hr width="90%"/>
+            <hr />
             <div class="row">
               <div class="col-md-6">
                 <ng-content select="[left-block]"></ng-content>
                 <div class="form-group">
-                  <label for="lastname">*Nom</label>
+                  <label for="lastname" class="required">Nom</label>
                   <input type="text" class="form-control" id="lastname"
                          required
-                         placeholder="Votre nom"
+                         placeholder="Dupont"
                          [(ngModel)]="userLastName" name="lastname"
                          #lastname="ngModel">
                   <div *ngIf="lastname.errors && (lastname.dirty || lastname.touched)" class="alert alert-danger">
                     <div [hidden]="!lastname.errors.required">
-                      Last name is required!
+                      Le nom est requis
                     </div>
                   </div>
                 </div>
 
                 <div class="form-group">
-                  <label for="email">*Adresse mail</label>
+                  <label for="email" class="required">Adresse mail</label>
                   <input type="email" class="form-control" id="email"
                          pattern="^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$"
                          required unicity
-                         placeholder="Votre email (ex : jean@dupont.com)"
+                         placeholder="michel@dupont.com"
                          [(ngModel)]="userEmail" name="email"
                          #email="ngModel">
                   <div *ngIf="email.errors && (email.dirty || email.touched)" class="alert alert-danger">
                     <div [hidden]="!email.errors.required">
-                      Email is required!
+                      L'email est requis
                     </div>
                     <div [hidden]="!email.errors.pattern">
-                      Must be a valid email!
+                      L'email doit être valide
                     </div>
                     <div [hidden]="!email.errors.unicity">
-                      This email is already used
+                      Cet email est déjà utilisé
                     </div>
                   </div>
                 </div>
@@ -51,21 +52,25 @@
 
 
                 <div class="form-group">
-                  <label for="password">*Mot de passe</label>
+                  <label for="password" class="required">Mot de passe</label>
                   <input type="password" class="form-control" id="password"
                          required validateEqual="confirmpassword" reverse="true"
                          placeholder="Votre mot de passe"
+                         minlength="6"
                          [(ngModel)]="userPassword" name="password"
                          #password="ngModel">
                   <div *ngIf="password.errors && (password.dirty || password.touched)" class="alert alert-danger">
                     <div [hidden]="!password.errors.required">
-                      Password is required!
+                      Le mot de passe est requis
+                    </div>
+                    <div [hidden]="confirmpassword.errors.minlength">
+                      Le mot de passe doit faire plus de 6 caractères
                     </div>
                   </div>
                 </div>
 
                 <div class="form-group">
-                  <label for="confirmpassword">*Confimez le mot de passe</label>
+                  <label for="confirmpassword" class="required">Confimez le mot de passe</label>
                   <input type="password" class="form-control" id="confirmpassword"
                          required validateEqual="password"
                          placeholder="Confirmez votre mot de passe"
@@ -73,11 +78,11 @@
                          #confirmpassword="ngModel">
                   <div *ngIf="confirmpassword.errors && (confirmpassword.dirty || confirmpassword.touched)" class="alert alert-danger">
                     <div [hidden]="!confirmpassword.errors.required">
-                      Password confirmation is required!
+                      La confirmation du mot de passe est requise
                     </div>
                     <div [hidden]="confirmpassword.valid ||
                (confirmpassword.pristine && !userForm.submitted)">
-                      Password mismatch
+                      Les mots de passe ne correspondent pas
                     </div>
                   </div>
                 </div>
@@ -85,17 +90,16 @@
 
               <div class="col-md-6">
                 <ng-content select="[center-block]"></ng-content>
-
                 <div class="form-group">
-                  <label for="firstname">*Prénom</label>
+                  <label for="firstname" class="required">Prénom</label>
                   <input type="text" class="form-control" id="firstname"
                          required
-                         placeholder="Votre prénom"
+                         placeholder="Michel"
                          [(ngModel)]="userFirstName" name="firstname"
                          #firstname="ngModel">
                   <div *ngIf="firstname.errors && (firstname.dirty || firstname.touched)" class="alert alert-danger">
                     <div [hidden]="!firstname.errors.required">
-                      First name is required!
+                      Le prénom est requis
                     </div>
                   </div>
                 </div>
@@ -103,35 +107,36 @@
                 <div class="form-group">
                   <label for="avatarURL">URL de l'avatar</label>
                   <input type="text" class="form-control" id="avatarURL"
-                         placeholder="Lien de votre avatar (ex : www.monavatar.com)"
+                         placeholder="www.monavatar.com"
                          [(ngModel)]="userAvatarURL" name="avatarURL">
                 </div>
               </div>
             </div>
             <div class="container" id="addressCategorie">
-              <div class="form-group">
+              <div class="addressbox">
                 <h2 class="card-title">Adresse</h2>
-                <hr width="90%"/>
+                <hr/>
 
                 <label for="address">Adresse</label>
                 <input type="text" class="form-control" id="address"
-                       placeholder="Votre adresse"
+                       placeholder="15 rue jean dennis 33000 Bordeaux"
+                       disabled
                        [(ngModel)]="userAddress" name="address">
               </div>
             </div>
           </div>
+        </fieldset>
+        <div class="d-flex justify-content-end">
+          <div class="btn-group">
+            <button type="button" class="btn reset_button" (click)="redirect()"> Annuler </button>
+          </div>
+          <div class="btn-group">
+            <button type="submit" class="btn btn-success rounded_button" [disabled]="!userForm.form.valid">Valider</button>
+          </div>
         </div>
-      </fieldset>
-      <div class="d-flex justify-content-end">
-        <div class="btn-group">
-          <button type="button" class="reset_button" (click)="userForm.reset()"> Annuler </button>
-        </div>
-        <div class="btn-group">
-          <button type="submit" class="btn btn-success rounded_button" [disabled]="!userForm.form.valid">Valider</button>
-        </div>
-      </div>
-    </form>
+      </form>
+    </div>
   </div>
-</div>
 
+</div>
 

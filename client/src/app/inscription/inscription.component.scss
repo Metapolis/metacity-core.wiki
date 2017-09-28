@@ -11,10 +11,28 @@
 }
 
 .rounded_button {
+  margin: 12px;
   border-radius: 35px;
-  margin-bottom: 1.5em;
 }
 .reset_button{
+  margin: 12px;
   border-radius: 35px;
-  margin-bottom: 1.5em;
+}
+
+.addressbox{
+  margin: -11px;
+}
+
+fieldset{
+  margin-top: -40px;
+}
+
+#addressCategorie{
+  margin-top: -15px;
+}
+
+.h1separator{
+  background-color: #C0C0C0;
+  height: 1px;
+  width: 98%;
 }
