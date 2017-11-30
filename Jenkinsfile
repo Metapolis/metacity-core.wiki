@@ -20,7 +20,6 @@ pipeline {
         stage('Unit Tests') {
             agent {
                 docker {
-                    reuseNode true
                     image 'postgres:9.4-alpine'
                     args  '-e POSTGRES_PASSWORD=metacity_test -e POSTGRES_USER=metacity -e POSTGRES_DB=metacity -p 5432:5432'
                 }
