@@ -8,13 +8,13 @@ pipeline {
         stage('Dependencies') {
             steps {
                 echo 'Installing dependencies'
-                sh 'yarn'
+                sh 'npm'
             }
         }
         stage('Linter') {
             steps {
                 echo 'Checking linter'
-                sh 'yarn run check'
+                sh 'npm run check'
             }
         }
         stage('Unit Tests') {
@@ -26,7 +26,7 @@ pipeline {
             }
             steps {
                 echo 'Testing'
-                sh 'yarn run test'
+                sh 'npm run test'
                 junit '**/test-results.xml'
             }
         }
