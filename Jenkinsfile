@@ -8,6 +8,7 @@ pipeline {
         stage('Dependencies') {
             steps {
                 echo 'Installing dependencies'
+                sh 'rm package-lock.json'
                 sh 'npm install'
             }
         }
