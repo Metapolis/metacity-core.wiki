@@ -6,7 +6,7 @@
   "scripts": {
     "watch": "concurrently \"grunt watch\" \"cd client/ && ng build --watch \" \"NODE_ENV=debug node ./dist/src/bootstrap\"",
     "build": "npm run check && grunt ts:server && tsc -p . && npm run test",
-    "check": "tslint --exclude 'src/**/*.d.ts' -c tslint.json 'src/**/*.ts' --type-check --project ./tsconfig.json ",
+    "check": "tslint --exclude 'src/**/*.d.ts' -c tslint.json 'src/**/*.ts' --project ./tsconfig.json ",
     "test": "nyc -x 'test/*' --reporter=html --reporter=text mocha --opts ./test/mocha.opts",
     "clean": "rm -rf dist/",
     "start": "NODE_ENV=debug node ./dist/src/bootstrap",

@@ -8,7 +8,6 @@ pipeline {
         stage('Dependencies') {
             steps {
                 echo 'Installing dependencies'
-                sh 'chmod -w ./package-lock.json'
                 sh 'npm install'
             }
         }
