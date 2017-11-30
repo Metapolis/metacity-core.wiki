@@ -8,7 +8,7 @@ pipeline {
         stage('Dependencies') {
             steps {
                 echo 'Installing dependencies'
-                sh 'npm'
+                sh 'npm install'
             }
         }
         stage('Linter') {
