@@ -25,7 +25,7 @@ import { AccessDeniedError } from "./error/AccessDeniedError";
 import { ContextApp } from "../ContextApp";
 import { Config } from "../Config";
 import { Request } from "express-serve-static-core";
-import { ClientControlManager } from "./security/ClientControlManager";
+import { ClientControlManager } from "../security/ClientControlManager";
 
 /**
  * Check if client can access to resource

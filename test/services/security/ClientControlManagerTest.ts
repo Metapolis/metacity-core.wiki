@@ -30,7 +30,7 @@ import { ContextApp } from "../../ContextApp";
 import { CredentialDao } from "../../../src/persistence/dao/CredentialDao";
 import { Credential } from "../../../src/persistence/domain/Credential";
 import { Role } from "../../../src/common/enum/Role";
-import { ClientControlManager } from "../../../src/common/security/ClientControlManager";
+import { ClientControlManager } from "../../../src/security/ClientControlManager";
 import { IllegalArgumentError } from "../../../src/common/error/IllegalArgumentError";
 import { AccessDeniedError } from "../../../src/common/error/AccessDeniedError";
 

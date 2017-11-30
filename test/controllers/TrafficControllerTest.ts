@@ -38,7 +38,7 @@ import { CollisionType } from "../../src/common/enum/accident/CollisionType";
 import { Luminosity } from "../../src/common/enum/accident/Luminosity";
 import { AtmosphericCondition } from "../../src/common/enum/accident/AtmosphericCondition";
 import { ClimatologyDTO } from "../../src/services/query/dto/accident/ClimatologyDTO";
-import { ClientControlManager } from "../../src/common/security/ClientControlManager";
+import { ClientControlManager } from "../../src/security/ClientControlManager";
 import { Role } from "../../src/common/enum/Role";
 
 /**

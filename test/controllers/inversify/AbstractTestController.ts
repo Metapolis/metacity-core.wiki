@@ -27,7 +27,7 @@ import { Container } from "inversify";
 import { TrafficQueryService } from "../../../src/services/query/TrafficQueryService";
 import { TweetQueryService } from "../../../src/services/query/TweetQueryService";
 import * as TypeMoq from "typemoq";
-import { ClientControlManager } from "../../../src/common/security/ClientControlManager";
+import { ClientControlManager } from "../../../src/security/ClientControlManager";
 
 /**
  * Abstract controller

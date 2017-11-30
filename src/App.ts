@@ -46,7 +46,7 @@ import { ContextApp } from "./ContextApp";
 import { NotFoundError } from "./common/error/NotFoundError";
 import { Credential } from "./persistence/domain/Credential";
 import { PostgresNamingStrategy } from "./persistence/strategy/PostgresNamingStrategy";
-import { ClientControlManager } from "./common/security/ClientControlManager";
+import { ClientControlManager } from "./security/ClientControlManager";
 import { CredentialDaoImpl } from "./persistence/dao/impl/CredentialDaoImpl";
 import { CredentialDao } from "./persistence/dao/CredentialDao";
 import methodOverride = require("method-override");

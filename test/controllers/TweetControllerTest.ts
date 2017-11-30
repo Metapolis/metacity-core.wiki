@@ -36,7 +36,7 @@ import { TweetType } from "../../src/common/enum/tweet/TweetType";
 import { TestUtils } from "../common/TestUtils";
 import { FindTweetQuery } from "../../src/common/query/FindTweetQuery";
 import { Tweet } from "../../src/controllers/rest/model/tweet/Tweet";
-import { ClientControlManager } from "../../src/common/security/ClientControlManager";
+import { ClientControlManager } from "../../src/security/ClientControlManager";
 import { Role } from "../../src/common/enum/Role";
 
 /**

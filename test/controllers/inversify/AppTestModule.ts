@@ -31,7 +31,7 @@ import { ContextApp } from "../../ContextApp";
 import * as TypeMoq from "typemoq";
 import { TweetQueryService } from "../../../src/services/query/TweetQueryService";
 import { TweetQueryServiceImpl } from "../../../src/services/query/impl/TweetQueryServiceImpl";
-import { ClientControlManager } from "../../../src/common/security/ClientControlManager";
+import { ClientControlManager } from "../../../src/security/ClientControlManager";
 import { Role } from "../../../src/common/enum/Role";
 
 /**
