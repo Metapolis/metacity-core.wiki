@@ -8,14 +8,13 @@ pipeline {
         stage('Dependencies') {
             steps {
                 echo 'Installing dependencies'
-                sh 'rm package-lock.json'
-                sh 'npm install'
+                sh 'yarn'
             }
         }
         stage('Linter') {
             steps {
                 echo 'Checking linter'
-                sh 'npm run check'
+                sh 'yarn run check'
             }
         }
         stage('Unit Tests') {
@@ -27,7 +26,7 @@ pipeline {
             }
             steps {
                 echo 'Testing'
-                sh 'npm run test'
+                sh 'yarn run test'
                 junit '**/test-results.xml'
             }
         }
