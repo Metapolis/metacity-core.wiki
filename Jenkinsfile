@@ -25,8 +25,6 @@ pipeline {
                     image 'postgres:9.4-alpine'
                     args  '-e POSTGRES_DB=metacity_test -e POSTGRES_USER=metacity -e POSTGRES_PASSWORD=metacity -p 5432:5432'
                 }
-            }
-            steps {
                 echo 'Testing'
                 sh 'npm run test'
                 junit '**/test-results.xml'
