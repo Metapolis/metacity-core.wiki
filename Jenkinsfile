@@ -22,7 +22,7 @@ pipeline {
         stage('Unit Tests') {
             steps {
                 echo 'Testing'
-                docker.image('postgres:9.4-alpine').run('-e POSTGRES_DB=metacity_test -e POSTGRES_USER=metacity -e POSTGRES_PASSWORD=metacity -p 5432:5432')
+                def database = docker.image('postgres:9.4-alpine').run('-e POSTGRES_DB=metacity_test -e POSTGRES_USER=metacity -e POSTGRES_PASSWORD=metacity -p 5432:5432')
                 sh 'npm run test'
                 junit '**/test-results.xml'
             }
