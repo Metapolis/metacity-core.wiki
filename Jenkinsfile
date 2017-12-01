@@ -20,11 +20,9 @@ pipeline {
             }
         }
         stage('Unit Tests') {
-            agent {
-                docker {
-                    image 'postgres:9.4-alpine'
-                    args  '-e POSTGRES_PASSWORD=metacity_test -e POSTGRES_USER=metacity -e POSTGRES_DB=metacity -p 5432:5432'
-                }
+            docker {
+                image 'postgres:9.4-alpine'
+                args  '-e POSTGRES_DB=metacity_test -e POSTGRES_USER=metacity -e POSTGRES_PASSWORD=metacity -p 5432:5432'
             }
             steps {
                 echo 'Testing'
