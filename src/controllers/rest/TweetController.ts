@@ -75,7 +75,7 @@ export class TweetController implements interfaces.Controller {
      * @returns {Promise<ResultList<Tweet>>}
      */
     @Get("/")
-    @ClientControl(Role.ACCESS_TWEET)
+   // @ClientControl(Role.ACCESS_TWEET)
     public async findAccidents(@QueryParam("offset") offset: number,
                                @QueryParam("limit") limit: number,
                                @QueryParam("dates") dates: string,
