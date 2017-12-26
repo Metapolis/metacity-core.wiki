@@ -70,7 +70,7 @@ export class AuthenticationController implements interfaces.Controller {
      *
      * @param userAuthenticationToken user credential use to authentication
      */
-    @ClientControl(Role.MANAGE_USER)
+    // @ClientControl(Role.MANAGE_USER)
     @Post("/")
     public async authenticate(@RequestBody() userAuthenticationToken: UserAuthenticationToken): Promise<UserToken> {
         this.logger.debug("Begin authentication");

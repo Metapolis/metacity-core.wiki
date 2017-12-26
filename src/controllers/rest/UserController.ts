@@ -72,7 +72,7 @@ export class UserController implements interfaces.Controller {
      * @param {SaveUser} user to create
      * @returns {Promise<NumberIdentifier>} created user identifier
      */
-    @ClientControl(Role.MANAGE_USER)
+    // @ClientControl(Role.MANAGE_USER)
     @Post("/")
     public async createUser(@RequestBody() user: SaveUser): Promise<NumberIdentifier> {
         this.logger.debug("Begin user creation");
@@ -99,7 +99,7 @@ export class UserController implements interfaces.Controller {
      *
      * @returns {Promise<ResultList<User>>}
      */
-    @ClientControl(Role.MANAGE_USER)
+    //  @ClientControl(Role.MANAGE_USER)
     @Get("/")
     public async findUsers(@QueryParam("offset") offset: number,
                            @QueryParam("limit") limit: number,
