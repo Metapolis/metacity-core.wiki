@@ -40,9 +40,18 @@ export interface LocalAuthorityQueryService {
     /**
      * Retrieve localAuthority by domain
      *
-     * @param domain localAuthority's identifier
+     * @param accessKey localAuthority's accessKey
      *
      * @returns {Promise<LocalAuthorityDTO>}
      */
-    getLocalAuthority(domain: string): Promise<LocalAuthorityDTO>;
+    getLocalAuthorityByAccessKey(accessKey: string): Promise<LocalAuthorityDTO>;
+
+    /**
+     * Retrieve localAuthority by identifier
+     *
+     * @param id localAuthority's identifier
+     *
+     * @returns {Promise<LocalAuthorityDTO>}
+     */
+    getLocalAuthority(id: number): Promise<LocalAuthorityDTO>;
 }
