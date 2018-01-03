@@ -96,7 +96,7 @@ export class LocalAuthorityController implements interfaces.Controller {
      * @param {string} localAuthorityId localAuthority identifier
      * @param {Express.Response} res Response to set 204
      */
-    @ClientControl(Role.MANAGE_LOCAL_AUTHORITY)
+    // @ClientControl(Role.MANAGE_LOCAL_AUTHORITY)
     @Put("/:localauthorityid")
     public async updateLocalAuthority(@RequestBody() localAuthority: SaveLocalAuthority, @RequestParam("localauthorityid") localAuthorityId: number, @Response() res: Express.Response): Promise<void> {
         // I have to do this, because express can only parse string
