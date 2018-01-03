@@ -129,7 +129,7 @@ export class LocalAuthorityController implements interfaces.Controller {
      *
      * @return {LocalAuthorityDetails} The expected local authority
      */
-    @ClientControl(Role.MANAGE_LOCAL_AUTHORITY)
+   // @ClientControl(Role.MANAGE_LOCAL_AUTHORITY)
     @Get("/:localauthorityid")
     public async getLocalAuthorityDetail(@RequestParam("localauthorityid") localAuthorityId: number): Promise<LocalAuthorityDetails> {
         // I have to do this, because express can only parse string
