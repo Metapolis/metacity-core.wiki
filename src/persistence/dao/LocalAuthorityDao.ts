@@ -22,6 +22,7 @@
  */
 
 import { LocalAuthority } from "../domain/LocalAuthority";
+import { Circle } from "../domain/Circle";
 
 /**
  * Data Access Object of {@link LocalAuthorityDao}
@@ -50,4 +51,12 @@ export interface LocalAuthorityDao {
      * @returns {Promise<boolean>} true means local authority exists in database
      */
     isExists(id: number): Promise<boolean>;
+
+    /**
+     * Save or update a localAuthority
+     *
+     * @param {LocalAuthority} localAuthority to save
+     *
+     */
+    saveOrUpdate(localAuthority: LocalAuthority): Promise<void>;
 }
