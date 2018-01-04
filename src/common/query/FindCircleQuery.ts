@@ -21,8 +21,6 @@
  * @since      0.2.0
  */
 
-import { LogicalQueryCriteria } from "./LogicalQueryCriteria";
-
 /**
  * Contains circle search query
  */

@@ -21,7 +21,7 @@
  * @since      0.2.0
  */
 
-import { LocalAuthorityDTO } from "./dto/localauthority/LocalAuthorityDTO";
+import { LocalAuthorityDTO } from "./dto/local-authority/LocalAuthorityDTO";
 
 /**
  * Contains method to perform localAuthority query
