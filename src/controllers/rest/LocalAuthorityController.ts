@@ -219,7 +219,7 @@ export class LocalAuthorityController implements interfaces.Controller {
      * @param {BooleanValue} restrictedValue: new restricted value
      * @param {Express.Response} res Response to set 204
      */
-    @ClientControl(Role.MANAGE_DATA_SET)
+    // @ClientControl(Role.MANAGE_DATA_SET)
     @Put("/:localauthorityid/data-sets/:datasetid/restricted")
     public async updateDataSetRestricted(@RequestParam("localauthorityid") localAuthorityId: number,
                                          @RequestParam("datasetid") dataSetId: number,
