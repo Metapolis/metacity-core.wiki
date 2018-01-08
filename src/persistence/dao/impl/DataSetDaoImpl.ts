@@ -58,16 +58,16 @@ export class DataSetDaoImpl implements DataSetDao {
      * @return TypeORM query
      */
     private computeQuery(query: FindDataSetQuery): SelectQueryBuilder<DataSet> {
-        const queryBuilder: SelectQueryBuilder<DataSet> = this.dataSetRepository.createQueryBuilder("dataSet");
+        const queryBuilder: SelectQueryBuilder<DataSet> = this.dataSetRepository.createQueryBuilder("ds");
         if (query.isSet()) {
             if (query.getLocalAuthorityId() !== undefined) {
                 queryBuilder
-                    .innerJoinAndSelect("dataSet.localAuthorities", "localAuthority")
-                    .where("(localAuthority.id = :localAuthority)")
-                    .setParameters({localAuthority: query.getLocalAuthorityId()});
+                    .innerJoinAndSelect("ds.localAuthority", "la")
+                    .where("(la.id = :localauthorityid)")
+                    .setParameters({localauthorityid: query.getLocalAuthorityId()});
             }
         }
-        queryBuilder.orderBy("dataSet.name", "ASC");
+        queryBuilder.orderBy("ds.name", "ASC");
 
         this.logger.debug("Computed query is : '%s'", queryBuilder.getSql());
 
@@ -126,8 +126,8 @@ export class DataSetDaoImpl implements DataSetDao {
         this.logger.debug("Check if dataSet '%s' is owned by localAuthority '%s' in database", dataSetId, localAuthorityId);
 
         return (await this.dataSetRepository.createQueryBuilder("ds")
-            .innerJoin("ds.localAuthorities", "la")
-            .where("ds.id = :dataSetid", {dataSetid: dataSetId})
+            .innerJoin("ds.localAuthority", "la")
+            .where("ds.id = :datasetid", {datasetid: dataSetId})
             .andWhere("la.id = :localauthorityid", {localauthorityid: localAuthorityId})
             .getCount()) === 1;
     }
