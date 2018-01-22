@@ -20,44 +20,32 @@
  * @link       https://bitbucket.org/metapolis/metacity-core
  * @since      0.2.0
  */
-
-import { UnsupportedOperationError } from "../error/UnsupportedOperationError";
-import { TweetCategory } from "../enum/tweet/TweetCategory";
+import { LocalAuthority } from "../persistence/domain/LocalAuthority";
+import { injectable } from "inversify";
 
 /**
- * Factory use to create tweet category
+ * Contain method to access to local authority connected
  */
-export class TweetCategoryFactory {
+@injectable()
+export class HttpLocalAuthorityProvider {
 
     /**
-     * Define binding with unofficial value
+     * Get local authority from context
      *
-     * @type {string}
+     * @returns {LocalAuthority}
      */
-    private static unofficial: string = "UNOFFICIAL";
+    public get(): LocalAuthority {
+        const context = require("request-context");
+        return context.get("app:local-authority");
+    }
 
     /**
-     * Define binding with official value
+     * Set local authority to context
      *
-     * @type {string}
+     * @returns {LocalAuthority}
      */
-    private static official: string = "OFFICIAL";
-
-    /**
-     * Get GPSType from string value ("UNOFFICIAL", "OFFICIAL")
-     *
-     * @param value
-     *
-     * @return {TweetCategory}
-     */
-    public static getTweetCategory(value: string): TweetCategory {
-        switch (value) {
-            case TweetCategoryFactory.official:
-                return TweetCategory.OFFICIAL;
-            case TweetCategoryFactory.unofficial:
-                return TweetCategory.UNOFFICIAL;
-            default:
-                throw new UnsupportedOperationError("'" + value + "' is not supported");
-        }
+    public set(localAuthority: LocalAuthority) {
+        const context = require("request-context");
+        context.set("app:local-authority", localAuthority);
     }
 }

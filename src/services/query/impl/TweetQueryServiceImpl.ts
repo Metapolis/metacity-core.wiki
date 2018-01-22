@@ -73,12 +73,15 @@ export class TweetQueryServiceImpl implements TweetQueryService {
                 for (const dateRange of query.getDateFilter().getMustParams()) {
                     const rangeQuery: RangeQueryParam = new RangeQueryParam();
                     rangeQuery.field = "createdAt";
+                    // build query for date
                     rangeQuery.createGTELTNumber(dateRange.getStart(), dateRange.getEnd());
                     queryBuilder.must(rangeQuery);
                 }
+
                 for (const dateRange of query.getDateFilter().getShouldParams()) {
                     const rangeQuery: RangeQueryParam = new RangeQueryParam();
                     rangeQuery.field = "createdAt";
+                    // build query for date
                     rangeQuery.createGTELTNumber(dateRange.getStart(), dateRange.getEnd());
                     queryBuilder.should(rangeQuery);
                 }
@@ -118,6 +121,7 @@ export class TweetQueryServiceImpl implements TweetQueryService {
         })).hits;
 
         // Parse result to DTO
+        // TODO create document object with public field to simple parse the json from ElasticSearch
         const accidents: TweetDTO[] = [];
         for (const jsonTweet of jsonTweets.hits) {
             accidents.push(new TweetDTO(jsonTweet._source as { type: string, category: string }));
